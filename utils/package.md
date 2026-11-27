@@ -23,6 +23,11 @@ Standard RDF serializers often round floating-point numbers to shorter scientifi
 ### 3. JSON-LD Precision
 JSON-LD is written with Python's standard `json` module, which serializes floating-point numbers (`codata:valueFloat`, `codata:uncertaintyFloat`) in their shortest round-trip form, so every `xsd:double` value parses back to the same binary64 number. The JSON-LD round-trip check below verifies this on every build.
 
+The JSON-LD file is deterministic: a rebuild from unchanged `data/*.yaml` gives a byte-identical file, independent of Python's hash seed. `serialize_jsonld_deterministic` post-processes rdflib's expanded JSON-LD:
+- adds a prefix-only `@context` (the same prefixes as the Turtle file) and shortens property keys, `@id`, `@type` and literal datatypes to compact IRIs (`codata:value`, `constant:PlanckConstant`, `xsd:double`);
+- sorts nodes by `@id` and the values of each property;
+- keeps every literal as an explicit value object (`{"@value": …, "@type": "xsd:double"}`), so no type coercion is needed in the context and conforming JSON-LD processors produce the same RDF as from the Turtle file.
+
 ### 4. Automated Validation Suite
 The utility includes a built-in validation engine (`validate_graph_precision`) that performs three checks per execution:
 - **In-Memory Validation**: Verifies generated literals against master strings immediately after graph construction.
