@@ -188,6 +188,17 @@ def test_units_enrichment(graph: rdflib.Graph):
             assert list(graph.objects(u, ucum_ns.si_expression)), f"Unit {u} missing ucum:si_expression"
 
 
+def test_identifier_nodes_use_schema_value(graph: rdflib.Graph):
+    """External-ID nodes (schema:PropertyValue) give the code in schema:value, on constants and units alike."""
+    schema = rdflib.Namespace("https://schema.org/")
+    nodes = set(graph.subjects(RDF.type, schema.PropertyValue))
+    assert any(str(n).startswith(str(CONSTANT)) for n in nodes)
+    assert any(str(n).startswith(str(UNIT)) for n in nodes)
+    for n in nodes:
+        assert len(list(graph.objects(n, schema.value))) == 1, f"{n} needs exactly one schema:value"
+        assert not list(graph.objects(n, schema.identifier)), f"{n} uses schema:identifier for its code"
+
+
 def test_metrological_identities_2022(graph: rdflib.Graph):
     """Verify fundamental physical relations among 2022 CODATA values."""
     def get_float(const_id: str) -> float:

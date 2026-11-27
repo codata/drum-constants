@@ -52,7 +52,7 @@ The CODATA semantic model organizes fundamental physical constants in a structur
 - **`dcterms:hasPart`** - Part-whole relationships between concepts (used to link quantities to their constituent concepts)
 - **`dcterms:isVersionOf`** - Links versioned constant values back to their parent constant
 - **`dcterms:issued`** - Publication date of a CODATA version
-- **`schema:identifier`** - String identifiers and `schema:PropertyValue` cross-references (`#NIST`, `#QUDT`, `#SI`, `#UCUM`)
+- **`schema:identifier`** - String identifiers and `schema:PropertyValue` cross-references (`#NIST`, `#QUDT`, `#SI`, `#UCUM`); each cross-reference gives the scheme in `schema:propertyID`, the code in `schema:value` and, where available, a link in `schema:url`
 - **`skos:prefLabel`** - Preferred human-readable labels (`@en` and `@fr`)
 - **`skos:altLabel`** - Alternative labels preserving the exact lowercase NIST/BIPM source strings (`@en` and `@fr`)
 - **`skos:definition`** - Concept definitions (`@en` and `@fr`) where curated

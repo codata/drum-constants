@@ -605,7 +605,7 @@ def generate_rdf_unit(unit_uriref: URIRef, data: dict) -> Graph:
             g.add((unit_uriref, SCHEMA.identifier, alternate_id_uriref))
             g.add((alternate_id_uriref, RDF.type, SCHEMA.PropertyValue))
             g.add((alternate_id_uriref, SCHEMA.propertyID, Literal("SI")))
-            g.add((alternate_id_uriref, SCHEMA.identifier, Literal(value)))
+            g.add((alternate_id_uriref, SCHEMA.value, Literal(value)))
             g.add((alternate_id_uriref, SCHEMA.url, URIRef(SIUNIT[value])))
         if alternate_id == "UCUM":
             g.add((unit_uriref, UCUM.ucum, Literal(value)))
@@ -613,14 +613,14 @@ def generate_rdf_unit(unit_uriref: URIRef, data: dict) -> Graph:
             g.add((unit_uriref, SCHEMA.identifier, alternate_id_uriref))
             g.add((alternate_id_uriref, RDF.type, SCHEMA.PropertyValue))
             g.add((alternate_id_uriref, SCHEMA.propertyID, Literal("UCUM")))
-            g.add((alternate_id_uriref, SCHEMA.identifier, Literal(value)))
+            g.add((alternate_id_uriref, SCHEMA.value, Literal(value)))
             g.add((alternate_id_uriref, SCHEMA.url, URIRef(UCUM[quote(value)])))
         if alternate_id == "QUDT":
             alternate_id_uriref = URIRef(unit_uriref + "#QUDT")
             g.add((unit_uriref, SCHEMA.identifier, alternate_id_uriref))
             g.add((alternate_id_uriref, RDF.type, SCHEMA.PropertyValue))
             g.add((alternate_id_uriref, SCHEMA.propertyID, Literal("QUDT")))
-            g.add((alternate_id_uriref, SCHEMA.identifier, Literal(value)))
+            g.add((alternate_id_uriref, SCHEMA.value, Literal(value)))
             g.add((alternate_id_uriref, SCHEMA.url, URIRef(QUDTUNIT[value])))
         if alternate_id == "WIKIDATA":
             g.add((unit_uriref, SKOS.exactMatch, URIRef(WIKIDATA[value])))
