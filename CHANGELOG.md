@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Preserved trailing significant zeros in 34-digit truncated `computed_exact` values via `format_canonical_decimal(..., keep_trailing_zeros=True)`, updating 16 values across 2018 and 2022 (PR #13, #12).
 - Preserved curated `adjustment_role` values in `sync-nist`, added pre-save validation on `--apply`, and added `--allow-missing-roles` scoped to `MISSING_ADJUSTMENT_ROLE` on the synced release (PR #15, #14).
 - Corrected French labels (`name_fr` and `name_bipm_fr`) of `ShieldingDifferenceOfTAndP` from `dans HD` to `dans HT` (#16).
+- Removed unused `json.encoder` monkey patch from `utils/package.py` and updated `utils/package.md` (PR #18, #17).
+- Tightened `computed_derived` formula validation in `utils/validate.py` from a fixed `1e-7` floor to relative standard uncertainty `u_r` plus half a unit in the last stated digit (PR #18, #17).
+- Exported real URLs to `qudt_url`, `si_url`, and `wikidata_url` in `utils/csv/Constants.csv` and `utils/csv/Concepts.csv`, and fixed `README.md` links/layout (PR #18, #17).
 
 ## [0.4.0] - 2026-11-21
 
