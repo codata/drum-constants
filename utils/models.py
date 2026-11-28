@@ -468,7 +468,7 @@ class ConstantModel(BaseModel):
 class DatasetModel(BaseModel):
     """Complete CODATA DRUM dataset loaded from modular YAML files."""
 
-    schema_version: str = "0.4.0"
+    schema_version: str = "0.4.1"
     versions: list[VersionModel] = Field(default_factory=list)
     units: list[UnitModel] = Field(default_factory=list)
     concepts: list[ConceptModel] = Field(default_factory=list)

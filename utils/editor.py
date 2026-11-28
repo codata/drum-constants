@@ -105,7 +105,7 @@ def create_app(
     out_rdf = rdf_dir or (ROOT_DIR / "dist" / "rdf")
     out_report = report_path or (ROOT_DIR / "docs" / "DATASET_REPORT.md")
 
-    api = FastAPI(title="CODATA DRUM YAML Editor", version="0.4.0")
+    api = FastAPI(title="CODATA DRUM YAML Editor", version="0.4.1")
 
     @api.get("/", response_class=HTMLResponse)
     def serve_editor() -> HTMLResponse:

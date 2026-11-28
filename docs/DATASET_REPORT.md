@@ -2,7 +2,7 @@
 
 > **Validation Status**: ⚠️ PASS WITH WARNINGS (0 errors, 8 warnings)  
 > **Latest CODATA Release**: `2022`  
-> **Schema Version**: `0.4.0`
+> **Schema Version**: `0.4.1`
 
 ## 1. Executive Summary
 

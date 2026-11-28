@@ -17,8 +17,8 @@
     dcterms:bibliographicCitation "Tiesinga, E., Mohr, P. J., Newell, D. B., & Taylor, B. N. (2021). CODATA recommended values of the fundamental physical constants: 2018. Reviews of Modern Physics, 93(2), 025010; J. Phys. Chem. Ref. Data, 50(3), 033105. DOI: 10.1103/RevModPhys.93.025010" ;
     dcterms:bibliographicCitation "NIST Special Publication 961 & SP 959 (May 2024); NIST Standard Reference Database 121 (CODATA Internationally Recommended Values of the Fundamental Physical Constants)." ;
     dcterms:bibliographicCitation "BIPM (2019). The International System of Units (SI), 9th Edition." ;
-    owl:versionIRI <https://w3id.org/codata/model/0.4.0> ;
-    owl:versionInfo "0.4.0" .
+    owl:versionIRI <https://w3id.org/codata/model/0.4.1> ;
+    owl:versionInfo "0.4.1" .
 
 # =============================================================================
 # Classes

@@ -1004,7 +1004,7 @@
       }
       const data = await resp.json();
       setLoadedDataset({
-        schema_version: data.schema_version || "0.4.0",
+        schema_version: data.schema_version || "0.4.1",
         versions: data.versions || [],
         units: data.units || [],
         concepts: data.concepts || [],
@@ -1079,7 +1079,7 @@
     async function openDataFolder() {
       try {
         const handle = await window.showDirectoryPicker({ mode: "readwrite" });
-        const loaded = { schema_version: "0.4.0" };
+        const loaded = { schema_version: "0.4.1" };
         for (const [type, filename] of Object.entries(ENTITY_FILES)) {
           const fh = await handle.getFileHandle(filename);
           const file = await fh.getFile();
@@ -1100,7 +1100,7 @@
     async function handleFileImport(event) {
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
-      const loaded = state.dataset ? deepClone(state.dataset) : { schema_version: "0.4.0", versions: [], units: [], concepts: [], quantities: [], constants: [] };
+      const loaded = state.dataset ? deepClone(state.dataset) : { schema_version: "0.4.1", versions: [], units: [], concepts: [], quantities: [], constants: [] };
       let count = 0;
       for (const file of files) {
         const match = Object.entries(ENTITY_FILES).find(([, fname]) => fname === file.name);

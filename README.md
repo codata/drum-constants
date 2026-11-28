@@ -158,7 +158,7 @@ drum-constants/
 
 ## 🗺️ Roadmap & Known Limitations
 
-### Current Release (`v0.4.0`)
+### Current Release (`v0.4.1`)
 - ✅ Complete NIST dataset digitization (1998–2022) in Git-native modular YAML (`data/*.yaml`)
 - ✅ **Determination Role Taxonomy & Algebraic Formulas**: All 355 active constants categorized (`defining`, `computed_exact`, `adjusted`, `computed_derived`) with safe Python/SymPy formulas, LaTeX symbols/formulas, and acyclic `derived_from` DAGs validated end-to-end
 - ✅ **Two-Source Precision Model**: Preserves verbatim NIST strings in `value_nist` (`codata:nistValue`) / `is_nist_truncated` while elevating truncated post-2019 exact constants (`124` entries across `2018+2022`) to complete terminating rationals (`20` entries recovered) or 34-digit IEEE 754 `decimal128` expansions

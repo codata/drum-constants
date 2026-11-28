@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.4.1] - 2026-11-28
 
 ### Fixed
 - Restored scientific symbol casing (`u`, `g`, `kPa`, `c`, `hc`, `h-bar`, `pi`, `d`, `p`, `t`, `x`, `HD`, `HT`, `s`, `Si`/`SI`) across 41 English constant names, `default_constant_name_en()` in `utils/models.py`, the browser editor in `utils/editor/index.html`, and `_BAD_SI_TOKENS` (`"KPa"`) in `utils/validate.py` (PR #11, #10).

@@ -28,13 +28,13 @@ def graph() -> rdflib.Graph:
 
 
 def test_ontology_parses():
-    """Verify that the formal OWL/RDFS ontology file exists and parses cleanly with v0.4.0 terms."""
+    """Verify that the formal OWL/RDFS ontology file exists and parses cleanly with v0.4.1 terms."""
     assert ONTOLOGY_PATH.exists()
     g = rdflib.Graph()
     g.parse(ONTOLOGY_PATH, format="turtle")
     ont = rdflib.URIRef("https://w3id.org/codata/model/")
     assert (ont, RDF.type, OWL.Ontology) in g
-    assert (ont, OWL.versionInfo, rdflib.Literal("0.4.0")) in g
+    assert (ont, OWL.versionInfo, rdflib.Literal("0.4.1")) in g
     for prop in (
         MODEL.derivedFrom,
         MODEL.adjustmentRole,
