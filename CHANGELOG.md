@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tightened `computed_derived` formula validation in `utils/validate.py` from a fixed `1e-7` floor to relative standard uncertainty `u_r` plus half a unit in the last stated digit (PR #18, #17).
 - Exported real URLs to `qudt_url`, `si_url`, and `wikidata_url` in `utils/csv/Constants.csv` and `utils/csv/Concepts.csv`, and fixed `README.md` links/layout (PR #18, #17).
 
+### Removed
+- Removed redundant `uncertainty_nist` and `id_lookup` columns from `utils/csv/v<year>.csv` (#17).
+
 ## [0.4.0] - 2026-11-21
 
 ### Added

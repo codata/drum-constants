@@ -446,10 +446,8 @@ def export_csv(dataset: DatasetModel, csv_dir: Path) -> list[Path]:
             v_rows.append([
                 val.name,
                 nist_val,
-                unc_display,
                 val.units or "",
                 nist_id,
-                1,
                 val.value,
                 val.value_source,
                 float(val.value),
@@ -471,10 +469,8 @@ def export_csv(dataset: DatasetModel, csv_dir: Path) -> list[Path]:
             [
                 "name",
                 "value_nist",
-                "uncertainty_nist",
                 "units",
                 "id",
-                "id_lookup",
                 "value_str",
                 "value_source",
                 "value_num",
