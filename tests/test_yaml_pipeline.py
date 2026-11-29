@@ -28,7 +28,7 @@ from utils.models import (
     default_unit_id,
 )
 from utils.report import generate_markdown_report
-from utils.validate import validate_dataset
+from utils.validate import _check_derived_formula, validate_dataset
 
 
 def test_load_yaml_dataset_counts():
@@ -201,23 +201,96 @@ def test_negative_validation_cases():
     assert any(d.code == "FORMULA_CYCLE" and d.severity == "error" for d in rep_formula_cycle.diagnostics)
 
 
-def test_derived_formula_tolerance_is_relative_standard_uncertainty():
-    """A computed_derived value off by much more than u_r but less than 1e-7 must fail the formula check."""
-    dataset = load_dataset(DATA_DIR)
-    latest = dataset.latest_version_id()
-
-    report = validate_dataset(dataset, skip_nist=True)
-    assert not any(d.code == "FORMULA_MISMATCH" for d in report.diagnostics)
-
-    # Bohr radius 2022: 5.29177210544(82)e-11, u_r ~ 1.6e-10. Change the 9th significant digit:
-    # relative error ~ 8.4e-9, about 54 u_r but below the former fixed floor of 1e-7.
-    mutated = dataset.model_copy(deep=True)
-    bohr = next(c for c in mutated.constants if c.id == "BohrRadius")
-    val = bohr.value_for_version(latest)
+def _latest_derived(dataset, const_id: str) -> ConstantValueModel:
+    val = next(c for c in dataset.constants if c.id == const_id).value_for_version(dataset.latest_version_id())
     assert val is not None and val.adjustment_role == "computed_derived"
-    val.value = "5.29177215e-11"
+    return val
+
+
+def test_derived_formula_check_passes_current_data():
+    """All computed_derived values of the latest release agree with their formulas within the rounding bound."""
+    dataset = load_dataset(DATA_DIR)
+    report = validate_dataset(dataset, skip_nist=True)
+    assert not any(d.code in {"FORMULA_MISMATCH", "FORMULA_EVAL_ERROR"} for d in report.diagnostics)
+    assert not any(d.code == "FORMULA_REFERENCE_UNAVAILABLE" for d in report.diagnostics)
+    assert report.stats["formulas_passed"] == report.stats["formulas_checked"]
+    assert 0 < report.stats["derived_formula_max_ratio"] < 1
+
+
+def test_derived_formula_check_rejects_wrong_value():
+    """A computed_derived value off by many standard uncertainties (but well below 1e-7 relative) must fail."""
+    dataset = load_dataset(DATA_DIR)
+    mutated = dataset.model_copy(deep=True)
+    bohr = _latest_derived(mutated, "BohrRadius")
+    x = Decimal(bohr.value)
+    assert bohr.uncertainty is not None
+    # 54 standard uncertainties, kept at the published resolution (2022: 5.29177210544e-11 -> 5.29177214972e-11)
+    bohr.value = str(x + 54 * Decimal(bohr.uncertainty))
+    assert abs(Decimal(bohr.value) - x) / x < Decimal("1e-7")
     rep = validate_dataset(mutated, skip_nist=True)
     assert any(d.code == "FORMULA_MISMATCH" and d.entity_id == "BohrRadius" for d in rep.diagnostics)
+
+
+def test_derived_formula_check_does_not_trust_candidate_precision():
+    """Shortening a value must not enlarge its own allowance: the resolution comes from the NIST representation."""
+    dataset = load_dataset(DATA_DIR)
+    mutated = dataset.model_copy(deep=True)
+    bohr = _latest_derived(mutated, "BohrRadius")
+    x = Decimal(bohr.value)
+    shortened = x.quantize(Decimal(1).scaleb(x.adjusted() - 7))  # 8 significant digits
+    half_unit_of_shortened = Decimal(1).scaleb(x.adjusted() - 7) / 2
+    assert 0 < abs(shortened - x) < half_unit_of_shortened  # would pass if the candidate set its own resolution
+    bohr.value = str(shortened)
+    rep = validate_dataset(mutated, skip_nist=True)
+    assert any(d.code == "FORMULA_MISMATCH" and d.entity_id == "BohrRadius" for d in rep.diagnostics)
+
+
+def test_derived_formula_check_reconstructs_exact_arguments():
+    """A truncated stored exact argument must not enter the derived check: exact constants are rebuilt."""
+    dataset = load_dataset(DATA_DIR)
+    mutated = dataset.model_copy(deep=True)
+    hbar = next(c for c in mutated.constants if c.id == "ReducedPlanckConstant").value_for_version(
+        mutated.latest_version_id()
+    )
+    assert hbar is not None and hbar.adjustment_role == "computed_exact"
+    hbar.value = "1.054571e-34"
+    rep = validate_dataset(mutated, skip_nist=True)
+    mismatched = {d.entity_id for d in rep.diagnostics if d.code == "FORMULA_MISMATCH"}
+    assert mismatched == {"ReducedPlanckConstant"}  # the exact check flags it; dependents such as BohrRadius pass
+
+
+def test_derived_formula_check_warns_without_reference(tmp_path):
+    """Without NIST source files the check falls back to the curated resolution and says so."""
+    dataset = load_dataset(DATA_DIR)
+    rep = validate_dataset(dataset, nist_dir=tmp_path, skip_nist=True)
+    assert any(d.code == "FORMULA_REFERENCE_UNAVAILABLE" and d.severity == "warning" for d in rep.diagnostics)
+    assert not any(d.code == "FORMULA_MISMATCH" for d in rep.diagnostics)
+
+
+@pytest.mark.parametrize(
+    ("formula", "inputs", "deltas", "reference", "inside", "outside", "expected_b_f"),
+    [
+        # y = X^2, X = 2.00: +-0.005 changes y by 0.020025 / 0.019975; the larger one counts.
+        ("X**2", {"X": "2.00"}, {"X": "0.005"}, "4.000", "4.020", "4.021", "0.020025"),
+        # Two arguments: contributions add (0.005 * 3 + 0.005 * 2).
+        ("X * Y", {"X": "2.00", "Y": "3.00"}, {"X": "0.005", "Y": "0.005"}, "6.000", "6.025", "6.026", "0.025"),
+        # Zero computed value: absolute comparison, no relative normalisation.
+        ("X - Y", {"X": "1.23", "Y": "1.23"}, {"X": "0.005", "Y": "0.005"}, "0.000", "0.010", "0.011", "0.010"),
+        # Negative values.
+        ("-X", {"X": "2.50"}, {"X": "0.005"}, "-2.500", "-2.505", "-2.506", "0.005"),
+        # Exact (zero-delta) argument contributes nothing.
+        ("X * Y", {"X": "2.00", "Y": "3"}, {"X": "0.005", "Y": "0"}, "6.000", "6.015", "6.016", "0.015"),
+    ],
+)
+def test_derived_formula_bound_synthetic(formula, inputs, deltas, reference, inside, outside, expected_b_f):
+    """B = B_y + B_f + eps_num with B_y = half a unit of the reference and B_f = sum of the larger one-sided changes."""
+    decimal_deltas = {k: Decimal(v) for k, v in deltas.items()}
+    check_in = _check_derived_formula(formula, inside, reference, dict(inputs), decimal_deltas)
+    check_out = _check_derived_formula(formula, outside, reference, dict(inputs), decimal_deltas)
+    assert check_in.b_f == Decimal(expected_b_f)
+    assert check_in.b_y == Decimal("0.0005")
+    assert check_in.discrepancy <= check_in.bound
+    assert check_out.discrepancy > check_out.bound
 
 
 def test_computable_precision_and_ieee754_sufficiency():
