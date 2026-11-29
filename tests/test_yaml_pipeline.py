@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import re
 import shutil
 from decimal import Decimal, localcontext
@@ -659,3 +660,31 @@ def test_sync_nist_new_release_needs_allow_missing_roles(tmp_path: Path):
     assert len(new_values) == 355
     assert all(v.adjustment_role is None for v in new_values)
     assert "2022" in {v.id for v in after.versions}
+
+
+def test_csv_url_columns(tmp_path):
+    """CSV URL columns hold real URLs when an id is mapped, are empty otherwise, and ids stay unchanged."""
+    export_csv(load_dataset(DATA_DIR), tmp_path)
+    with open(tmp_path / "Constants.csv", encoding="utf-8", newline="") as handle:
+        constants = {row["id"]: row for row in csv.DictReader(handle)}
+    with open(tmp_path / "Concepts.csv", encoding="utf-8", newline="") as handle:
+        concepts = {row["id"]: row for row in csv.DictReader(handle)}
+
+    planck = constants["PlanckConstant"]
+    assert planck["qudt_id"] == "PlanckConstant"
+    assert planck["qudt_url"] == "https://qudt.org/vocab/constant/PlanckConstant.html"
+    assert planck["si_id"] == "PlanckConstant"
+    assert planck["si_url"] == "https://si-digital-framework.org/constants/PlanckConstant"
+    alpha = constants["FineStructureConstant"]
+    assert alpha["si_id"] == "" and alpha["si_url"] == ""
+    assert concepts["Proton"]["wikidata_id"] == "Q2294"
+    assert concepts["Proton"]["wikidata_url"] == "https://www.wikidata.org/wiki/Q2294"
+    assert concepts["Acceleration"]["wikidata_url"] == ""
+
+    for row in constants.values():
+        for id_col, url_col in (("qudt_id", "qudt_url"), ("si_id", "si_url")):
+            assert bool(row[id_col]) == bool(row[url_col])
+            assert not row[url_col] or (row[url_col].startswith("https://") and row[id_col] in row[url_col])
+    for row in concepts.values():
+        assert bool(row["wikidata_id"]) == bool(row["wikidata_url"])
+        assert not row["wikidata_url"] or row["wikidata_url"] == f"https://www.wikidata.org/wiki/{row['wikidata_id']}"
