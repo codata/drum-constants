@@ -230,12 +230,6 @@ def ids_to_json():
     if 'ukg' in data:
         data['ukg'] = [n for n in data['ukg'] if n != 'atomic mass unit-kilogram relationship']
     data['Rukg'] = ['atomic mass unit-kilogram relationship']
-    esh_names = data.pop('esh', [])
-    if esh_names:
-        eshbar_names = data.setdefault('eshbar', [])
-        for name in esh_names:
-            if name not in eshbar_names:
-                eshbar_names.append(name)
     # alternate names
     data['d220sil'].append("{220} lattice spacing of silicon") # known as 'lattice spacing of Si (220)'
     # cleanup

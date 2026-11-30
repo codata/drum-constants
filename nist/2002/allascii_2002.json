@@ -1610,7 +1610,7 @@
     "nist_value": "2.417 989 40 e14",
     "nist_uncertainty": "0.000 000 21 e14",
     "unit": "A J^{-1}",
-    "nist_id": "eshbar",
+    "nist_id": "esh",
     "exponent": "e14",
     "is_exact": false,
     "is_truncated": false,

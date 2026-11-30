@@ -36,9 +36,9 @@ def test_load_yaml_dataset_counts():
     dataset = load_dataset(DATA_DIR)
     assert len(dataset.versions) == 7
     assert len(dataset.units) == 84
-    assert len(dataset.concepts) == 442
-    assert len(dataset.quantities) == 306
-    assert len(dataset.constants) == 359
+    assert len(dataset.concepts) == 443
+    assert len(dataset.quantities) == 307
+    assert len(dataset.constants) == 360
     assert sum(len(c.values) for c in dataset.constants) == 2313
 
 
@@ -230,7 +230,7 @@ def test_computable_precision_and_ieee754_sufficiency():
     assert roles.count("computed_exact") == 69
     assert roles.count("adjusted") == 32
     assert roles.count("computed_derived") == 242
-    assert roles.count(None) == 4
+    assert roles.count(None) == 5
 
     # Historical 2014 roles across SI regimes
     roles_2014 = [v.adjustment_role for c in dataset.constants if (v := c.value_for_version("2014"))]
@@ -353,7 +353,7 @@ def test_markdown_report_and_legacy_exports(tmp_path: Path):
     md = generate_markdown_report(dataset, report)
 
     assert "# CODATA DRUM Constants — Dataset & Validation Report" in md
-    assert "| Physical Constants (Total) | 359 |" in md
+    assert "| Physical Constants (Total) | 360 |" in md
     assert "| Measurement Units | 84 |" in md
     assert "## 3. Determination Role Breakdown (`2022`)" in md
     assert "## 4. Two-Source Precision Upgrades & IEEE 754 Storage Sufficiency" in md
@@ -406,7 +406,7 @@ def test_fastapi_editor_endpoints(tmp_path: Path):
     r_ds = client.get("/api/dataset")
     assert r_ds.status_code == 200
     payload = r_ds.json()
-    assert len(payload["constants"]) == 359
+    assert len(payload["constants"]) == 360
     assert payload["computed"]["latest_version"] == "2022"
     hbar_payload = next(c for c in payload["constants"] if c["id"] == "ReducedPlanckConstant")
     assert hbar_payload["adjustment_role"] == "computed_exact"

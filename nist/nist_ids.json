@@ -166,9 +166,11 @@
         "vacuum electric permittivity",
         "electric constant"
     ],
-    "eshbar": [
-        "elementary charge over h-bar",
+    "esh": [
         "elementary charge over h"
+    ],
+    "eshbar": [
+        "elementary charge over h-bar"
     ],
     "esme": [
         "electron charge to mass quotient"

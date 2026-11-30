@@ -748,7 +748,11 @@
   parts:
     - Charge
 - id: ElementaryChargeOverH
-  name: Elementary Charge Over H-Bar
+  name: Elementary Charge Over h
+  parts:
+    - Charge
+- id: ElementaryChargeOverHBar
+  name: Elementary Charge Over h-bar
   parts:
     - Charge
 - id: ElementaryParticle

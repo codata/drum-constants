@@ -60,8 +60,8 @@ ecomwlbar,reduced Compton wavelength
 ecomwlbar,Compton wavelength over 2 pi
 ep0,vacuum electric permittivity
 ep0,electric constant
+esh,elementary charge over h
 eshbar,elementary charge over h-bar
-eshbar,elementary charge over h
 esme,electron charge to mass quotient
 esmp,proton charge to mass quotient
 ev90hr,electron volt90-hartree relationship

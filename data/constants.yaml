@@ -8390,39 +8390,17 @@
   quantity_id: ElementaryChargeOverH
   unit_id: A_J-1
   unit_nist: A J^-1
-  name: Elementary Charge Over h-bar
-  name_fr: Rapport entre la charge élémentaire et la constante de Planck réduite
-  name_bipm_en: elementary charge over h-bar
-  name_bipm_fr: rapport entre la charge élémentaire et la constante de Planck réduite
-  symbol_tex: e/\hbar
-  formula: ElementaryCharge / ReducedPlanckConstant
-  formula_tex: \frac{e}{\hbar}
+  name: Elementary Charge Over h
+  name_fr: Rapport entre la charge élémentaire et la constante de Planck
+  name_bipm_en: elementary charge over h
+  name_bipm_fr: rapport entre la charge élémentaire et la constante de Planck
+  symbol_tex: e/h
+  formula: ElementaryCharge / PlanckConstant
+  formula_tex: \frac{e}{h}
   ids:
-    NIST: eshbar
+    NIST: esh
     QUDT: ElementaryChargeOverH
   values:
-    - version: "2022"
-      name: elementary charge over h-bar
-      value: "1.519267447878626201250234970894513e15"
-      value_nist: "1.519267447e15"
-      value_source: computed
-      nist_exponent: 15
-      units: A J^-1
-      is_exact: true
-      is_truncated: true
-      is_nist_truncated: true
-      adjustment_role: computed_exact
-    - version: "2018"
-      name: elementary charge over h-bar
-      value: "1.519267447878626201250234970894513e15"
-      value_nist: "1.519267447e15"
-      value_source: computed
-      nist_exponent: 15
-      units: A J^-1
-      is_exact: true
-      is_truncated: true
-      is_nist_truncated: true
-      adjustment_role: computed_exact
     - version: "2014"
       name: elementary charge over h
       value: "2.417989262e14"
@@ -8468,6 +8446,42 @@
       is_exact: false
       is_truncated: false
       adjustment_role: computed_derived
+- id: ElementaryChargeOverHBar
+  quantity_id: ElementaryChargeOverHBar
+  unit_id: A_J-1
+  unit_nist: A J^-1
+  name: Elementary Charge Over h-bar
+  name_fr: Rapport entre la charge élémentaire et la constante de Planck réduite
+  name_bipm_en: elementary charge over h-bar
+  name_bipm_fr: rapport entre la charge élémentaire et la constante de Planck réduite
+  symbol_tex: e/\hbar
+  formula: ElementaryCharge / ReducedPlanckConstant
+  formula_tex: \frac{e}{\hbar}
+  ids:
+    NIST: eshbar
+  values:
+    - version: "2022"
+      name: elementary charge over h-bar
+      value: "1.519267447878626201250234970894513e15"
+      value_nist: "1.519267447e15"
+      value_source: computed
+      nist_exponent: 15
+      units: A J^-1
+      is_exact: true
+      is_truncated: true
+      is_nist_truncated: true
+      adjustment_role: computed_exact
+    - version: "2018"
+      name: elementary charge over h-bar
+      value: "1.519267447878626201250234970894513e15"
+      value_nist: "1.519267447e15"
+      value_source: computed
+      nist_exponent: 15
+      units: A J^-1
+      is_exact: true
+      is_truncated: true
+      is_nist_truncated: true
+      adjustment_role: computed_exact
 - id: FaradayConstant
   quantity_id: FaradayConstant
   unit_id: C_mol-1
