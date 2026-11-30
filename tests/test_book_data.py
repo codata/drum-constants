@@ -34,7 +34,7 @@ def test_generate_book_data_complete_and_valid(tmp_path: Path) -> None:
     stats = json.loads((tmp_path / "stats.json").read_text(encoding="utf-8"))
 
     assert len(constants) == len(dataset.constants)
-    assert len(groups) == 12
+    assert len(groups) == 13
     assert len(releases) == len(dataset.versions)
     assert stats["validation"]["error_count"] == 0
 

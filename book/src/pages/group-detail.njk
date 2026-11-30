@@ -14,7 +14,7 @@ eleventyComputed:
         <!-- Group Sidebar -->
         <aside class="hidden lg:block lg:col-span-3">
             <div class="sticky top-24 space-y-2 text-xs">
-                <div class="font-bold uppercase tracking-wider text-theme-muted mb-2">12 Thematic Groups</div>
+                <div class="font-bold uppercase tracking-wider text-theme-muted mb-2">{{ generated.groups.length }} Thematic Groups</div>
                 {% for g in generated.groups %}
                 <a href="/groups/{{ g.slug }}/"
                    class="flex items-center justify-between px-3 py-2 rounded-lg transition-colors {% if g.slug == group.slug %}bg-sky-500/15 text-sky-700 dark:text-sky-300 font-semibold{% else %}text-theme-muted hover:bg-theme-text/5 hover:text-theme-text{% endif %}">

@@ -1,13 +1,12 @@
-- slug: si-defining-and-conventional
+- slug: si-defining
   order: 1
-  title: SI Defining & Conventional 1990 Standards
-  short_title: SI Defining & 1990
-  badge: SI Baseline
+  title: SI Defining Constants
+  short_title: SI Defining (7)
+  badge: SI Defining
   description: >-
-    The seven exact defining constants of the revised 2019 International System of Units (SI),
-    together with the exact 1990 CIPM conventional electrical standards (K_J-90, R_K-90, and
-    V_90 through W_90) and exact reference baselines (standard gravity, standard atmosphere,
-    and standard-state pressure).
+    The seven exact defining constants of the revised 2019 International System of Units (SI):
+    the caesium-133 hyperfine transition frequency, speed of light in vacuum, Planck constant,
+    elementary charge, Boltzmann constant, Avogadro constant, and luminous efficacy.
   ids:
     - HyperfineTransitionFrequencyOfCs133
     - SpeedOfLight
@@ -16,6 +15,17 @@
     - BoltzmannConstant
     - AvogadroConstant
     - LuminousEfficacy
+
+- slug: conventional-1990
+  order: 2
+  title: Conventional 1990 Electrical Standards
+  short_title: Conventional 1990
+  badge: CIPM 1990
+  description: >-
+    The 1990 CIPM conventional Josephson (K_J-90) and von Klitzing (R_K-90) baselines and
+    the seven exact realization ratios (V_90, ohm_90, A_90, C_90, F_90, H_90, W_90)
+    connecting pre-2019 conventional electrical units to the revised SI.
+  ids:
     - ConventionalValueOfJosephsonConstant
     - ConventionalValueOfVonKlitzingConstant
     - ConventionalValueOfAmpere90
@@ -25,12 +35,9 @@
     - ConventionalValueOfOhm90
     - ConventionalValueOfVolt90
     - ConventionalValueOfWatt90
-    - StandardAccelerationOfGravity
-    - StandardAtmosphere
-    - StandardStatePressure
 
 - slug: universal
-  order: 2
+  order: 3
   title: Universal Constants
   short_title: Universal
   badge: Universal
@@ -55,7 +62,7 @@
     - ReducedPlanckConstantTimesCInMeVFm
 
 - slug: electromagnetic
-  order: 3
+  order: 4
   title: Electromagnetic Constants
   short_title: Electromagnetic
   badge: EM
@@ -84,7 +91,7 @@
     - VonKlitzingConstant
 
 - slug: atomic-and-nuclear
-  order: 4
+  order: 5
   title: Atomic & Nuclear Constants
   short_title: Atomic & Nuclear
   badge: Atomic
@@ -119,7 +126,7 @@
     - ReducedTauComptonWavelength
 
 - slug: leptons
-  order: 5
+  order: 6
   title: "Elementary Particles: Leptons"
   short_title: Leptons
   badge: Leptons
@@ -136,7 +143,7 @@
     - Relationship
 
 - slug: nucleons-and-nuclei
-  order: 6
+  order: 7
   title: Nucleons & Light Nuclei
   short_title: Nucleons & Nuclei
   badge: Nuclei
@@ -159,7 +166,7 @@
     - MagneticMomentRatio
 
 - slug: physico-chemical
-  order: 7
+  order: 8
   title: Physico-Chemical Constants
   short_title: Physico-Chemical
   badge: Phys-Chem
@@ -195,14 +202,15 @@
     - WienWavelengthDisplacementLawConstant
 
 - slug: adopted-nonsi-and-xray
-  order: 8
-  title: Adopted, Non-SI & X-Ray Constants
-  short_title: Non-SI & X-Ray
-  badge: X-Ray / Non-SI
+  order: 9
+  title: Adopted, Reference, Non-SI & X-Ray Standards
+  short_title: Reference, Non-SI & X-Ray
+  badge: Reference / X-Ray
   description: >-
-    Non-SI units accepted for use with the SI (electronvolt) and precision X-ray
-    crystallographic standards (Cu and Mo X-units, angstrom star, and silicon {220}
-    lattice spacing and molar volume).
+    Exact reference baselines (standard acceleration of gravity, standard atmosphere,
+    standard-state pressure), non-SI units accepted for use with the SI (electronvolt),
+    and precision X-ray crystallographic standards (Cu/Mo X-units, angstrom star, and
+    silicon {220} lattice parameters).
   ids:
     - AngstromStar
     - CuXUnit
@@ -212,9 +220,12 @@
     - LatticeSpacingOfSilicon
     - MoXUnit
     - MolarVolumeOfSilicon
+    - StandardAccelerationOfGravity
+    - StandardAtmosphere
+    - StandardStatePressure
 
 - slug: atomic-and-natural-units
-  order: 9
+  order: 10
   title: Atomic & Natural Units
   short_title: Atomic & Natural Units
   badge: Units
@@ -226,7 +237,7 @@
     - NaturalUnitOf
 
 - slug: energy-equivalents
-  order: 10
+  order: 11
   title: Energy Equivalents & Conversion Factors
   short_title: Energy Equivalents
   badge: Conversions
@@ -237,7 +248,7 @@
     - Relationship
 
 - slug: mass-and-magnetic-ratios
-  order: 11
+  order: 12
   title: Mass & Magnetic Moment Ratios
   short_title: Particle Ratios
   badge: Ratios
@@ -249,7 +260,7 @@
     - MagneticMomentRatio
 
 - slug: deprecated
-  order: 12
+  order: 13
   title: Deprecated & Historical Constants
   short_title: Deprecated
   badge: Historical

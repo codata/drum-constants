@@ -52,7 +52,7 @@ permalink: /constants/
         <div>
             <label class="block font-semibold text-theme-muted mb-1">Group</label>
             <select x-model="group" class="w-full px-2.5 py-2 rounded-lg bg-theme-bg border border-theme-text/15 text-xs">
-                <option value="">All Groups (12)</option>
+                <option value="">All Groups ({{ generated.groups.length }})</option>
                 {% for g in generated.groups %}
                 <option value="{{ g.slug }}">{{ g.short_title }} ({{ g.count }})</option>
                 {% endfor %}
