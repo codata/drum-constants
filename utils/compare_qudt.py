@@ -593,15 +593,24 @@ def format_markdown_output(results: list[dict], multi_entry_groups: list[dict] |
     lines.append("|---|---|---|---|---|---|---|")
 
     for r in filtered:
-        status_badge = f"`{r['status']}`"
-        if r['status'] == 'OUTDATED':
-            status_badge = "⚠️ `OUTDATED`"
-        elif r['status'] == 'NIST_MATCH_TRUNCATED':
-            status_badge = "🔍 `NIST_MATCH_TRUNCATED`"
-        elif r['status'] == 'UP_TO_DATE':
-            status_badge = "✅ `UP_TO_DATE`"
-        elif r['status'] == 'QUDT_ALIAS':
-            status_badge = "🔗 `QUDT_ALIAS`"
+        if r["status"] == "OUTDATED":
+            ver_info = f"matches CODATA {r['matched_version']}" if r.get("matched_version") else "no CODATA match"
+            status_badge = f"⚠️ `OUTDATED` ({ver_info})"
+        elif r["status"] == "NIST_MATCH_TRUNCATED":
+            ver = r.get("matched_version") or "2022"
+            status_badge = f"🔍 `NIST_MATCH_TRUNCATED` (matches CODATA {ver} NIST)"
+        elif r["status"] == "UP_TO_DATE":
+            ver = r.get("matched_version") or "2022"
+            status_badge = f"✅ `UP_TO_DATE` (CODATA {ver})"
+        elif r["status"] == "QUDT_ALIAS":
+            target = r.get("constant_id")
+            status_badge = f"🔗 `QUDT_ALIAS` (→ `{target}`)" if target else "🔗 `QUDT_ALIAS`"
+        elif r["status"] in ("MISSING_IN_QUDT", "MISSING_VALUE_IN_QUDT"):
+            status_badge = f"❌ `{r['status']}`"
+        elif r["status"] == "UNMAPPED_IN_CODATA":
+            status_badge = f"➖ `{r['status']}`"
+        else:
+            status_badge = f"`{r['status']}`"
 
         q_val = r["qudt_val"] if r["qudt_val"] is not None else "*N/A*"
         c_val = r["codata_val"] if r["codata_val"] is not None else "*N/A*"
