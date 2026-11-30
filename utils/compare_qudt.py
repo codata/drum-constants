@@ -594,14 +594,14 @@ def format_markdown_output(results: list[dict], multi_entry_groups: list[dict] |
 
     for r in filtered:
         if r["status"] == "OUTDATED":
-            ver_info = f"matches CODATA {r['matched_version']}" if r.get("matched_version") else "no CODATA match"
-            status_badge = f"⚠️ `OUTDATED` ({ver_info})"
+            ver_info = f"({r['matched_version']})" if r.get("matched_version") else "(no CODATA match)"
+            status_badge = f"⚠️ `OUTDATED` {ver_info}"
         elif r["status"] == "NIST_MATCH_TRUNCATED":
             ver = r.get("matched_version") or "2022"
-            status_badge = f"🔍 `NIST_MATCH_TRUNCATED` (matches CODATA {ver} NIST)"
+            status_badge = f"🔍 `NIST_MATCH_TRUNCATED` ({ver} NIST)"
         elif r["status"] == "UP_TO_DATE":
             ver = r.get("matched_version") or "2022"
-            status_badge = f"✅ `UP_TO_DATE` (CODATA {ver})"
+            status_badge = f"✅ `UP_TO_DATE` ({ver})"
         elif r["status"] == "QUDT_ALIAS":
             target = r.get("constant_id")
             status_badge = f"🔗 `QUDT_ALIAS` (→ `{target}`)" if target else "🔗 `QUDT_ALIAS`"
