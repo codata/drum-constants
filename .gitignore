@@ -206,3 +206,9 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+
+# DRUM Book of Fundamental Constants (Eleventy static site)
+.pnpm-store/
+book/node_modules/
+book/_site/
+book/src/_data/generated/

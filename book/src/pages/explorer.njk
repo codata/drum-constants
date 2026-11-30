@@ -1,0 +1,127 @@
+---
+layout: layouts/base.njk
+title: Constants Explorer (All 360)
+permalink: /constants/
+---
+<script id="explorer-constants-data" type="application/json">{{ generated.constants | explorerJson | safe }}</script>
+
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10"
+     x-data="{
+        q: '',
+        group: '',
+        role: '',
+        storage: '',
+        source: '',
+        status: 'active',
+        constants: JSON.parse(document.getElementById('explorer-constants-data').textContent),
+        get filtered() {
+            const term = this.q.trim().toLowerCase();
+            return this.constants.filter(c => {
+                if (this.status === 'active' && c.is_deprecated) return false;
+                if (this.status === 'deprecated' && !c.is_deprecated) return false;
+                if (this.group && !c.groups.includes(this.group)) return false;
+                const cur = c.current || {};
+                if (this.role && cur.adjustment_role !== this.role) return false;
+                if (this.storage && cur.recommended_numeric_type !== this.storage) return false;
+                if (this.source && cur.value_source !== this.source) return false;
+                if (term) {
+                    if (!c.id.toLowerCase().includes(term) &&
+                        !c.name.toLowerCase().includes(term) &&
+                        !c.name_fr.toLowerCase().includes(term) &&
+                        !c.nist.toLowerCase().includes(term)) return false;
+                }
+                return true;
+            });
+        }
+     }">
+    <div class="mb-6">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Part V — Reference Encyclopedia</div>
+        <h1 class="text-3xl font-bold tracking-tight mt-1">Fundamental Constants Explorer</h1>
+        <p class="mt-2 text-sm text-theme-muted">
+            Search and filter all {{ generated.stats.total_constants }} CODATA constants across determination roles, IEEE 754 storage types, and thematic groups.
+        </p>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="drum-card p-4 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+        <div class="lg:col-span-2">
+            <label class="block font-semibold text-theme-muted mb-1">Search (Name, ID, NIST)</label>
+            <input type="text" x-model="q" placeholder="e.g. Planck, alpha, me, Faraday..."
+                   class="w-full px-3 py-2 rounded-lg bg-theme-bg border border-theme-text/15 text-sm focus:outline-none focus:border-sky-500">
+        </div>
+        <div>
+            <label class="block font-semibold text-theme-muted mb-1">Group</label>
+            <select x-model="group" class="w-full px-2.5 py-2 rounded-lg bg-theme-bg border border-theme-text/15 text-xs">
+                <option value="">All Groups (12)</option>
+                {% for g in generated.groups %}
+                <option value="{{ g.slug }}">{{ g.short_title }} ({{ g.count }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block font-semibold text-theme-muted mb-1">Role (2022)</label>
+            <select x-model="role" class="w-full px-2.5 py-2 rounded-lg bg-theme-bg border border-theme-text/15 text-xs">
+                <option value="">All Roles</option>
+                <option value="defining">Defining (12)</option>
+                <option value="computed_exact">Computed Exact (69)</option>
+                <option value="adjusted">Adjusted (32)</option>
+                <option value="computed_derived">Computed Derived (242)</option>
+            </select>
+        </div>
+        <div>
+            <label class="block font-semibold text-theme-muted mb-1">Storage Type</label>
+            <select x-model="storage" class="w-full px-2.5 py-2 rounded-lg bg-theme-bg border border-theme-text/15 text-xs">
+                <option value="">All Types</option>
+                <option value="float32">float32</option>
+                <option value="float64">float64</option>
+                <option value="decimal">decimal (&gt;64-bit)</option>
+            </select>
+        </div>
+        <div>
+            <label class="block font-semibold text-theme-muted mb-1">Status</label>
+            <select x-model="status" class="w-full px-2.5 py-2 rounded-lg bg-theme-bg border border-theme-text/15 text-xs">
+                <option value="active">Active in 2022 ({{ generated.stats.active_constants }})</option>
+                <option value="deprecated">Deprecated ({{ generated.stats.deprecated_constants }})</option>
+                <option value="all">All ({{ generated.stats.total_constants }})</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="mb-3 text-xs text-theme-muted flex items-center justify-between">
+        <span>Showing <strong class="text-theme-text" x-text="filtered.length"></strong> constants</span>
+        <button @click="q=''; group=''; role=''; storage=''; source=''; status='active'" class="underline hover:text-theme-text">Reset filters</button>
+    </div>
+
+    <!-- Results Table -->
+    <div class="drum-card overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead class="border-b border-theme-text/15 text-xs uppercase text-theme-muted bg-theme-surface/40">
+                <tr>
+                    <th class="px-4 py-3">Constant</th>
+                    <th class="px-4 py-3">Value</th>
+                    <th class="px-4 py-3">Unit</th>
+                    <th class="px-4 py-3">Role</th>
+                    <th class="px-4 py-3">Storage</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-theme-text/10">
+                <template x-for="c in filtered" :key="c.id">
+                    <tr class="hover:bg-theme-text/5 transition-colors">
+                        <td class="px-4 py-3">
+                            <a :href="'{{ '/constants/' | url }}' + c.id + '/'" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline" x-text="c.name"></a>
+                            <div class="text-[11px] font-mono text-theme-muted" x-text="c.id + (c.nist ? ' · NIST:' + c.nist : '')"></div>
+                        </td>
+                        <td class="px-4 py-3 font-mono text-xs tabular-nums max-w-xs truncate" :title="c.current ? c.current.value : ''" x-text="c.current ? c.current.value : '—'"></td>
+                        <td class="px-4 py-3 font-mono text-xs text-theme-muted" x-text="c.unit_nist || '1'"></td>
+                        <td class="px-4 py-3 text-xs">
+                            <span class="px-2 py-0.5 rounded-full border text-[11px] font-medium"
+                                  :class="c.is_deprecated ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border-rose-500/30' : 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20'"
+                                  x-text="c.is_deprecated ? 'Deprecated' : (c.current ? c.current.role_label : '—')"></span>
+                        </td>
+                        <td class="px-4 py-3 font-mono text-xs text-theme-muted" x-text="c.current ? c.current.recommended_numeric_type : '—'"></td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</div>

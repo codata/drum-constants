@@ -1,0 +1,146 @@
+---
+layout: layouts/base.njk
+title: Home
+permalink: /
+---
+<!-- Hero Cover -->
+<section class="relative overflow-hidden border-b border-theme-text/10 py-14 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl">
+            <div class="inline-flex flex-wrap items-center gap-2 mb-5">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40">
+                    {{ site.statusBadge }}
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30">
+                    <a href="{{ site.license.url }}" target="_blank" rel="noopener noreferrer">{{ site.license.short }} Licensed</a>
+                </span>
+                <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-theme-text/5 text-theme-muted border border-theme-text/10">
+                    CODATA {{ generated.stats.latest_version }} &middot; Schema v{{ generated.stats.schema_version }}
+                </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-theme-text leading-tight">
+                DRUM Book of Fundamental Constants
+            </h1>
+            <p class="mt-4 text-lg sm:text-xl text-theme-muted leading-relaxed max-w-3xl">
+                A comprehensive publication on CODATA fundamental physical constants: scientific foundations,
+                the 2019 SI redefinition, parsing challenges in NIST source files, exact precision engineering,
+                historical evolution (1998–2022), and FAIR semantic interoperability.
+            </p>
+
+            <!-- Initial Draft Review Notice Box -->
+            <div class="mt-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm text-theme-text max-w-3xl">
+                <strong>Note to Reviewers:</strong> This is an <strong>initial draft for review and comments</strong> by the
+                CODATA Digital Representation of Units of Measurement (DRUM) Working Group and the metrology community.
+                Please share suggestions or corrections via
+                <a href="{{ site.feedbackUrl }}" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-sky-600 dark:text-sky-400">GitHub Issues</a>
+                or <a href="mailto:{{ site.contactEmail }}" class="underline font-semibold text-sky-600 dark:text-sky-400">{{ site.contactEmail }}</a>.
+            </div>
+
+            <!-- Action Strip -->
+            <div class="mt-8 flex flex-wrap gap-3">
+                <a href="/chapters/01-what-are-constants/"
+                   class="px-5 py-2.5 rounded-lg font-semibold text-sm bg-theme-accent text-theme-accent-fg hover:opacity-90 transition-opacity">
+                    Start Reading (Part I) &rarr;
+                </a>
+                <a href="/constants/"
+                   class="px-5 py-2.5 rounded-lg font-semibold text-sm drum-card hover:border-sky-500/50 transition-colors">
+                    Explore All {{ generated.stats.total_constants }} Constants
+                </a>
+                <button @click="searchOpen = true; $nextTick(() => initPagefind())" type="button"
+                        class="px-5 py-2.5 rounded-lg font-semibold text-sm drum-card hover:border-sky-500/50 transition-colors text-theme-muted hover:text-theme-text">
+                    Search Book (⌘K)
+                </button>
+            </div>
+        </div>
+
+        <!-- 7 SI Defining Constants Quick-Jump -->
+        <div class="mt-10 pt-8 border-t border-theme-text/10">
+            <div class="text-xs font-semibold uppercase tracking-wider text-theme-muted mb-3">Quick Jump: The 7 Exact SI Defining Constants</div>
+            <div class="flex flex-wrap gap-2">
+                {% for c in generated.si_redefinition.defining_2022 %}
+                    {% if c.id in ["HyperfineTransitionFrequencyOfCs133", "SpeedOfLight", "PlanckConstant", "ElementaryCharge", "BoltzmannConstant", "AvogadroConstant", "LuminousEfficacy"] %}
+                    <a href="/constants/{{ c.id }}/" class="drum-card px-3 py-1.5 text-xs hover:border-sky-500/50 transition-colors inline-flex items-center gap-2">
+                        <span class="font-semibold">{{ c.symbol_tex | katex | safe }}</span>
+                        <span class="text-theme-muted">{{ c.name }}</span>
+                    </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live KPI Strip -->
+<section class="border-b border-theme-text/10 bg-theme-surface/30 py-8">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center">
+            <div class="drum-card p-4">
+                <div class="text-2xl font-bold font-heading tabular-nums">{{ generated.stats.release_count }}</div>
+                <div class="text-xs text-theme-muted mt-1">CODATA Releases<br>(1998–2022)</div>
+            </div>
+            <div class="drum-card p-4">
+                <div class="text-2xl font-bold font-heading tabular-nums">{{ generated.stats.active_constants }}</div>
+                <div class="text-xs text-theme-muted mt-1">Active Constants<br>(+{{ generated.stats.deprecated_constants }} Retired)</div>
+            </div>
+            <div class="drum-card p-4">
+                <div class="text-2xl font-bold font-heading tabular-nums text-emerald-600 dark:text-emerald-400">{{ generated.stats.exact_2022 }}</div>
+                <div class="text-xs text-theme-muted mt-1">Exact Constants<br>in CODATA 2022</div>
+            </div>
+            <div class="drum-card p-4">
+                <div class="text-2xl font-bold font-heading tabular-nums">{{ generated.stats.formulas_passed }}</div>
+                <div class="text-xs text-theme-muted mt-1">Verified Formula<br>DAG Checks</div>
+            </div>
+            <div class="drum-card p-4">
+                <div class="text-2xl font-bold font-heading tabular-nums text-sky-600 dark:text-sky-400">{{ generated.stats.computed_upgrades_2022 }}</div>
+                <div class="text-xs text-theme-muted mt-1">Precision Upgrades<br>({{ generated.stats.terminating_rationals_2022 }} Exact Rationals)</div>
+            </div>
+            <div class="drum-card p-4">
+                <div class="text-2xl font-bold font-heading tabular-nums">{{ generated.stats.total_values }}</div>
+                <div class="text-xs text-theme-muted mt-1">NIST Cross-Checked<br>Values (0 Errors)</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Complete Table of Contents -->
+<section id="toc" class="py-12 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 scroll-mt-20">
+    <h2 class="text-2xl font-bold tracking-tight mb-6">Table of Contents</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for part in site.parts %}
+        <div class="drum-card p-6 flex flex-col justify-between">
+            <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">{{ part.title }}</div>
+                <p class="text-xs text-theme-muted mt-1 mb-4">{{ part.subtitle }}</p>
+                {% if part.id == "V" %}
+                <ul class="space-y-2 text-sm">
+                    <li><a href="/constants/" class="font-medium hover:text-sky-500">Interactive Constants Explorer (360) &rarr;</a></li>
+                    <li><a href="/groups/si-defining-and-conventional/" class="hover:text-sky-500">12 Major Thematic Groups &rarr;</a></li>
+                    <li><a href="/units/" class="hover:text-sky-500">Units &amp; UCUM / SI Reference ({{ generated.stats.total_units }}) &rarr;</a></li>
+                    <li><a href="/taxonomy/" class="hover:text-sky-500">Concept Taxonomy <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300">Experimental</span> &rarr;</a></li>
+                </ul>
+                {% else %}
+                <ul class="space-y-2 text-sm">
+                    {% for ch in collections.chapters %}
+                        {% if ch.data.part == part.id %}
+                        <li>
+                            <a href="{{ ch.url }}" class="hover:text-sky-500 transition-colors">{{ ch.data.title }} &rarr;</a>
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                    {% if part.id == "I" %}
+                    <li><a href="/si-redefinition/" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Interactive Showcase: 2019 SI Redefinition &rarr;</a></li>
+                    {% endif %}
+                    {% if part.id == "III" %}
+                    <li><a href="/quality/" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">Live Quality &amp; QUDT Audit Dashboard &rarr;</a></li>
+                    {% endif %}
+                    {% if part.id == "IV" %}
+                    <li><a href="/history/2022/" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">Browse All 7 CODATA Edition Pages &rarr;</a></li>
+                    {% endif %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>

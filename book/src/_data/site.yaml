@@ -1,0 +1,55 @@
+name: DRUM Book of Fundamental Constants
+shortName: DRUM Constants Book
+tagline: A comprehensive guide to CODATA fundamental physical constants, NIST digitization challenges, exact precision engineering, and FAIR semantic interoperability.
+statusBadge: Initial Draft for Review & Comments
+draftNotice: >-
+  Initial Draft — Prepared for review and comments by the CODATA DRUM Working Group
+  and metrology community. Content and structure are subject to revision.
+feedbackUrl: https://github.com/codata/drum-constants/issues
+repoUrl: https://github.com/codata/drum-constants
+drumWebUrl: https://drum.codata.org/
+apiUrl: https://api.codata.org/drum
+contactEmail: drum@codata.org
+license:
+  name: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  short: CC BY 4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+  codeName: Apache License 2.0
+  codeUrl: https://www.apache.org/licenses/LICENSE-2.0
+parts:
+  - id: I
+    title: "Part I — Foundations"
+    subtitle: Understanding Fundamental Constants & the 2019 SI Redefinition
+  - id: II
+    title: "Part II — NIST Source Files"
+    subtitle: Parsing Challenges, Naming Drift & Historical Quirks
+  - id: III
+    title: "Part III — Technical Architecture"
+    subtitle: YAML Curation, Algebraic DAGs, Precision & Validation
+  - id: IV
+    title: "Part IV — Evolution (1998–2022)"
+    subtitle: A Quarter-Century of CODATA Adjustments
+  - id: V
+    title: "Part V — Reference Encyclopedia"
+    subtitle: Interactive Explorer, Groups, 360 Constants & Units
+  - id: VI
+    title: "Part VI — Semantic Web & APIs"
+    subtitle: Ontology, SI Reference Point, QUDT, SPARQL & AI
+  - id: Appendix
+    title: "Appendices"
+    subtitle: Bibliography, Glossary, Licensing & Roadmap
+nav:
+  - text: Overview
+    url: /
+  - text: Read Book
+    url: /chapters/01-what-are-constants/
+  - text: Explorer
+    url: /constants/
+  - text: Groups
+    url: /groups/si-defining-and-conventional/
+  - text: SI 2019
+    url: /si-redefinition/
+  - text: History
+    url: /history/2022/
+  - text: Quality
+    url: /quality/

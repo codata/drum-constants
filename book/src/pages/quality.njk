@@ -1,0 +1,104 @@
+---
+layout: layouts/base.njk
+title: Dataset Quality & QUDT Audit
+permalink: /quality/
+---
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10" data-pagefind-body>
+    <div class="mb-8">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Part III — Automated Verification</div>
+        <h1 class="text-3xl font-bold tracking-tight mt-1">Dataset Validation &amp; External Alignment</h1>
+        <p class="mt-2 text-sm text-theme-muted">
+            Live audit metrics produced by the 4-layer validation suite (<code>codata-validate</code>) during this book build.
+        </p>
+    </div>
+
+    <!-- Validation Status -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        <div class="drum-card p-4">
+            <div class="text-2xl font-bold {% if generated.stats.validation.error_count == 0 %}text-emerald-600 dark:text-emerald-400{% else %}text-rose-500{% endif %}">
+                {{ generated.stats.validation.error_count }}
+            </div>
+            <div class="text-xs text-theme-muted">Validation Errors</div>
+        </div>
+        <div class="drum-card p-4">
+            <div class="text-2xl font-bold text-amber-600 dark:text-amber-400">{{ generated.stats.validation.warning_count }}</div>
+            <div class="text-xs text-theme-muted">Validation Warnings</div>
+        </div>
+        <div class="drum-card p-4">
+            <div class="text-2xl font-bold">{{ generated.stats.formulas_passed }} / {{ generated.stats.formulas_checked }}</div>
+            <div class="text-xs text-theme-muted">Formula DAG Checks</div>
+        </div>
+        <div class="drum-card p-4">
+            <div class="text-2xl font-bold">{{ generated.stats.nist_checked_values }}</div>
+            <div class="text-xs text-theme-muted">NIST Values Audited</div>
+        </div>
+    </div>
+
+    <!-- Coverage Bars -->
+    <div class="drum-card p-6 mb-8">
+        <h2 class="text-lg font-bold mb-4">External Vocabulary &amp; Curation Coverage</h2>
+        <div class="space-y-4 text-xs">
+            {% for item in generated.stats.coverage %}
+            {% set pctVal = item.mapped | pct(item.total) %}
+            <div>
+                <div class="flex justify-between mb-1">
+                    <span><strong>{{ item.label }}</strong> <span class="text-theme-muted">({{ item.scope }})</span></span>
+                    <span class="font-mono">{{ item.mapped }} / {{ item.total }} ({{ pctVal }}%)</span>
+                </div>
+                <div class="h-2 rounded-full bg-theme-text/10 overflow-hidden">
+                    <div class="h-full bg-sky-500 rounded-full" style="width: {{ pctVal }}%"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Metrological Identity Checks -->
+    <div class="drum-card p-6 mb-8">
+        <h2 class="text-lg font-bold mb-4">Metrological Identity Verification (2022)</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="border-b border-theme-text/15 uppercase text-theme-muted">
+                    <tr>
+                        <th class="py-2 pr-3">Check</th>
+                        <th class="py-2 pr-3">Formula</th>
+                        <th class="py-2 pr-3">Rel. Error</th>
+                        <th class="py-2">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-theme-text/10 font-mono">
+                    {% for ic in generated.stats.validation.identity_checks %}
+                    <tr>
+                        <td class="py-2 pr-3 font-sans font-medium">{{ ic.name }}</td>
+                        <td class="py-2 pr-3"><code>{{ ic.formula }}</code></td>
+                        <td class="py-2 pr-3">{{ ic.rel_error }}</td>
+                        <td class="py-2">{% if ic.passed %}<span class="text-emerald-600 dark:text-emerald-400 font-bold">PASS</span>{% else %}<span class="text-rose-500 font-bold">FAIL</span>{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- IEEE 754 Storage Breakdown -->
+    <div class="drum-card p-6">
+        <h2 class="text-lg font-bold mb-2">IEEE 754 Storage Sufficiency (CODATA 2022)</h2>
+        <p class="text-xs text-theme-muted mb-4">
+            Counts of active 2022 constants by smallest lossless numeric storage type:
+        </p>
+        <div class="grid grid-cols-3 gap-4 text-center text-xs">
+            <div class="p-4 rounded-lg bg-theme-bg/70 border border-theme-text/10">
+                <div class="text-xl font-bold font-mono">{{ generated.stats.storage_2022.float32 }}</div>
+                <div class="text-theme-muted mt-1"><code>float32</code></div>
+            </div>
+            <div class="p-4 rounded-lg bg-theme-bg/70 border border-theme-text/10">
+                <div class="text-xl font-bold font-mono">{{ generated.stats.storage_2022.float64 }}</div>
+                <div class="text-theme-muted mt-1"><code>float64</code></div>
+            </div>
+            <div class="p-4 rounded-lg bg-theme-bg/70 border border-theme-text/10">
+                <div class="text-xl font-bold font-mono text-purple-600 dark:text-purple-400">{{ generated.stats.storage_2022.decimal }}</div>
+                <div class="text-theme-muted mt-1"><code>decimal</code> (&gt;64-bit)</div>
+            </div>
+        </div>
+    </div>
+</div>

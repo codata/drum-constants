@@ -1,0 +1,59 @@
+- id: codata-2022
+  year: 2025
+  authors: Mohr, P. J., Newell, D. B., Taylor, B. N., & Tiesinga, E.
+  title: "CODATA recommended values of the fundamental physical constants: 2022"
+  venue: "Reviews of Modern Physics, 97(2), 025002"
+  doi: "10.1103/RevModPhys.97.025002"
+  url: "https://doi.org/10.1103/RevModPhys.97.025002"
+- id: codata-2018
+  year: 2021
+  authors: Tiesinga, E., Mohr, P. J., Newell, D. B., & Taylor, B. N.
+  title: "CODATA recommended values of the fundamental physical constants: 2018"
+  venue: "Reviews of Modern Physics, 93(2), 025010 / JPCRD 50(3), 033105"
+  doi: "10.1103/RevModPhys.93.025010"
+  url: "https://doi.org/10.1103/RevModPhys.93.025010"
+- id: codata-2017-special
+  year: 2018
+  authors: Mohr, P. J., Newell, D. B., Taylor, B. N., & Tiesinga, E.
+  title: "Data and analysis for the CODATA 2017 special fundamental constants adjustment"
+  venue: "Metrologia, 55(1), 125–146"
+  doi: "10.1088/1681-7575/aa99bc"
+  url: "https://doi.org/10.1088/1681-7575/aa99bc"
+- id: codata-2017-si
+  year: 2018
+  authors: Newell, D. B., Cabiati, F., Fischer, J., Fujii, K., et al.
+  title: "The CODATA 2017 values of h, e, k, and N_A for the revision of the SI"
+  venue: "Metrologia, 55(1), L13–L16"
+  doi: "10.1088/1681-7575/aa950a"
+  url: "https://doi.org/10.1088/1681-7575/aa950a"
+- id: bipm-si-9th
+  year: 2019
+  authors: BIPM (Bureau International des Poids et Mesures)
+  title: "The International System of Units (SI), 9th Edition"
+  venue: "BIPM"
+  url: "https://www.bipm.org/en/publications/si-brochure"
+- id: bipm-si-digital
+  year: 2024
+  authors: BIPM SI Digital Framework
+  title: "SI Reference Point — Machine-Readable SI Units and Defining Constants"
+  venue: "BIPM"
+  url: "https://si-digital-framework.org/"
+- id: nist-srd-121
+  year: 2024
+  authors: NIST Physical Measurement Laboratory
+  title: "NIST Standard Reference Database 121 (SP 961 & SP 959): Fundamental Physical Constants"
+  venue: "National Institute of Standards and Technology"
+  url: "https://physics.nist.gov/cuu/Constants/"
+- id: qudt-constants
+  year: 2024
+  authors: QUDT.org
+  title: "QUDT Quantities, Units, Dimensions and Types — Physical Constants Vocabulary"
+  venue: "QUDT"
+  url: "https://qudt.org/vocab/constant/"
+- id: drum-nature
+  year: 2022
+  authors: Hanisch, R., Chalk, S., et al. (CODATA DRUM Task Group)
+  title: "Stop squandering data: make units of measurement machine-readable"
+  venue: "Nature, 605, 222–224"
+  doi: "10.1038/d41586-022-01233-w"
+  url: "https://www.nature.com/articles/d41586-022-01233-w"

@@ -1,0 +1,97 @@
+---
+layout: layouts/base.njk
+title: 2019 SI Redefinition Showcase
+permalink: /si-redefinition/
+---
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10" data-pagefind-body>
+    <div class="mb-8">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Part I — Interactive Showcase</div>
+        <h1 class="text-3xl font-bold tracking-tight mt-1">The May 20, 2019 SI Redefinition</h1>
+        <p class="mt-2 text-sm text-theme-muted max-w-3xl">
+            Comparing CODATA 2014 (pre-2019 artifact SI, 17 exact constants) against CODATA 2018 &amp; 2022 (revised SI, 81 exact constants).
+            See <a href="/chapters/03-2019-si-redefinition/" class="underline text-sky-600 dark:text-sky-400">Chapter 3</a> for the full historical narrative.
+        </p>
+    </div>
+
+    <!-- 6 Constants that Lost Exactness -->
+    <div class="drum-card p-6 mb-8 border-l-4 border-l-amber-500">
+        <h2 class="text-lg font-bold mb-2">6 Constants That Lost Exactness on May 20, 2019</h2>
+        <p class="text-xs text-theme-muted mb-4">
+            Retiring the infinite-wire Ampère definition of μ₀ and the ¹²C definition of the mole shifted these six constants from exact to experimentally derived (<code>computed_derived</code>):
+        </p>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="border-b border-theme-text/15 uppercase text-theme-muted">
+                    <tr>
+                        <th class="py-2 pr-3">Constant</th>
+                        <th class="py-2 pr-3">2014 (Exact)</th>
+                        <th class="py-2 pr-3">2022 (Measured)</th>
+                        <th class="py-2">2022 u_r</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-theme-text/10 font-mono tabular-nums">
+                    {% for item in generated.si_redefinition.lost_exact %}
+                    <tr>
+                        <td class="py-2 pr-3 font-sans">
+                            <a href="/constants/{{ item.id }}/" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">{{ item.name }}</a>
+                            {% if item.symbol_tex %}<span class="ml-1 text-theme-muted">({{ item.symbol_tex | katex | safe }})</span>{% endif %}
+                        </td>
+                        <td class="py-2 pr-3">{{ item.v2014.value }}</td>
+                        <td class="py-2 pr-3">{{ item.v2022.value }}</td>
+                        <td class="py-2 text-amber-600 dark:text-amber-400">{{ item.v2022.relative_uncertainty }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 10 Terminating Exact Rationals Recovered -->
+    <div class="drum-card p-6 mb-8 border-l-4 border-l-emerald-500">
+        <h2 class="text-lg font-bold mb-2">10 Terminating Exact Rationals Recovered by DRUM (2022)</h2>
+        <p class="text-xs text-theme-muted mb-4">
+            While NIST ASCII tables truncate these to ~10–12 digits with <code>...</code>, exact rational cancellation recovers their complete decimal expansions (<code>is_truncated: false</code>):
+        </p>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="border-b border-theme-text/15 uppercase text-theme-muted">
+                    <tr>
+                        <th class="py-2 pr-3">Constant</th>
+                        <th class="py-2 pr-3">NIST Truncated</th>
+                        <th class="py-2 pr-3">DRUM Complete Exact Value</th>
+                        <th class="py-2">Digits</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-theme-text/10 font-mono tabular-nums">
+                    {% for item in generated.si_redefinition.terminating_rationals %}
+                    <tr>
+                        <td class="py-2 pr-3 font-sans"><a href="/constants/{{ item.id }}/" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">{{ item.name }}</a></td>
+                        <td class="py-2 pr-3 text-theme-muted">{{ item.v2022.value_nist }}...</td>
+                        <td class="py-2 pr-3 text-emerald-600 dark:text-emerald-400 break-all">{{ item.v2022.value }}</td>
+                        <td class="py-2">{{ item.v2022.significant_digits }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 61 Constants that Gained Exactness -->
+    <div class="drum-card p-6">
+        <h2 class="text-lg font-bold mb-2">Constants That Gained Exactness in 2018 ({{ generated.si_redefinition.gained_exact.length }} + {{ generated.si_redefinition.newly_added_exact.length }} Newly Added)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-4 text-xs">
+            {% for item in generated.si_redefinition.gained_exact %}
+            <a href="/constants/{{ item.id }}/" class="p-2.5 rounded border border-theme-text/10 hover:border-emerald-500/50 transition-colors">
+                <div class="font-semibold text-theme-text">{{ item.name }}</div>
+                <div class="font-mono text-[11px] text-theme-muted mt-0.5">2014 u_r: {{ item.v2014.relative_uncertainty }} &rarr; <span class="text-emerald-600 dark:text-emerald-400">exact</span></div>
+            </a>
+            {% endfor %}
+            {% for item in generated.si_redefinition.newly_added_exact %}
+            <a href="/constants/{{ item.id }}/" class="p-2.5 rounded border border-theme-text/10 hover:border-cyan-500/50 transition-colors">
+                <div class="font-semibold text-theme-text">{{ item.name }}</div>
+                <div class="font-mono text-[11px] text-cyan-600 dark:text-cyan-400 mt-0.5">New in 2018 (exact)</div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>

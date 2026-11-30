@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
+    <meta name="description" content="{{ description | default(site.tagline) }}">
+
+    <meta property="og:title" content="{% if title %}{{ title }} — {{ site.name }}{% else %}{{ site.name }}{% endif %}">
+    <meta property="og:description" content="{{ description | default(site.tagline) }}">
+    <meta property="og:type" content="book">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Offline KaTeX CSS -->
+    <link rel="stylesheet" href="/assets/katex/katex.min.css">
+    <!-- DRUM Tailwind CSS -->
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <!-- Pagefind UI -->
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
+
+    <!-- Alpine JS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/persist@3.14.8/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+
+    <!-- Global Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Book",
+      "name": "{{ site.name }}",
+      "description": "{{ site.tagline | escape }}",
+      "license": "{{ site.license.url }}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "CODATA DRUM Task Group",
+        "url": "{{ site.drumWebUrl }}",
+        "email": "{{ site.contactEmail }}"
+      },
+      "inLanguage": "en",
+      "version": "CODATA {{ generated.stats.latest_version }} / Schema {{ generated.stats.schema_version }} (Initial Draft)"
+    }
+    </script>
+    {% block head_extra %}{% endblock %}
+</head>
+<body x-data="{ theme: $persist('dark'), menuOpen: false, searchOpen: false }"
+      @keydown.window.cmd.k.prevent="searchOpen = true; $nextTick(() => initPagefind())"
+      @keydown.window.ctrl.k.prevent="searchOpen = true; $nextTick(() => initPagefind())"
+      @keydown.escape.window="searchOpen = false"
+      :data-theme="theme"
+      class="antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Subtle DRUM Abstract Rings Texture -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none opacity-25 select-none">
+        <div class="absolute inset-0 flex items-center justify-end overflow-hidden">
+            <div class="absolute w-[800px] h-[800px] right-[-12%] rounded-full border border-theme-text/20 flex items-center justify-center">
+                <div class="w-[600px] h-[600px] rounded-full border border-theme-text/20 flex items-center justify-center">
+                    <div class="w-[400px] h-[400px] rounded-full border border-theme-text/20"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prominent Initial Draft Banner -->
+    <div id="draft-banner" class="bg-amber-400/95 dark:bg-amber-500/90 text-slate-950 py-1.5 px-4 text-center text-xs font-semibold tracking-wide relative z-[60] border-b border-amber-600/30">
+        <span class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+            <span class="px-1.5 py-0.5 rounded bg-slate-950 text-amber-300 uppercase text-[10px] font-bold tracking-wider">Initial Draft</span>
+            <span>Open for review and comments by the CODATA DRUM Working Group &amp; metrology community.</span>
+            <a href="{{ site.feedbackUrl }}" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 font-bold hover:opacity-80">Share Feedback &rarr;</a>
+        </span>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="sticky top-0 z-50 w-full glass shadow-sm">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <a href="/" class="flex items-center gap-2.5 group shrink-0">
+                        <img class="h-8 w-auto transition-transform duration-200 group-hover:scale-105" src="/assets/images/drum_logo_150x100.png" alt="DRUM Logo">
+                        <span class="hidden sm:inline-block font-heading font-bold text-base tracking-tight text-theme-text">
+                            Book of Fundamental Constants
+                        </span>
+                    </a>
+                    <span class="hidden lg:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30">
+                        CODATA {{ generated.stats.latest_version }}
+                    </span>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    {% for item in site.nav %}
+                    <a href="{{ item.url }}" class="px-2.5 py-1.5 rounded-md text-sm font-medium text-theme-muted hover:text-theme-text hover:bg-theme-text/5 transition-colors">
+                        {{ item.text }}
+                    </a>
+                    {% endfor %}
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button @click="searchOpen = true; $nextTick(() => initPagefind())"
+                            type="button"
+                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-theme-text/5 hover:bg-theme-text/10 border border-theme-text/10 text-theme-muted hover:text-theme-text transition-colors"
+                            title="Search book and all 360 constants (Cmd+K)">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <span class="hidden sm:inline">Search</span>
+                        <kbd class="hidden lg:inline px-1.5 py-0.5 text-[10px] rounded bg-theme-bg/70 border border-theme-text/15">⌘K</kbd>
+                    </button>
+
+                    <a href="https://codata.org" target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:flex items-center px-2.5 py-1.5 rounded-full bg-theme-surface/70 border border-theme-text/10 hover:border-theme-accent/40 transition-all"
+                       title="CODATA">
+                        <img src="/assets/images/codata-logo.svg" alt="CODATA" class="h-4 w-auto">
+                    </a>
+
+                    <button @click="theme = (theme === 'light' ? 'dark' : 'light')"
+                            type="button"
+                            class="p-2 rounded-full hover:bg-theme-text/10 transition-colors border border-theme-text/10"
+                            :title="theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'">
+                        <svg x-show="theme === 'dark'" class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+                        <svg x-show="theme === 'light'" style="display: none;" class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+
+                    <button @click="menuOpen = !menuOpen" type="button" class="md:hidden p-2 rounded-md hover:bg-theme-text/10">
+                        <span class="sr-only">Menu</span>
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Nav -->
+        <div x-show="menuOpen" style="display: none;" class="md:hidden glass border-t border-theme-text/10 px-4 py-3 space-y-1">
+            {% for item in site.nav %}
+            <a href="{{ item.url }}" @click="menuOpen = false" class="block px-3 py-2 rounded-md text-sm font-medium hover:bg-theme-text/10">{{ item.text }}</a>
+            {% endfor %}
+        </div>
+    </header>
+
+    <!-- Search Modal (Pagefind) -->
+    <div x-show="searchOpen" style="display: none;" class="fixed inset-0 z-[70] flex items-start justify-center pt-16 px-4 bg-slate-950/70 backdrop-blur-sm" @click.self="searchOpen = false">
+        <div class="w-full max-w-2xl drum-card p-5 shadow-2xl max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-theme-muted">Search DRUM Constants Book</h2>
+                <button @click="searchOpen = false" class="text-xs px-2 py-1 rounded border border-theme-text/15 hover:bg-theme-text/10">ESC</button>
+            </div>
+            <div id="pagefind-search"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        {{ content | safe }}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-theme-surface/50 py-10 border-t border-theme-text/10 mt-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <img class="h-8 w-auto" src="/assets/images/codata-logo.svg" alt="CODATA Logo">
+                        <span class="font-heading font-semibold text-sm">CODATA DRUM Task Group</span>
+                    </div>
+                    <p class="text-sm text-theme-muted max-w-md leading-relaxed">{{ site.tagline }}</p>
+                    <p class="text-xs text-theme-muted">
+                        <strong>Status:</strong> {{ site.statusBadge }} &middot;
+                        <strong>License:</strong>
+                        <a href="{{ site.license.url }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-theme-text">{{ site.license.name }}</a>
+                        (prose, data &amp; ontology); software under
+                        <a href="{{ site.license.codeUrl }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-theme-text">{{ site.license.codeName }}</a>.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-theme-muted">Publication</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm">
+                        <li><a href="/" class="text-theme-muted hover:text-theme-text">Table of Contents</a></li>
+                        <li><a href="/constants/" class="text-theme-muted hover:text-theme-text">Constants Explorer (360)</a></li>
+                        <li><a href="/si-redefinition/" class="text-theme-muted hover:text-theme-text">2019 SI Redefinition</a></li>
+                        <li><a href="/units/" class="text-theme-muted hover:text-theme-text">Units &amp; UCUM</a></li>
+                        <li><a href="/quality/" class="text-theme-muted hover:text-theme-text">Dataset &amp; QUDT Quality</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-theme-muted">DRUM Ecosystem</h3>
+                    <ul class="mt-3 space-y-1.5 text-sm">
+                        <li><a href="{{ site.drumWebUrl }}" target="_blank" rel="noopener noreferrer" class="text-theme-muted hover:text-theme-text">DRUM Website (drum.codata.org)</a></li>
+                        <li><a href="{{ site.apiUrl }}" target="_blank" rel="noopener noreferrer" class="text-theme-muted hover:text-theme-text">DRUM Constants API</a></li>
+                        <li><a href="{{ site.repoUrl }}" target="_blank" rel="noopener noreferrer" class="text-theme-muted hover:text-theme-text">GitHub: codata/drum-constants</a></li>
+                        <li><a href="mailto:{{ site.contactEmail }}" class="text-theme-muted hover:text-theme-text">{{ site.contactEmail }}</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Feedback Button -->
+    <a id="feedback-btn" href="{{ site.feedbackUrl }}" target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full bg-theme-surface/90 backdrop-blur-lg border border-theme-text/15 text-xs font-semibold text-theme-text shadow-lg hover:bg-theme-accent hover:text-theme-accent-fg transition-all">
+        <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+        Review Feedback
+    </a>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script>
+        let pagefindInited = false;
+        function initPagefind() {
+            if (pagefindInited || typeof PagefindUI === 'undefined') return;
+            pagefindInited = true;
+            new PagefindUI({ element: "#pagefind-search", showSubResults: true, resetStyles: false, baseUrl: "{{ '/' | url }}" });
+        }
+    </script>
+</body>
+</html>

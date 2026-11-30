@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+title: Units & UCUM / SI Reference
+permalink: /units/
+---
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10"
+     x-data="{ q: '' }" data-pagefind-body>
+    <div class="mb-6">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Part V — Units &amp; Harmonization</div>
+        <h1 class="text-3xl font-bold tracking-tight mt-1">Units of Measurement ({{ generated.units.length }})</h1>
+        <p class="mt-2 text-sm text-theme-muted">
+            All physical units used across CODATA constants, harmonized with UCUM and the BIPM SI Digital Framework (SI Reference Point).
+        </p>
+    </div>
+
+    <div class="mb-4 max-w-md">
+        <input type="text" x-model="q" placeholder="Filter units by ID, name, or UCUM code..."
+               class="w-full px-3 py-2 rounded-lg drum-card text-sm focus:outline-none focus:border-sky-500">
+    </div>
+
+    <div class="drum-card overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <thead class="border-b border-theme-text/15 uppercase text-theme-muted bg-theme-surface/40">
+                <tr>
+                    <th class="px-4 py-3">Unit ID</th>
+                    <th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">UCUM</th>
+                    <th class="px-4 py-3">SI Reference Point</th>
+                    <th class="px-4 py-3">Constants</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-theme-text/10">
+                {% for u in generated.units %}
+                <tr id="{{ u.id }}"
+                    x-show="!q || '{{ u.id | lower }} {{ u.name | lower }} {{ (u.ucum_id or '') | lower }}'.includes(q.toLowerCase())"
+                    class="hover:bg-theme-text/5">
+                    <td class="px-4 py-2.5 font-mono font-semibold">{{ u.id }}</td>
+                    <td class="px-4 py-2.5">{{ u.name }}</td>
+                    <td class="px-4 py-2.5 font-mono">
+                        {% if u.ucum_uri %}<a href="{{ u.ucum_uri }}" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">{{ u.ucum_id }}</a>{% else %}<span class="text-theme-muted">—</span>{% endif %}
+                    </td>
+                    <td class="px-4 py-2.5 font-mono">
+                        {% if u.si_uri %}<a href="{{ u.si_uri }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 hover:underline">{{ u.si_id }}</a>{% else %}<span class="text-theme-muted">—</span>{% endif %}
+                    </td>
+                    <td class="px-4 py-2.5">
+                        <span class="font-mono font-semibold">{{ u.constant_count }}</span>
+                        {% if u.constants.length > 0 %}
+                        <span class="text-theme-muted ml-1">
+                            ({% for c in u.constants.slice(0, 3) %}<a href="/constants/{{ c.id }}/" class="underline hover:text-theme-text">{{ c.id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if u.constants.length > 3 %}, +{{ u.constants.length - 3 }} more{% endif %})
+                        </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

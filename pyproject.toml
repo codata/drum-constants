@@ -49,6 +49,7 @@ codata-validate = "utils.validate:app"
 codata-report = "utils.report:app"
 codata-editor = "utils.editor:app"
 codata-compare-qudt = "utils.compare_qudt:main"
+codata-book-data = "utils.book_data:app"
 nist-repackage = "nist.repackage:main"
 
 [tool.setuptools.packages.find]

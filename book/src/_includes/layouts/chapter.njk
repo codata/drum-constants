@@ -1,0 +1,120 @@
+---
+layout: layouts/base.njk
+---
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+        <!-- Left Book Navigation -->
+        <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-3 space-y-5 text-sm">
+                <div>
+                    <a href="/" class="text-xs font-semibold uppercase tracking-wider text-theme-muted hover:text-theme-text">&larr; Book Cover &amp; Contents</a>
+                </div>
+                {% for part in site.parts %}
+                    {% set partChapters = [] %}
+                    {% for ch in collections.chapters %}
+                        {% if ch.data.part == part.id %}
+                            {% set partChapters = (partChapters.push(ch), partChapters) %}
+                        {% endif %}
+                    {% endfor %}
+                    {% if partChapters.length > 0 %}
+                    <div>
+                        <div class="text-xs font-bold uppercase tracking-wider text-theme-muted mb-1.5">{{ part.title }}</div>
+                        <ul class="space-y-1 border-l border-theme-text/15 pl-3">
+                            {% for ch in partChapters %}
+                            <li>
+                                <a href="{{ ch.url }}"
+                                   class="block py-1 text-xs leading-snug transition-colors {% if ch.url == page.url %}font-semibold text-sky-600 dark:text-sky-400{% else %}text-theme-muted hover:text-theme-text{% endif %}">
+                                    {{ ch.data.navTitle | default(ch.data.title) }}
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-theme-muted mb-1.5">Part V — Reference</div>
+                    <ul class="space-y-1 border-l border-theme-text/15 pl-3 text-xs">
+                        <li><a href="/constants/" class="block py-1 text-theme-muted hover:text-theme-text">Constants Explorer (360)</a></li>
+                        <li><a href="/si-redefinition/" class="block py-1 text-theme-muted hover:text-theme-text">2019 SI Redefinition</a></li>
+                        <li><a href="/units/" class="block py-1 text-theme-muted hover:text-theme-text">Units &amp; UCUM</a></li>
+                        <li><a href="/taxonomy/" class="block py-1 text-theme-muted hover:text-theme-text">Concept Taxonomy <span class="text-[10px] text-amber-500">(WIP)</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Prose Column -->
+        <article class="lg:col-span-7 min-w-0" data-pagefind-body>
+            <div class="mb-6">
+                {% if partTitle %}
+                <div class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">{{ partTitle }}</div>
+                {% endif %}
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-theme-text">{{ title }}</h1>
+                {% if subtitle %}
+                <p class="mt-2 text-base text-theme-muted">{{ subtitle }}</p>
+                {% endif %}
+            </div>
+
+            <div class="prose dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-table:text-sm">
+                {{ content | safe }}
+            </div>
+
+            <!-- Prev / Next Chapter Navigation -->
+            {% set prevCh = null %}
+            {% set nextCh = null %}
+            {% set found = false %}
+            {% for ch in collections.chapters %}
+                {% if found and not nextCh %}
+                    {% set nextCh = ch %}
+                {% endif %}
+                {% if ch.url == page.url %}
+                    {% set found = true %}
+                {% endif %}
+                {% if not found %}
+                    {% set prevCh = ch %}
+                {% endif %}
+            {% endfor %}
+            <div class="mt-12 pt-6 border-t border-theme-text/15 flex flex-col sm:flex-row justify-between gap-4 no-print">
+                {% if prevCh %}
+                <a href="{{ prevCh.url }}" class="drum-card px-4 py-3 hover:border-sky-500/50 transition-colors flex-1">
+                    <div class="text-[11px] uppercase tracking-wider text-theme-muted">&larr; Previous</div>
+                    <div class="text-sm font-semibold mt-0.5">{{ prevCh.data.title }}</div>
+                </a>
+                {% else %}
+                <div class="flex-1"></div>
+                {% endif %}
+                {% if nextCh %}
+                <a href="{{ nextCh.url }}" class="drum-card px-4 py-3 hover:border-sky-500/50 transition-colors flex-1 text-right">
+                    <div class="text-[11px] uppercase tracking-wider text-theme-muted">Next &rarr;</div>
+                    <div class="text-sm font-semibold mt-0.5">{{ nextCh.data.title }}</div>
+                </a>
+                {% endif %}
+            </div>
+        </article>
+
+        <!-- Right On-This-Page TOC -->
+        <aside class="hidden lg:block lg:col-span-2">
+            <div class="sticky top-24 text-xs space-y-2">
+                <div class="font-bold uppercase tracking-wider text-theme-muted">On This Page</div>
+                <nav id="chapter-toc" class="space-y-1.5 border-l border-theme-text/15 pl-3 text-theme-muted"></nav>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const toc = document.getElementById("chapter-toc");
+    if (!toc) return;
+    const headings = document.querySelectorAll("article .prose h2, article .prose h3");
+    headings.forEach((h) => {
+        if (!h.id) return;
+        const a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = h.textContent.replace(/#$/, "").trim();
+        a.className = "block hover:text-theme-text transition-colors " + (h.tagName === "H3" ? "pl-2 text-[11px] opacity-85" : "font-medium");
+        toc.appendChild(a);
+    });
+});
+</script>

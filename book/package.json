@@ -1,0 +1,34 @@
+{
+  "name": "drum-constants-book",
+  "version": "0.1.0",
+  "description": "DRUM Book of Fundamental Constants (Initial Draft for Review)",
+  "private": true,
+  "scripts": {
+    "prestart": "node -e \"require('fs').mkdirSync('_site/assets/css', { recursive: true })\"",
+    "start": "npm-run-all -p dev:*",
+    "dev:11ty": "eleventy --serve --watch",
+    "dev:tailwind": "tailwindcss -i ./src/styles/tailwind.css -o ./_site/assets/css/style.css --watch",
+    "prebuild": "node -e \"require('fs').mkdirSync('_site/assets/css', { recursive: true })\"",
+    "build": "npm-run-all -s build:eleventy build:tailwind build:pagefind",
+    "build:eleventy": "eleventy",
+    "build:tailwind": "tailwindcss -i ./src/styles/tailwind.css -o ./_site/assets/css/style.css --minify",
+    "build:pagefind": "pagefind --site _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@tailwindcss/cli": "^4.0.0",
+    "@tailwindcss/typography": "^0.5.15",
+    "alpinejs": "^3.14.8",
+    "js-yaml": "^4.1.0",
+    "katex": "^0.16.11",
+    "markdown-it": "^14.1.1",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-link-attributes": "^4.0.1",
+    "npm-run-all": "^4.1.5",
+    "pagefind": "^1.3.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": []
+  }
+}

@@ -1,0 +1,76 @@
+---
+pagination:
+  data: generated.groups
+  size: 1
+  alias: group
+permalink: "/groups/{{ group.slug }}/"
+layout: layouts/base.njk
+eleventyComputed:
+  title: "{{ group.title }}"
+  description: "{{ group.description }}"
+---
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10" data-pagefind-body>
+    <div class="lg:grid lg:grid-cols-12 lg:gap-8">
+        <!-- Group Sidebar -->
+        <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-24 space-y-2 text-xs">
+                <div class="font-bold uppercase tracking-wider text-theme-muted mb-2">12 Thematic Groups</div>
+                {% for g in generated.groups %}
+                <a href="/groups/{{ g.slug }}/"
+                   class="flex items-center justify-between px-3 py-2 rounded-lg transition-colors {% if g.slug == group.slug %}bg-sky-500/15 text-sky-700 dark:text-sky-300 font-semibold{% else %}text-theme-muted hover:bg-theme-text/5 hover:text-theme-text{% endif %}">
+                    <span>{{ g.short_title }}</span>
+                    <span class="font-mono opacity-75">{{ g.count }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </aside>
+
+        <!-- Group Content -->
+        <div class="lg:col-span-9 min-w-0">
+            <div class="mb-6">
+                <div class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Part V — Thematic Group</div>
+                <h1 class="text-3xl font-bold tracking-tight mt-1">{{ group.title }}</h1>
+                <p class="mt-2 text-sm text-theme-muted leading-relaxed">{{ group.description }}</p>
+                <div class="mt-4 flex flex-wrap gap-3 text-xs">
+                    <span class="px-2.5 py-1 rounded-full drum-card"><strong>{{ group.count }}</strong> constants</span>
+                    <span class="px-2.5 py-1 rounded-full drum-card"><strong>{{ group.exact_count }}</strong> exact</span>
+                    <span class="px-2.5 py-1 rounded-full drum-card"><strong>{{ group.decimal_required_count }}</strong> require <code>decimal</code></span>
+                </div>
+            </div>
+
+            <div class="drum-card overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="border-b border-theme-text/15 text-xs uppercase text-theme-muted bg-theme-surface/40">
+                        <tr>
+                            <th class="px-4 py-3">Symbol</th>
+                            <th class="px-4 py-3">Constant</th>
+                            <th class="px-4 py-3">Value</th>
+                            <th class="px-4 py-3">Unit</th>
+                            <th class="px-4 py-3">Role</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-theme-text/10">
+                        {% for c in group.constants %}
+                        <tr class="hover:bg-theme-text/5 transition-colors">
+                            <td class="px-4 py-3 text-sm">{% if c.symbol_tex %}{{ c.symbol_tex | katex | safe }}{% else %}—{% endif %}</td>
+                            <td class="px-4 py-3">
+                                <a href="/constants/{{ c.id }}/" class="font-semibold text-sky-600 dark:text-sky-400 hover:underline">{{ c.name }}</a>
+                                <div class="text-[11px] font-mono text-theme-muted">{{ c.id }}</div>
+                            </td>
+                            <td class="px-4 py-3 font-mono text-xs tabular-nums max-w-[220px] truncate">{{ c.current.value if c.current else "—" }}</td>
+                            <td class="px-4 py-3 font-mono text-xs text-theme-muted">{{ c.unit_nist | default("1") }}</td>
+                            <td class="px-4 py-3 text-xs">
+                                {% if c.is_deprecated %}
+                                <span class="px-2 py-0.5 rounded-full border text-[11px] bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30">Deprecated</span>
+                                {% elif c.current %}
+                                <span class="px-2 py-0.5 rounded-full border text-[11px] {{ c.current.adjustment_role | roleBadgeClass }}">{{ c.current.role_label }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

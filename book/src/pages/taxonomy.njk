@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+title: Concept Taxonomy (Experimental)
+permalink: /taxonomy/
+---
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10"
+     x-data="{ q: '', onlyQty: false }" data-pagefind-body>
+    <div class="mb-6">
+        <div class="inline-flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40">
+                Experimental — Research in Progress
+            </span>
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight">SKOS Concept &amp; Quantity Taxonomy</h1>
+        <p class="mt-2 text-sm text-theme-muted max-w-3xl">
+            Exploratory view of the <code>codata:Concept</code> ({{ generated.concepts.length }} nodes) and <code>codata:Quantity</code> ({{ generated.stats.total_quantities }} nodes) layer.
+        </p>
+        <div class="mt-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-theme-text max-w-3xl">
+            <strong>Experimental Notice:</strong> The SKOS Concept layer in <code>data/concepts.yaml</code> is actively evolving research in progress.
+            Concept boundaries, <code>broader</code>/<code>parts</code> hierarchies, and definitions are subject to substantial revision as DRUM and partner metrology communities harmonize semantic conventions.
+        </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 mb-5 text-xs">
+        <input type="text" x-model="q" placeholder="Filter concepts..."
+               class="px-3 py-2 rounded-lg drum-card text-sm w-64 focus:outline-none focus:border-sky-500">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" x-model="onlyQty" class="rounded">
+            <span>Quantities only ({{ generated.stats.total_quantities }})</span>
+        </label>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+        {% for cp in generated.concepts %}
+        <div class="drum-card p-4"
+             x-show="(!onlyQty || {{ cp.is_quantity | json }}) && (!q || '{{ cp.id | lower }} {{ cp.name | lower }}'.includes(q.toLowerCase()))">
+            <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-sm text-theme-text">{{ cp.name }}</div>
+                {% if cp.is_quantity %}
+                <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-semibold">Quantity</span>
+                {% endif %}
+            </div>
+            <div class="font-mono text-[11px] text-theme-muted mt-0.5">{{ cp.id }}</div>
+            {% if cp.definition %}
+            <p class="mt-2 text-theme-muted">{{ cp.definition }}</p>
+            {% endif %}
+            {% if cp.constants.length > 0 %}
+            <div class="mt-2 pt-2 border-t border-theme-text/10 flex flex-wrap gap-1.5">
+                {% for c in cp.constants %}
+                <a href="/constants/{{ c.id }}/" class="text-sky-600 dark:text-sky-400 hover:underline">{{ c.name }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>

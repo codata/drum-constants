@@ -1,0 +1,289 @@
+---
+pagination:
+  data: generated.constants
+  size: 1
+  alias: constant
+permalink: "/constants/{{ constant.id }}/"
+layout: layouts/constant.njk
+eleventyComputed:
+  title: "{{ constant.name }}"
+  description: "CODATA DRUM reference for {{ constant.name }} ({{ constant.id }}): value, uncertainty, formula DAG, historical evolution (1998-2022), and FAIR semantic identifiers."
+---
+{% set cur = constant.current %}
+<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8" data-pagefind-body>
+    <!-- Breadcrumbs -->
+    <nav class="text-xs text-theme-muted mb-4 flex flex-wrap items-center gap-1.5">
+        <a href="/" class="hover:text-theme-text">Book</a>
+        <span>/</span>
+        <a href="/constants/" class="hover:text-theme-text">Constants</a>
+        {% if constant.primary_group %}
+        <span>/</span>
+        <a href="/groups/{{ constant.primary_group.slug }}/" class="hover:text-theme-text">{{ constant.primary_group.short_title }}</a>
+        {% endif %}
+        <span>/</span>
+        <span class="text-theme-text font-medium">{{ constant.id }}</span>
+    </nav>
+
+    <!-- Hero Value Card -->
+    <div class="drum-card p-6 sm:p-8 mb-6"
+         x-data="{ copied: '' }">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                    {% if constant.is_deprecated %}
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30">
+                        Deprecated (Retired before {{ constant.latest_version }})
+                    </span>
+                    {% elif cur %}
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ cur.adjustment_role | roleBadgeClass }}">
+                        {{ cur.role_label }}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-mono border {{ cur.recommended_numeric_type | storageBadgeClass }}">
+                        {{ cur.recommended_numeric_type }} ({{ cur.significant_digits }} digits)
+                    </span>
+                    {% endif %}
+                    {% if cur and cur.value_source == "computed" %}
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30">
+                        DRUM Precision Upgraded
+                    </span>
+                    {% endif %}
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight flex flex-wrap items-center gap-3">
+                    {% if constant.symbol_tex %}
+                    <span class="px-3 py-1 rounded-lg bg-theme-text/5 border border-theme-text/10 text-xl">
+                        {{ constant.symbol_tex | katex | safe }}
+                    </span>
+                    {% endif %}
+                    <span>{{ constant.name }}</span>
+                </h1>
+                {% if constant.name_fr %}
+                <p class="mt-1 text-sm text-theme-muted italic">{{ constant.name_fr }}</p>
+                {% endif %}
+            </div>
+
+            <div class="text-right font-mono text-xs text-theme-muted shrink-0">
+                <div>ID: <span class="text-theme-text font-semibold">{{ constant.id }}</span></div>
+                {% if constant.ids.NIST %}<div>NIST: <span class="text-theme-text">{{ constant.ids.NIST }}</span></div>{% endif %}
+            </div>
+        </div>
+
+        {% if cur %}
+        <div class="mt-6 p-4 sm:p-5 rounded-xl bg-theme-bg/80 border border-theme-text/15">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-1">
+                {% if constant.is_deprecated %}Last Published Value (CODATA {{ cur.version }}){% else %}CODATA {{ cur.version }} Recommended Value{% endif %}
+            </div>
+            <div class="font-mono text-lg sm:text-2xl font-bold tabular-nums break-all text-theme-text">
+                {{ cur.value }}
+                {% if constant.unit_nist %}<span class="text-base font-normal text-sky-600 dark:text-sky-400 ml-1">{{ constant.unit_nist }}</span>{% endif %}
+            </div>
+            <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-xs text-theme-muted font-mono">
+                {% if cur.is_exact %}
+                <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Exact (u = 0)</span>
+                {% else %}
+                <span>Standard uncertainty u: <strong class="text-theme-text">{{ cur.uncertainty }}</strong></span>
+                {% if cur.relative_uncertainty %}
+                <span>Relative u_r: <strong class="text-theme-text">{{ cur.relative_uncertainty }}</strong></span>
+                {% endif %}
+                {% endif %}
+            </div>
+
+            <!-- Copy Buttons -->
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+                <button @click="navigator.clipboard.writeText('{{ cur.value }}'); copied='val'; setTimeout(()=>copied='', 1500)"
+                        class="px-2.5 py-1 rounded border border-theme-text/15 hover:bg-theme-text/10 font-medium">
+                    <span x-text="copied==='val' ? 'Copied!' : 'Copy Value'"></span>
+                </button>
+                <button @click="navigator.clipboard.writeText('Decimal(\'{{ cur.value }}\')'); copied='py'; setTimeout(()=>copied='', 1500)"
+                        class="px-2.5 py-1 rounded border border-theme-text/15 hover:bg-theme-text/10 font-medium">
+                    <span x-text="copied==='py' ? 'Copied!' : 'Copy Python Decimal'"></span>
+                </button>
+                {% if constant.symbol_tex %}
+                <button @click="navigator.clipboard.writeText('{{ constant.symbol_tex | replace('\\', '\\\\') }}'); copied='tex'; setTimeout(()=>copied='', 1500)"
+                        class="px-2.5 py-1 rounded border border-theme-text/15 hover:bg-theme-text/10 font-medium">
+                    <span x-text="copied==='tex' ? 'Copied!' : 'Copy LaTeX Symbol'"></span>
+                </button>
+                {% endif %}
+                <button @click="navigator.clipboard.writeText('{{ constant.w3id_uri }}'); copied='uri'; setTimeout(()=>copied='', 1500)"
+                        class="px-2.5 py-1 rounded border border-theme-text/15 hover:bg-theme-text/10 font-medium">
+                    <span x-text="copied==='uri' ? 'Copied!' : 'Copy W3ID URI'"></span>
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Two-Source Precision Callout (when DRUM upgraded NIST-truncated value) -->
+    {% if cur and cur.value_source == "computed" %}
+    <div class="drum-card p-5 mb-6 border-l-4 border-l-cyan-500">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300 mb-2">
+            Two-Source Precision Upgrade (NIST Traceability + Exact/Decimal128)
+        </h2>
+        <p class="text-xs text-theme-muted mb-3">
+            {% if not cur.is_truncated %}
+            NIST ASCII tables truncate this exact constant with <code>...</code>, but exact rational evaluation in DRUM recovers its <strong>complete terminating decimal expansion</strong> ({{ cur.significant_digits }} digits, <code>is_truncated: false</code>).
+            {% else %}
+            NIST ASCII tables truncate this exact constant to ~10–12 digits with <code>...</code>. DRUM preserves the verbatim NIST string while elevating the primary value to <strong>34 significant digits (IEEE 754 decimal128)</strong>.
+            {% endif %}
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+            <div class="p-3 rounded bg-theme-bg/70 border border-theme-text/10">
+                <div class="text-theme-muted mb-1">NIST Verbatim (<code>value_nist</code>, truncated):</div>
+                <div class="break-all">{{ cur.value_nist }}...</div>
+            </div>
+            <div class="p-3 rounded bg-theme-bg/70 border border-theme-text/10">
+                <div class="text-theme-muted mb-1">DRUM Primary (<code>value</code>, {{ cur.significant_digits }} sig. digits):</div>
+                <div class="break-all text-cyan-700 dark:text-cyan-300">{{ cur.value }}</div>
+            </div>
+        </div>
+        <div class="mt-2 text-[11px] text-theme-muted">
+            IEEE 754 Storage Sufficiency: <code>fits_float32={{ cur.fits_float32 }}</code> &middot;
+            <code>fits_float64={{ cur.fits_float64 }}</code> &middot;
+            Recommended: <strong>{{ cur.recommended_numeric_type }}</strong>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Formula & Dependency DAG -->
+    {% if constant.formula or constant.used_in.length > 0 %}
+    <div class="drum-card p-6 mb-6">
+        <h2 class="text-lg font-bold mb-3">Algebraic Definition &amp; Dependency Graph</h2>
+        {% if constant.formula_tex %}
+        <div class="p-4 rounded-lg bg-theme-bg/70 border border-theme-text/10 overflow-x-auto mb-3 text-center">
+            {{ constant.formula_tex | katex(true) | safe }}
+        </div>
+        {% endif %}
+        {% if constant.formula %}
+        <div class="text-xs font-mono text-theme-muted mb-4">
+            Safe AST Formula: <code class="text-theme-text">{{ constant.formula }}</code>
+        </div>
+        {% endif %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+                <div class="font-semibold uppercase tracking-wider text-theme-muted mb-2">Derived From ({{ constant.derived_from.length }})</div>
+                {% if constant.derived_from.length > 0 %}
+                <div class="flex flex-wrap gap-1.5">
+                    {% for dep in constant.derived_from %}
+                    <a href="/constants/{{ dep.id }}/" class="px-2.5 py-1 rounded-md bg-theme-text/5 hover:bg-sky-500/15 border border-theme-text/10 transition-colors">
+                        {% if dep.symbol_tex %}{{ dep.symbol_tex | katex | safe }} {% endif %}{{ dep.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-theme-muted italic">Independent baseline or adjusted variable (no upstream formula inputs).</p>
+                {% endif %}
+            </div>
+            <div>
+                <div class="font-semibold uppercase tracking-wider text-theme-muted mb-2">Used To Compute ({{ constant.used_in.length }})</div>
+                {% if constant.used_in.length > 0 %}
+                <div class="flex flex-wrap gap-1.5">
+                    {% for u in constant.used_in %}
+                    <a href="/constants/{{ u.id }}/" class="px-2.5 py-1 rounded-md bg-theme-text/5 hover:bg-sky-500/15 border border-theme-text/10 transition-colors">
+                        {% if u.symbol_tex %}{{ u.symbol_tex | katex | safe }} {% endif %}{{ u.name }}
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-theme-muted italic">Terminal constant (no downstream constants depend on it).</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Historical Evolution (1998-2022) -->
+    <div class="drum-card p-6 mb-6">
+        <h2 class="text-lg font-bold mb-4">Historical Evolution Across CODATA Releases ({{ constant.version_count }} editions)</h2>
+
+        {% if constant.evolution_svg or constant.uncertainty_svg %}
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+            {% if constant.evolution_svg %}
+            <div class="p-3 rounded-lg bg-theme-bg/60 border border-theme-text/10">
+                {{ constant.evolution_svg | safe }}
+            </div>
+            {% endif %}
+            {% if constant.uncertainty_svg %}
+            <div class="p-3 rounded-lg bg-theme-bg/60 border border-theme-text/10">
+                {{ constant.uncertainty_svg | safe }}
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="border-b border-theme-text/15 uppercase text-theme-muted">
+                    <tr>
+                        <th class="py-2 pr-3">Release</th>
+                        <th class="py-2 pr-3">Value</th>
+                        <th class="py-2 pr-3">Uncertainty (u)</th>
+                        <th class="py-2 pr-3">Rel. u_r</th>
+                        <th class="py-2 pr-3">Role</th>
+                        <th class="py-2">Shift vs Prev</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-theme-text/10 font-mono tabular-nums">
+                    {% for v in constant.values %}
+                    <tr>
+                        <td class="py-2 pr-3 font-semibold"><a href="/history/{{ v.version }}/" class="text-sky-600 dark:text-sky-400 hover:underline">{{ v.version }}</a></td>
+                        <td class="py-2 pr-3 break-all">{{ v.value }}</td>
+                        <td class="py-2 pr-3">{% if v.is_exact %}<span class="text-emerald-600 dark:text-emerald-400">(exact)</span>{% else %}{{ v.uncertainty }}{% endif %}</td>
+                        <td class="py-2 pr-3">{{ v.relative_uncertainty | default("0") }}</td>
+                        <td class="py-2 pr-3 font-sans">
+                            <span class="px-2 py-0.5 rounded-full text-[11px] border {{ v.adjustment_role | roleBadgeClass }}">{{ v.role_label }}</span>
+                        </td>
+                        <td class="py-2 text-theme-muted">
+                            {% if v.prev_version %}
+                                {% if v.sigma_shift %}{{ v.sigma_shift }}σ{% endif %}
+                                {% if v.uncertainty_improvement %} ({{ v.uncertainty_improvement }}× u){% endif %}
+                            {% else %}—{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Semantic Identity & External Crosswalks -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="drum-card p-6 text-xs space-y-2.5">
+            <h2 class="text-base font-bold mb-3">Semantic Identity &amp; Crosswalks</h2>
+            <div><strong>W3ID URI:</strong> <code class="break-all">{{ constant.w3id_uri }}</code></div>
+            <div><strong>Quantity:</strong> <code>{{ constant.quantity_id }}</code></div>
+            {% if constant.unit_id %}
+            <div><strong>Unit:</strong> <a href="/units/#{{ constant.unit_id }}" class="underline text-sky-600 dark:text-sky-400">{{ constant.unit_id }}</a>
+                {% if constant.unit_ucum %}(UCUM: <code>{{ constant.unit_ucum }}</code>){% endif %}
+            </div>
+            {% endif %}
+            <div class="pt-2 flex flex-wrap gap-2">
+                <a href="{{ constant.api_url }}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-theme-text/15 hover:border-sky-500">DRUM API (JSON)</a>
+                {% if constant.nist_url %}<a href="{{ constant.nist_url }}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-theme-text/15 hover:border-sky-500">NIST CUU</a>{% endif %}
+                {% if constant.si_url %}<a href="{{ constant.si_url }}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-theme-text/15 hover:border-sky-500">BIPM SI Reference Point</a>{% endif %}
+                {% if constant.qudt_url %}<a href="{{ constant.qudt_url }}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-theme-text/15 hover:border-sky-500">QUDT</a>{% endif %}
+            </div>
+        </div>
+
+        <!-- Developer Snippets -->
+        <div class="drum-card p-6 text-xs" x-data="{ tab: 'curl' }">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-bold">Developer Access</h2>
+                <div class="flex gap-1">
+                    <button @click="tab='curl'" :class="tab==='curl' ? 'bg-theme-accent text-theme-accent-fg' : 'bg-theme-text/5'" class="px-2 py-1 rounded">cURL</button>
+                    <button @click="tab='py'" :class="tab==='py' ? 'bg-theme-accent text-theme-accent-fg' : 'bg-theme-text/5'" class="px-2 py-1 rounded">Python</button>
+                    <button @click="tab='sparql'" :class="tab==='sparql' ? 'bg-theme-accent text-theme-accent-fg' : 'bg-theme-text/5'" class="px-2 py-1 rounded">SPARQL</button>
+                </div>
+            </div>
+            <pre x-show="tab==='curl'" class="p-3 rounded bg-slate-950 text-slate-100 overflow-x-auto"><code>curl -H "Accept: application/ld+json" \
+  {{ constant.api_url }}</code></pre>
+            <pre x-show="tab==='py'" style="display:none;" class="p-3 rounded bg-slate-950 text-slate-100 overflow-x-auto"><code>from decimal import Decimal
+{% if cur %}{{ constant.id }} = Decimal("{{ cur.value }}"){% endif %}</code></pre>
+            <pre x-show="tab==='sparql'" style="display:none;" class="p-3 rounded bg-slate-950 text-slate-100 overflow-x-auto"><code>PREFIX codata: &lt;https://w3id.org/codata/model/&gt;
+SELECT ?ver ?val ?role WHERE {
+  &lt;{{ constant.w3id_uri }}&gt; ^dcterms:isVersionOf ?cv .
+  ?cv codata:version ?ver ; codata:value ?val ;
+      codata:adjustmentRole ?role .
+}</code></pre>
+        </div>
+    </div>
+</div>
