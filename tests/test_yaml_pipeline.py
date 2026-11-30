@@ -220,6 +220,27 @@ def test_derived_formula_tolerance_is_relative_standard_uncertainty():
     assert any(d.code == "FORMULA_MISMATCH" and d.entity_id == "BohrRadius" for d in rep.diagnostics)
 
 
+def test_excessive_version_value_change_warning():
+    """Consecutive-release jumps > 5% emit EXCESSIVE_VALUE_CHANGE warnings."""
+    dataset = load_dataset(DATA_DIR)
+    report = validate_dataset(dataset, skip_nist=True)
+    excessive = [d for d in report.diagnostics if d.code == "EXCESSIVE_VALUE_CHANGE"]
+    # Real dataset flags the 1998 mu0 NIST typo, but not ProtonRmsChargeRadius (3.85%).
+    assert any(d.entity_id == "ElectromagneticPermeabilityOfVacuum" and d.severity == "warning" for d in excessive)
+    assert not any(d.entity_id == "ProtonRmsChargeRadius" for d in excessive)
+
+    mutated = dataset.model_copy(deep=True)
+    bohr = next(c for c in mutated.constants if c.id == "BohrRadius")
+    val = bohr.value_for_version(dataset.latest_version_id())
+    assert val is not None
+    val.value = "5.82e-11"  # ~10% jump from 2018
+    rep_mut = validate_dataset(mutated, skip_nist=True)
+    assert any(
+        d.code == "EXCESSIVE_VALUE_CHANGE" and d.entity_id == "BohrRadius" and d.severity == "warning"
+        for d in rep_mut.diagnostics
+    )
+
+
 def test_computable_precision_and_ieee754_sufficiency():
     """Verify determination roles, exact rational recovery, 34-digit precision, and IEEE 754 flags."""
     dataset = load_dataset(DATA_DIR)

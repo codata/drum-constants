@@ -563,6 +563,49 @@ def _validate_layer3_hygiene(dataset: DatasetModel, diags: list[Diagnostic]) -> 
             )
 
 
+def _check_excessive_version_changes(
+    dataset: DatasetModel,
+    diags: list[Diagnostic],
+    *,
+    max_rel_change: float = 0.05,
+) -> None:
+    """Flag consecutive-release constant value changes exceeding max_rel_change."""
+    if max_rel_change <= 0:
+        return
+    threshold = Decimal(str(max_rel_change))
+    for const in dataset.constants:
+        parsed: list[tuple[int, str, Decimal]] = []
+        for val in const.values:
+            try:
+                parsed.append((int(val.version), val.version, Decimal(val.value)))
+            except (InvalidOperation, ValueError):
+                continue
+        parsed.sort(key=lambda item: item[0])
+        for (_, prev_ver, prev_val), (_, curr_ver, curr_val) in zip(parsed, parsed[1:]):
+            if prev_val == 0:
+                if curr_val == 0:
+                    continue
+                rel_pct = "inf"
+            else:
+                rel = abs(curr_val - prev_val) / abs(prev_val)
+                if rel <= threshold:
+                    continue
+                rel_pct = f"{float(rel * 100):.2f}%"
+            diags.append(
+                Diagnostic(
+                    layer=3,
+                    severity="warning",
+                    entity_type="Constant",
+                    entity_id=const.id,
+                    code="EXCESSIVE_VALUE_CHANGE",
+                    message=(
+                        f"{const.id} changed by {rel_pct} between {prev_ver} ({prev_val}) "
+                        f"and {curr_ver} ({curr_val}) (threshold {max_rel_change * 100:.1f}%)"
+                    ),
+                )
+            )
+
+
 def _validate_layer4_nist_and_identities(
     dataset: DatasetModel,
     nist_dir: Path | None,
@@ -937,6 +980,7 @@ def validate_dataset(
     *,
     nist_dir: Path | None = ROOT_DIR / "nist",
     skip_nist: bool = False,
+    max_version_rel_change: float = 0.05,
 ) -> ValidationReport:
     """Run all four validation layers against a loaded DatasetModel."""
     diagnostics: list[Diagnostic] = []
@@ -945,6 +989,7 @@ def validate_dataset(
     _validate_layer1_schema_and_precision(dataset, diagnostics)
     _validate_layer2_integrity(dataset, diagnostics)
     _validate_layer3_hygiene(dataset, diagnostics)
+    _check_excessive_version_changes(dataset, diagnostics, max_rel_change=max_version_rel_change)
     layer4_stats = _validate_layer4_nist_and_identities(
         dataset,
         None if skip_nist else nist_dir,
@@ -980,10 +1025,20 @@ def main(
     strict: bool = typer.Option(False, "--strict", help="Treat warnings as failures"),
     as_json: bool = typer.Option(False, "--json", help="Emit validation report as JSON"),
     skip_nist: bool = typer.Option(False, "--skip-nist", help="Skip Layer 4 NIST JSON cross-check"),
+    max_rel_change: float = typer.Option(
+        0.05,
+        "--max-rel-change",
+        help="Warn when consecutive release values change by more than this fraction (<=0 disables)",
+    ),
 ) -> None:
     """Validate CODATA YAML dataset across schema, integrity, hygiene, and NIST alignment."""
     dataset = load_dataset(data_dir)
-    report = validate_dataset(dataset, nist_dir=nist_dir, skip_nist=skip_nist)
+    report = validate_dataset(
+        dataset,
+        nist_dir=nist_dir,
+        skip_nist=skip_nist,
+        max_version_rel_change=max_rel_change,
+    )
 
     if as_json:
         typer.echo(report.model_dump_json(indent=2))
