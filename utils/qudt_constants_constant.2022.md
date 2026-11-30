@@ -4,7 +4,7 @@
 - **Update Date**: 2026-11-30
 - **Updated Turtle Vocabulary**: [`qudt_constants_constant.2022.ttl`](qudt_constants_constant.2022.ttl)
 - **Total Constants Evaluated**: 330
-- **Total Constant Values Updated**: 297
+- **Total Constant Values Updated**: 292
 - **Constants Already Up to Date**: 27
 - **QUDT Subject Aliases Mapped**: 4
 
@@ -12,15 +12,15 @@
 
 Prior to this synchronization, many constants in QUDT were pinned to older CODATA recommendations:
 
-- **CODATA Unknown/Custom**: 7 constants
+- **CODATA Unknown/Custom**: 5 constants
 - **CODATA 2018**: 11 constants
-- **CODATA 2014**: 10 constants
+- **CODATA 2014**: 7 constants
 - **CODATA 2010**: 22 constants
 - **CODATA 2006**: 247 constants
 
 ## Updated Constant Values & Uncertainties
 
-The following 297 physical constant values in QUDT differed from CODATA 2022 and were updated to official NIST values:
+The following 292 physical constant values in QUDT differed from CODATA 2022 and were updated to official NIST values:
 
 | QUDT ID | Constant Name | Previous QUDT Value | Updated CODATA 2022 Value | Previous Uncertainty | Updated Uncertainty | Matched Previous Release | Delta (Relative %) |
 |---|---|---|---|---|---|---|---|
@@ -145,7 +145,6 @@ The following 297 physical constant values in QUDT differed from CODATA 2022 and
 | `HertzAtomicMassUnitRelationship` | Hertz - Atomic Mass Unit Relationship | `0.0000000000000000000000044398216294` | `0.0000000000000000000000044398216590` | `0.0000000000000000000000000000000064` | `0.0000000000000000000000000000000014` | CODATA 2006 | +0.000001% |
 | `HertzElectronVoltRelationship` | Hertz - Electronvolt Relationship | `0.00000000000000413566733` | `0.000000000000004135667696923858646162230824294994` | `0.0000000000000000000001` | *Exact* | CODATA 2006 | +0.000009% |
 | `HertzHartreeRelationship` | Hertz - Hartree Relationship | `0.0000000000000001519829846006` | `0.00000000000000015198298460574` | `0.000000000001` | `0.00000000000000000000000000017` | CODATA 2010 | +0.000000% |
-| `HertzInverseMeterRelationship` | Hertz - Inverse Meter Relationship | `0.000000003335640951` | `0.000000003335640951981520495755767144749185` | *N/A* | *Exact* | CODATA 2014 | +0.000000% |
 | `HertzJouleRelationship` | Hertz - Joule Relationship | `0.000000000000000000000000000000000662606896` | `0.000000000000000000000000000000000662607015` | `0.000000000000000000000000000000000000000033` | *Exact* | CODATA 2006 | +0.000018% |
 | `HertzKelvinRelationship` | Hertz - Kelvin Relationship | `0.000000000047992374` | `0.00000000004799243073366221248123165265031155` | `0.000000000000000084` | *Exact* | CODATA 2006 | +0.000118% |
 | `HertzKilogramRelationship` | Hertz - Kilogram Relationship | `0.000000000000000000000000000000000000000000000000007372496` | `0.000000000000000000000000000000000000000000000000007372497323812707892918537119493948` | `0.00000000000000000000000000000000000000000000000000000000037` | *Exact* | CODATA 2006 | +0.000018% |
@@ -164,7 +163,6 @@ The following 297 physical constant values in QUDT differed from CODATA 2022 and
 | `JouleHertzRelationship` | Joule - Hertz Relationship | `1509190450000000000000000000000000.0` | `1509190179642151841691564343006540` | `75000000000000000000000000.0` | *Exact* | CODATA 2006 | -0.000018% |
 | `JouleInverseMeterRelationship` | Joule - Inverse Meter Relationship | `5034117470000000000000000.0` | `5034116567542709302218551.285257952` | `250000000000000000.0` | *Exact* | CODATA 2006 | -0.000018% |
 | `JouleKelvinRelationship` | Joule - Kelvin Relationship | `72429630000000000000000.0` | `72429705160399203562962.05625035762` | `130000000000000000.0` | *Exact* | CODATA 2006 | +0.000104% |
-| `JouleKilogramRelationship` | Joule - Kilogram Relationship | `0.00000000000000001112650056` | `0.00000000000000001112650056053618432174089964848009` | *N/A* | *Exact* | CODATA 2014 | +0.000000% |
 | `KelvinAtomicMassUnitRelationship` | Kelvin - Atomic Mass Unit Relationship | `0.00000000000009251098` | `0.000000000000092510872884` | `0.00000000000000000016` | `0.000000000000000000000029` | CODATA 2006 | -0.000116% |
 | `KelvinElectronVoltRelationship` | Kelvin - Electronvolt Relationship | `0.00008617343` | `0.00008617333262145177433663659334080639` | `0.00000000015` | *Exact* | CODATA 2006 | -0.000113% |
 | `KelvinHartreeRelationship` | Kelvin - Hartree Relationship | `0.0000031668153` | `0.0000031668115634564` | `0.0000000000055` | `0.0000000000000000035` | CODATA 2006 | -0.000118% |
@@ -177,7 +175,6 @@ The following 297 physical constant values in QUDT differed from CODATA 2022 and
 | `KilogramHartreeRelationship` | Kilogram - Hartree Relationship | `20614861600000000000000000000000000.0` | `20614857887415000000000000000000000` | `1000000000000000000000000000.0` | `22000000000000000000000` | CODATA 2006 | -0.000018% |
 | `KilogramHertzRelationship` | Kilogram - Hertz Relationship | `135639273300000000000000000000000000000000000000000.0` | `135639248965213210125763609671412800000000000000000` | `6800000000000000000000000000000000000000000.0` | *Exact* | CODATA 2006 | -0.000018% |
 | `KilogramInverseMeterRelationship` | Kilogram - Inverse Meter Relationship | `452443915000000000000000000000000000000000.0` | `452443833544382261029940952255085900000000` | `23000000000000000000000000000000000.0` | *Exact* | CODATA 2006 | -0.000018% |
-| `KilogramJouleRelationship` | Kilogram - Joule Relationship | `89875517870000000.0` | `89875517873681764` | *N/A* | *Exact* | CODATA 2014 | +0.000000% |
 | `KilogramKelvinRelationship` | Kilogram - Kelvin Relationship | `6509651000000000000000000000000000000000.0` | `6509657260728958917146935969967747000000` | `11000000000000000000000000000000000.0` | *Exact* | CODATA 2006 | +0.000096% |
 | `LatticeParameterOfSilicon` | Lattice Parameter Of Silicon | `0.000000000543102064` | `0.0000000005431020511` | `0.000000000000000014` | `0.0000000000000000089` | CODATA 2006 | -0.000002% |
 | `LatticeSpacingOfSilicon` | Lattice Spacing Of Ideal Si (220) | `0.0000000001920155762` | `0.0000000001920155716` | `0.000000000000000005` | `0.0000000000000000032` | CODATA 2006 | -0.000002% |
@@ -189,8 +186,6 @@ The following 297 physical constant values in QUDT differed from CODATA 2022 and
 | `MolarMassOfCarbon12` | Molar Mass Of Carbon-12 | `0.012` | `0.0120000000126` | *N/A* | `0.0000000000037` | CODATA 2014 | +0.000000% |
 | `MolarPlanckConstant` | Molar Planck Constant | `0.00000000039903126821` | `0.00000000039903127128934314` | `0.00000000000000000057` | *Exact* | CODATA 2006 | +0.000001% |
 | `MolarPlanckConstantTimesC` | Molar Planck Constant Times c | `0.11962656472` | `0.119626565582` | `0.00000000017` | `0.000000000054` | CODATA 2006 | +0.000001% |
-| `MolarVolumeOfIdealGas273dot15K100KPa` | Molar Volume Of Ideal Gas (273.15 K, 100 kPa) | `0.02271095464` | `0.02271095464148557506` | `0.0` | *Exact* | *None* | +0.000000% |
-| `MolarVolumeOfIdealGas273dot15K101dot325KPa` | Molar Volume Of Ideal Gas (273.15 K, 101.325 kPa) | `0.02241396954` | `0.02241396954501413773501110288675055` | `0.0` | *Exact* | *None* | +0.000000% |
 | `MolarVolumeOfSilicon` | Molar Volume Of Silicon | `0.0000120588349` | `0.00001205883199` | `0.0000000000011` | `0.00000000000060` | CODATA 2006 | -0.000024% |
 | `MuonComptonWavelength` | Muon Compton Wavelength | `0.00000000000001173444104` | `0.00000000000001173444110` | `0.0000000000000000000003` | `0.00000000000000000000026` | CODATA 2006 | +0.000001% |
 | `MuonElectronMassRatio` | Muon - Electron Mass Ratio | `206.7682823` | `206.7682827` | `0.0000052` | `0.0000046` | CODATA 2006 | +0.000000% |

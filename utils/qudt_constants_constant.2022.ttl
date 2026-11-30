@@ -4778,9 +4778,7 @@ constant:Value_HertzInverseMeterRelationship a qudt:ConstantValue ;
     rdfs:label "Value for hertz-inverse meter relationship" ;
     qudt:hasUnit unit:PER-M ;
     qudt:informativeReference "http://physics.nist.gov/cuu/Constants/bibliography.html"^^xsd:anyURI ;
-    qudt:standardUncertainty 0.0 ;
-    qudt:standardUncertaintySN 0e+00 ;
-    qudt:value 0.000000003335640951981520495755767144749185 ;
+    qudt:value 0.000000003335640951 ;
     qudt:valueSN 3.335641e-09 ;
     vaem:website "http://physics.nist.gov/cgi-bin/cuu/Value?hzminv#mid"^^xsd:anyURI ;
     rdfs:isDefinedBy <http://qudt.org/vocab/constant> .
@@ -4996,9 +4994,7 @@ constant:Value_JouleKilogramRelationship a qudt:ConstantValue ;
     rdfs:label "Value for joule-kilogram relationship" ;
     qudt:hasUnit unit:KiloGM ;
     qudt:informativeReference "http://physics.nist.gov/cuu/Constants/bibliography.html"^^xsd:anyURI ;
-    qudt:standardUncertainty 0.0 ;
-    qudt:standardUncertaintySN 0e+00 ;
-    qudt:value 0.00000000000000001112650056053618432174089964848009 ;
+    qudt:value 0.00000000000000001112650056 ;
     qudt:valueSN 1.11265e-17 ;
     vaem:website "http://physics.nist.gov/cgi-bin/cuu/Value?jkg#mid"^^xsd:anyURI ;
     rdfs:isDefinedBy <http://qudt.org/vocab/constant> .
@@ -5139,9 +5135,7 @@ constant:Value_KilogramJouleRelationship a qudt:ConstantValue ;
     rdfs:label "Value for kilogram-joule relationship" ;
     qudt:hasUnit unit:J ;
     qudt:informativeReference "http://physics.nist.gov/cuu/Constants/bibliography.html"^^xsd:anyURI ;
-    qudt:standardUncertainty 0.0 ;
-    qudt:standardUncertaintySN 0e+00 ;
-    qudt:value 89875517873681764.0 ;
+    qudt:value 89875517870000000.0 ;
     qudt:valueSN 8.987552e+16 ;
     vaem:website "http://physics.nist.gov/cgi-bin/cuu/Value?kgj#mid"^^xsd:anyURI ;
     rdfs:isDefinedBy <http://qudt.org/vocab/constant> .
@@ -6908,7 +6902,7 @@ constant:Value_MolarVolumeOfIdealGas273dot15K100KiloPA a qudt:ConstantValue ;
     qudt:informativeReference "http://physics.nist.gov/cuu/Constants/bibliography.html"^^xsd:anyURI ;
     qudt:standardUncertainty 0.0 ;
     qudt:standardUncertaintySN 0e+00 ;
-    qudt:value 0.02271095464148557506 ;
+    qudt:value 0.02271095464 ;
     qudt:valueSN 2.271095e-02 ;
     vaem:website "http://physics.nist.gov/cgi-bin/cuu/Value?mvol#mid"^^xsd:anyURI,
         "http://physics.nist.gov/cgi-bin/cuu/Value?mvolstd#mid"^^xsd:anyURI ;
@@ -6920,7 +6914,7 @@ constant:Value_MolarVolumeOfIdealGas273dot15K101dot325KiloPA a qudt:ConstantValu
     qudt:informativeReference "http://physics.nist.gov/cuu/Constants/bibliography.html"^^xsd:anyURI ;
     qudt:standardUncertainty 0.0 ;
     qudt:standardUncertaintySN 0e+00 ;
-    qudt:value 0.02241396954501413773501110288675055 ;
+    qudt:value 0.02241396954 ;
     qudt:valueSN 2.241397e-02 ;
     vaem:website "http://physics.nist.gov/cgi-bin/cuu/Value?mvol#mid"^^xsd:anyURI,
         "http://physics.nist.gov/cgi-bin/cuu/Value?mvolstd#mid"^^xsd:anyURI ;

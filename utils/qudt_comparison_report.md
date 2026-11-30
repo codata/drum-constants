@@ -4,16 +4,17 @@
 
 - **Total Evaluated**: 330
 - **Up to Date (CODATA 2022)**: 27 (8.2%)
-- **Outdated QUDT Values**: 297 (90.0%)
+- **Matches NIST 2022 (Truncated vs Computed)**: 5 (1.5%)
+- **Outdated QUDT Values (Differs from NIST 2022)**: 292 (88.5%)
 - **QUDT Subject Aliases (Mapped)**: 4
 - **Missing in QUDT**: 1
 - **Truly Unmapped in CODATA**: 1
 
 ### Outdated Constants Breakdown
 
-- **CODATA Unknown/Custom**: 7 constants
+- **CODATA Unknown/Custom**: 5 constants
 - **CODATA 2018**: 11 constants
-- **CODATA 2014**: 10 constants
+- **CODATA 2014**: 7 constants
 - **CODATA 2010**: 22 constants
 - **CODATA 2006**: 247 constants
 
@@ -166,7 +167,7 @@ The following primary QUDT constants have additional subject entity aliases defi
 | `HertzAtomicMassUnitRelationship` | Hertz - Atomic Mass Unit Relationship | ⚠️ `OUTDATED` | `0.0000000000000000000000044398216294` | `4.4398216590e-24` | CODATA 2006 | - |
 | `HertzElectronVoltRelationship` | Hertz - Electronvolt Relationship | ⚠️ `OUTDATED` | `0.00000000000000413566733` | `4.135667696923858646162230824294994e-15` | CODATA 2006 | - |
 | `HertzHartreeRelationship` | Hertz - Hartree Relationship | ⚠️ `OUTDATED` | `0.0000000000000001519829846006` | `1.5198298460574e-16` | CODATA 2010 | - |
-| `HertzInverseMeterRelationship` | Hertz - Inverse Meter Relationship | ⚠️ `OUTDATED` | `0.000000003335640951` | `3.335640951981520495755767144749185e-9` | CODATA 2014 | - |
+| `HertzInverseMeterRelationship` | Hertz - Inverse Meter Relationship | 🔍 `NIST_MATCH_TRUNCATED` | `0.000000003335640951` | `3.335640951981520495755767144749185e-9` | CODATA 2022 | - |
 | `HertzJouleRelationship` | Hertz - Joule Relationship | ⚠️ `OUTDATED` | `0.000000000000000000000000000000000662606896` | `6.62607015e-34` | CODATA 2006 | - |
 | `HertzKelvinRelationship` | Hertz - Kelvin Relationship | ⚠️ `OUTDATED` | `0.000000000047992374` | `4.799243073366221248123165265031155e-11` | CODATA 2006 | - |
 | `HertzKilogramRelationship` | Hertz - Kilogram Relationship | ⚠️ `OUTDATED` | `0.000000000000000000000000000000000000000000000000007372496` | `7.372497323812707892918537119493948e-51` | CODATA 2006 | - |
@@ -186,7 +187,7 @@ The following primary QUDT constants have additional subject entity aliases defi
 | `JouleHertzRelationship` | Joule - Hertz Relationship | ⚠️ `OUTDATED` | `1509190450000000000000000000000000.0` | `1.509190179642151841691564343006540e33` | CODATA 2006 | - |
 | `JouleInverseMeterRelationship` | Joule - Inverse Meter Relationship | ⚠️ `OUTDATED` | `5034117470000000000000000.0` | `5.034116567542709302218551285257952e24` | CODATA 2006 | - |
 | `JouleKelvinRelationship` | Joule - Kelvin Relationship | ⚠️ `OUTDATED` | `72429630000000000000000.0` | `7.242970516039920356296205625035762e22` | CODATA 2006 | - |
-| `JouleKilogramRelationship` | Joule - Kilogram Relationship | ⚠️ `OUTDATED` | `0.00000000000000001112650056` | `1.112650056053618432174089964848009e-17` | CODATA 2014 | - |
+| `JouleKilogramRelationship` | Joule - Kilogram Relationship | 🔍 `NIST_MATCH_TRUNCATED` | `0.00000000000000001112650056` | `1.112650056053618432174089964848009e-17` | CODATA 2022 | - |
 | `KelvinAtomicMassUnitRelationship` | Kelvin - Atomic Mass Unit Relationship | ⚠️ `OUTDATED` | `0.00000000000009251098` | `9.2510872884e-14` | CODATA 2006 | - |
 | `KelvinElectronVoltRelationship` | Kelvin - Electronvolt Relationship | ⚠️ `OUTDATED` | `0.00008617343` | `8.617333262145177433663659334080639e-5` | CODATA 2006 | - |
 | `KelvinHartreeRelationship` | Kelvin - Hartree Relationship | ⚠️ `OUTDATED` | `0.0000031668153` | `3.1668115634564e-6` | CODATA 2006 | - |
@@ -199,7 +200,7 @@ The following primary QUDT constants have additional subject entity aliases defi
 | `KilogramHartreeRelationship` | Kilogram - Hartree Relationship | ⚠️ `OUTDATED` | `20614861600000000000000000000000000.0` | `2.0614857887415e34` | CODATA 2006 | - |
 | `KilogramHertzRelationship` | Kilogram - Hertz Relationship | ⚠️ `OUTDATED` | `135639273300000000000000000000000000000000000000000.0` | `1.356392489652132101257636096714128e50` | CODATA 2006 | - |
 | `KilogramInverseMeterRelationship` | Kilogram - Inverse Meter Relationship | ⚠️ `OUTDATED` | `452443915000000000000000000000000000000000.0` | `4.524438335443822610299409522550859e41` | CODATA 2006 | - |
-| `KilogramJouleRelationship` | Kilogram - Joule Relationship | ⚠️ `OUTDATED` | `89875517870000000.0` | `8.9875517873681764e16` | CODATA 2014 | - |
+| `KilogramJouleRelationship` | Kilogram - Joule Relationship | 🔍 `NIST_MATCH_TRUNCATED` | `89875517870000000.0` | `8.9875517873681764e16` | CODATA 2022 | - |
 | `KilogramKelvinRelationship` | Kilogram - Kelvin Relationship | ⚠️ `OUTDATED` | `6509651000000000000000000000000000000000.0` | `6.509657260728958917146935969967747e39` | CODATA 2006 | - |
 | `LatticeParameterOfSilicon` | Lattice Parameter Of Silicon | ⚠️ `OUTDATED` | `0.000000000543102064` | `5.431020511e-10` | CODATA 2006 | - |
 | `LatticeSpacingOfSilicon` | Lattice Spacing Of Ideal Si (220) | ⚠️ `OUTDATED` | `0.0000000001920155762` | `1.920155716e-10` | CODATA 2006 | - |
@@ -213,8 +214,8 @@ The following primary QUDT constants have additional subject entity aliases defi
 | `MolarMassOfCarbon12` | Molar Mass Of Carbon-12 | ⚠️ `OUTDATED` | `0.012` | `12.0000000126e-3` | CODATA 2014 | - |
 | `MolarPlanckConstant` | Molar Planck Constant | ⚠️ `OUTDATED` | `0.00000000039903126821` | `3.9903127128934314e-10` | CODATA 2006 | - |
 | `MolarPlanckConstantTimesC` | Molar Planck Constant Times c | ⚠️ `OUTDATED` | `0.11962656472` | `0.119626565582` | CODATA 2006 | - |
-| `MolarVolumeOfIdealGas273dot15K100KPa` | Molar Volume Of Ideal Gas (273.15 K, 100 kPa) | ⚠️ `OUTDATED` | `0.02271095464` | `2.271095464148557506e-2` | *None* | `MolarVolumeOfIdealGas273dot15K100KPa`, `MolarVolumeOfIdealGas273dot15K100KiloPA` |
-| `MolarVolumeOfIdealGas273dot15K101dot325KPa` | Molar Volume Of Ideal Gas (273.15 K, 101.325 kPa) | ⚠️ `OUTDATED` | `0.02241396954` | `2.241396954501413773501110288675055e-2` | *None* | `MolarVolumeOfIdealGas273dot15K101dot325KPa`, `MolarVolumeOfIdealGas273dot15K101dot325KiloPA` |
+| `MolarVolumeOfIdealGas273dot15K100KPa` | Molar Volume Of Ideal Gas (273.15 K, 100 kPa) | 🔍 `NIST_MATCH_TRUNCATED` | `0.02271095464` | `2.271095464148557506e-2` | CODATA 2022 | `MolarVolumeOfIdealGas273dot15K100KPa`, `MolarVolumeOfIdealGas273dot15K100KiloPA` |
+| `MolarVolumeOfIdealGas273dot15K101dot325KPa` | Molar Volume Of Ideal Gas (273.15 K, 101.325 kPa) | 🔍 `NIST_MATCH_TRUNCATED` | `0.02241396954` | `2.241396954501413773501110288675055e-2` | CODATA 2022 | `MolarVolumeOfIdealGas273dot15K101dot325KPa`, `MolarVolumeOfIdealGas273dot15K101dot325KiloPA` |
 | `MolarVolumeOfSilicon` | Molar Volume Of Silicon | ⚠️ `OUTDATED` | `0.0000120588349` | `1.205883199e-5` | CODATA 2006 | - |
 | `MuonComptonWavelength` | Muon Compton Wavelength | ⚠️ `OUTDATED` | `0.00000000000001173444104` | `1.173444110e-14` | CODATA 2006 | - |
 | `MuonElectronMassRatio` | Muon - Electron Mass Ratio | ⚠️ `OUTDATED` | `206.7682823` | `206.7682827` | CODATA 2006 | - |

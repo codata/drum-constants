@@ -280,6 +280,8 @@ def run_comparison(codata_map: dict, qudt_map: dict, all_codata_constants: list[
 
         target_codata_entry = c_data["versions"].get(target_version) or c_data["latest_value"]
         codata_val_str = target_codata_entry.get("value") if target_codata_entry else None
+        codata_nist_val_str = target_codata_entry.get("value_nist") if target_codata_entry else None
+        codata_val_source = target_codata_entry.get("value_source") if target_codata_entry else None
         codata_unc_str = target_codata_entry.get("uncertainty") if target_codata_entry else None
         codata_is_exact = target_codata_entry.get("is_exact", False) if target_codata_entry else False
 
@@ -341,11 +343,33 @@ def run_comparison(codata_map: dict, qudt_map: dict, all_codata_constants: list[
                 "qudt_val": qudt_val_str,
                 "qudt_unc": qudt_unc_str,
                 "codata_val": codata_val_str,
+                "codata_nist_val": codata_nist_val_str,
+                "codata_val_source": codata_val_source,
                 "codata_unc": codata_unc_str,
                 "codata_is_exact": codata_is_exact,
                 "matched_version": target_version,
                 "qudt_aliases": qudt_aliases,
                 "details": f"Matches CODATA {target_version} value.",
+            })
+        elif codata_val_source == "computed" and codata_nist_val_str and compare_values(qudt_val_str, codata_nist_val_str):
+            results.append({
+                "qudt_id": qudt_id,
+                "constant_id": c_data["constant_id"],
+                "name": c_data["name"],
+                "status": "NIST_MATCH_TRUNCATED",
+                "qudt_val": qudt_val_str,
+                "qudt_unc": qudt_unc_str,
+                "codata_val": codata_val_str,
+                "codata_nist_val": codata_nist_val_str,
+                "codata_val_source": codata_val_source,
+                "codata_unc": codata_unc_str,
+                "codata_is_exact": codata_is_exact,
+                "matched_version": target_version,
+                "qudt_aliases": qudt_aliases,
+                "details": (
+                    f"Matches NIST CODATA {target_version} truncated value ({codata_nist_val_str}), "
+                    f"but differs from full-precision computed value ({codata_val_str})."
+                ),
             })
         else:
             # Value differs! Search historical releases
@@ -362,6 +386,8 @@ def run_comparison(codata_map: dict, qudt_map: dict, all_codata_constants: list[
                 "qudt_val": qudt_val_str,
                 "qudt_unc": qudt_unc_str,
                 "codata_val": codata_val_str,
+                "codata_nist_val": codata_nist_val_str,
+                "codata_val_source": codata_val_source,
                 "codata_unc": codata_unc_str,
                 "codata_is_exact": codata_is_exact,
                 "matched_version": matched_hist_ver,
@@ -475,6 +501,7 @@ def format_terminal_output(results: list[dict], multi_entry_groups: list[dict] |
     # Summary
     total = len(results)
     up_to_date = sum(1 for r in results if r["status"] == "UP_TO_DATE")
+    nist_trunc = sum(1 for r in results if r["status"] == "NIST_MATCH_TRUNCATED")
     outdated = sum(1 for r in results if r["status"] == "OUTDATED")
     aliases_count = sum(1 for r in results if r["status"] == "QUDT_ALIAS")
     missing_q = sum(1 for r in results if r["status"] in ("MISSING_IN_QUDT", "MISSING_VALUE_IN_QUDT"))
@@ -483,7 +510,8 @@ def format_terminal_output(results: list[dict], multi_entry_groups: list[dict] |
     lines.append("\nSUMMARY STATISTICS:")
     lines.append(f"  Total Constants Evaluated: {total}")
     lines.append(f"  Up To Date (CODATA 2022): {up_to_date} ({up_to_date/total*100:.1f}%)")
-    lines.append(f"  Outdated (Differs from 2022): {outdated} ({outdated/total*100:.1f}%)")
+    lines.append(f"  Matches NIST 2022 (Truncated vs Computed): {nist_trunc} ({nist_trunc/total*100:.1f}%)")
+    lines.append(f"  Outdated (Differs from NIST 2022): {outdated} ({outdated/total*100:.1f}%)")
     lines.append(f"  QUDT Entity Aliases (Mapped): {aliases_count}")
     lines.append(f"  Missing / No Value in QUDT: {missing_q}")
     lines.append(f"  Truly Unmapped in CODATA:  {unmapped}")
@@ -523,6 +551,7 @@ def format_markdown_output(results: list[dict], multi_entry_groups: list[dict] |
 
     total = len(results)
     up_to_date = sum(1 for r in results if r["status"] == "UP_TO_DATE")
+    nist_trunc = sum(1 for r in results if r["status"] == "NIST_MATCH_TRUNCATED")
     outdated = sum(1 for r in results if r["status"] == "OUTDATED")
     aliases_count = sum(1 for r in results if r["status"] == "QUDT_ALIAS")
     missing_q = sum(1 for r in results if r["status"] in ("MISSING_IN_QUDT", "MISSING_VALUE_IN_QUDT"))
@@ -533,7 +562,8 @@ def format_markdown_output(results: list[dict], multi_entry_groups: list[dict] |
     lines.append("## Summary Statistics\n")
     lines.append(f"- **Total Evaluated**: {total}")
     lines.append(f"- **Up to Date (CODATA 2022)**: {up_to_date} ({up_to_date/total*100:.1f}%)")
-    lines.append(f"- **Outdated QUDT Values**: {outdated} ({outdated/total*100:.1f}%)")
+    lines.append(f"- **Matches NIST 2022 (Truncated vs Computed)**: {nist_trunc} ({nist_trunc/total*100:.1f}%)")
+    lines.append(f"- **Outdated QUDT Values (Differs from NIST 2022)**: {outdated} ({outdated/total*100:.1f}%)")
     lines.append(f"- **QUDT Subject Aliases (Mapped)**: {aliases_count}")
     lines.append(f"- **Missing in QUDT**: {missing_q}")
     lines.append(f"- **Truly Unmapped in CODATA**: {unmapped}\n")
@@ -566,6 +596,8 @@ def format_markdown_output(results: list[dict], multi_entry_groups: list[dict] |
         status_badge = f"`{r['status']}`"
         if r['status'] == 'OUTDATED':
             status_badge = "⚠️ `OUTDATED`"
+        elif r['status'] == 'NIST_MATCH_TRUNCATED':
+            status_badge = "🔍 `NIST_MATCH_TRUNCATED`"
         elif r['status'] == 'UP_TO_DATE':
             status_badge = "✅ `UP_TO_DATE`"
         elif r['status'] == 'QUDT_ALIAS':
@@ -589,6 +621,7 @@ def format_html_output(results: list[dict], multi_entry_groups: list[dict] | Non
 
     total = len(results)
     up_to_date = sum(1 for r in results if r["status"] == "UP_TO_DATE")
+    nist_trunc = sum(1 for r in results if r["status"] == "NIST_MATCH_TRUNCATED")
     outdated = sum(1 for r in results if r["status"] == "OUTDATED")
     aliases_count = sum(1 for r in results if r["status"] == "QUDT_ALIAS")
     missing_q = sum(1 for r in results if r["status"] in ("MISSING_IN_QUDT", "MISSING_VALUE_IN_QUDT"))
@@ -596,10 +629,17 @@ def format_html_output(results: list[dict], multi_entry_groups: list[dict] | Non
 
     rows_html = []
     for r in filtered:
-        status_cls = "status-outdated" if r["status"] == "OUTDATED" else ("status-match" if r["status"] == "UP_TO_DATE" else ("status-alias" if r["status"] == "QUDT_ALIAS" else "status-other"))
+        status_cls = (
+            "status-outdated" if r["status"] == "OUTDATED"
+            else ("status-trunc" if r["status"] == "NIST_MATCH_TRUNCATED"
+            else ("status-match" if r["status"] == "UP_TO_DATE"
+            else ("status-alias" if r["status"] == "QUDT_ALIAS" else "status-other")))
+        )
         status_label = r["status"]
         if r["status"] == "OUTDATED":
             status_label = "⚠️ OUTDATED"
+        elif r["status"] == "NIST_MATCH_TRUNCATED":
+            status_label = "🔍 NIST MATCH (TRUNCATED)"
         elif r["status"] == "UP_TO_DATE":
             status_label = "✅ UP TO DATE"
         elif r["status"] == "QUDT_ALIAS":
@@ -660,6 +700,7 @@ def format_html_output(results: list[dict], multi_entry_groups: list[dict] | Non
         .stat-card {{ background: white; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }}
         .stat-card .val {{ font-size: 28px; font-weight: 700; margin-top: 4px; }}
         .stat-card.outdated .val {{ color: #dc2626; }}
+        .stat-card.trunc .val {{ color: #d97706; }}
         .stat-card.match .val {{ color: #16a34a; }}
         .stat-card.alias .val {{ color: #7c3aed; }}
         table {{ width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }}
@@ -668,6 +709,7 @@ def format_html_output(results: list[dict], multi_entry_groups: list[dict] | Non
         code {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; }}
         .badge {{ padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; display: inline-block; }}
         .badge.status-outdated {{ background: #fee2e2; color: #991b1b; }}
+        .badge.status-trunc {{ background: #fef3c7; color: #92400e; }}
         .badge.status-match {{ background: #dcfce7; color: #166534; }}
         .badge.status-alias {{ background: #f3e8ff; color: #6b21a8; }}
         .badge.status-other {{ background: #f1f5f9; color: #475569; }}
@@ -684,6 +726,10 @@ def format_html_output(results: list[dict], multi_entry_groups: list[dict] | Non
         <div class="stat-card match">
             <div>Up to Date (CODATA 2022)</div>
             <div class="val">{up_to_date}</div>
+        </div>
+        <div class="stat-card trunc">
+            <div>Matches NIST 2022 (Truncated)</div>
+            <div class="val">{nist_trunc}</div>
         </div>
         <div class="stat-card outdated">
             <div>Outdated QUDT Values</div>
