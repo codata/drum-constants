@@ -118,7 +118,7 @@ The repository includes CLI utilities exposed via `pyproject.toml`:
 - **`codata-report`** ([`utils/report.py`](utils/report.py)): Generates the Markdown dataset & validation audit report at [`docs/DATASET_REPORT.md`](docs/DATASET_REPORT.md).
 - **`codata-editor`** ([`utils/editor.py`](utils/editor.py)): Launches the local FastAPI backend and single-page HTML YAML editor ([`utils/editor/index.html`](utils/editor/index.html)), which also works standalone in a browser via the File System Access API or YAML upload/download.
 - **`codata-package`** ([`utils/package.py`](utils/package.py)): High-precision RDF generator reading directly from `data/*.yaml` and serializing to Turtle (`.ttl`) and JSON-LD (`.jsonld`) with round-trip precision validation.
-- **`codata-compare-qudt`** ([`utils/compare_qudt.py`](utils/compare_qudt.py)): Compares QUDT constants Turtle vocabulary (`https://qudt.org/3.5.0/vocab/constant`) against official CODATA values in `codata_constants.json`.
+- **`codata-compare-qudt`** ([`utils/compare_qudt.py`](utils/compare_qudt.py)): Compares QUDT constants Turtle vocabulary (`https://qudt.org/vocab/constant`) against official CODATA values in `codata_constants.json`.
 - **`nist-repackage`** ([`nist/repackage.py`](nist/repackage.py)): Parses raw NIST ASCII releases across years (1998–2022) and resolves canonical NIST IDs.
 
 ## 📁 Repository Structure

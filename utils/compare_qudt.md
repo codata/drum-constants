@@ -1,6 +1,6 @@
 # QUDT vs CODATA Constants Comparison Utility (`compare_qudt.py`)
 
-The `compare_qudt.py` utility is a dedicated tool for fetching, caching, comparing, and auditing physical constant values published in RDF/Turtle format by [QUDT](https://qudt.org/) (e.g. `https://qudt.org/3.5.0/vocab/constant`) against the official values digitized in `codata_constants.json`.
+The `compare_qudt.py` utility is a dedicated tool for fetching, caching, comparing, and auditing physical constant values published in RDF/Turtle format by [QUDT](https://qudt.org/) (e.g. `https://qudt.org/vocab/constant`) against the official values digitized in `codata_constants.json`.
 
 ## Purpose
 
@@ -16,7 +16,7 @@ This utility:
 ## Features
 
 ### 1. Smart Local Storage
-- Downloads `https://qudt.org/3.5.0/vocab/constant` and stores it directly in `utils/qudt_constants_constant.ttl`.
+- Downloads `https://qudt.org/vocab/constant` (latest release) and stores it directly in `utils/qudt_constants_constant.ttl`.
 - Reuses local file for subsequent runs unless `--refresh` is supplied.
 
 ### 2. Dual-Key Crosswalk & Entity Matching
@@ -35,11 +35,8 @@ This utility:
 - **Audit Reports**: Generates dedicated **"QUDT Constants with Multiple Entries / Aliases"** sections across all output formats.
 
 ### 5. RDF Turtle & Companion Markdown Export Engine
-- Produces and exports an updated version of the QUDT Turtle file (e.g. `qudt_constants_constant.2022.ttl`) with the latest CODATA constant values (`qudt:value`, `qudt:valueSN`) and standard uncertainties (`qudt:standardUncertainty`, `qudt:standardUncertaintySN`).
-- **In-File Changelog Header**: Formats a human-readable changelog header directly at the top of the exported Turtle file with release statistics and list of updated constant IDs, old values, new values, and previous releases.
-- **Machine-Readable Semantic Annotations**: Annotates every updated `qudt:PhysicalConstant` entity and `qudt:ConstantValue` node with `skos:changeNote` and `dcterms:modified`.
-- **Ontology Metadata**: Updates ontology `<http://qudt.org/3.5.0/vocab/constant>` with `owl:versionInfo`, `skos:changeNote`, `rdfs:comment`, and `dcterms:modified`.
-- **Companion Markdown Change Document**: Automatically generates an update log (e.g. `qudt_constants_constant.2022.md`) that documents every updated physical constant with relative percentage deltas, uncertainty comparisons, release origins, and SPARQL audit queries.
+- Produces and exports an updated version of the QUDT Turtle file (e.g. `qudt_constants_constant.2022.ttl`) with the latest CODATA constant values (`qudt:value`, `qudt:valueSN`) and standard uncertainties (`qudt:standardUncertainty`, `qudt:standardUncertaintySN`), without adding comments or extra properties so the file stays minimally changed from upstream QUDT.
+- **Companion Markdown Change Document**: Automatically generates an update log (e.g. `qudt_constants_constant.2022.md`) that documents every updated physical constant with relative percentage deltas, uncertainty comparisons, and release origins.
 
 ### 6. Multiple Output Formats
 - **Terminal** (`--format terminal`): Formatted side-by-side table with summary metrics and alias table.
@@ -64,7 +61,7 @@ python3 utils/compare_qudt.py [options]
 | Argument | Description | Default |
 |---|---|---|
 | `--codata-json` | Path to `codata_constants.json` | `utils/codata_constants.json` |
-| `--qudt-url` | QUDT Turtle vocabulary URL | `https://qudt.org/3.5.0/vocab/constant` |
+| `--qudt-url` | QUDT Turtle vocabulary URL | `https://qudt.org/vocab/constant` |
 | `--cache-dir` | Directory for downloaded/exported Turtle files | `utils/` |
 | `--refresh` | Force re-downloading QUDT Turtle file | `False` |
 | `--format` | Output format (`terminal`, `markdown`, `html`, `csv`, `json`) | `terminal` |

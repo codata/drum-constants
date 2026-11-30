@@ -26,7 +26,7 @@ import rdflib
 # Setup logging
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
-QUDT_TTL_DEFAULT_URL = "https://qudt.org/3.5.0/vocab/constant"
+QUDT_TTL_DEFAULT_URL = "https://qudt.org/vocab/constant"
 DEFAULT_CACHE_DIR = Path(__file__).parent
 DEFAULT_CODATA_JSON = Path(__file__).parent / "codata_constants.json"
 
@@ -213,7 +213,7 @@ def parse_codata_json(json_path: Path) -> tuple[dict, list]:
     return codata_qudt_map, all_constants
 
 
-def compare_values(val1_str: str | None, val2_str: str | None, rel_tol: float = 1e-8, abs_tol: float = 1e-15) -> bool:
+def compare_values(val1_str: str | None, val2_str: str | None, rel_tol: float = 1e-12, abs_tol: float = 0.0) -> bool:
     """
     Compares two numerical values represented as strings.
     """
@@ -822,30 +822,11 @@ def generate_export_companion_md(
 
         lines.append(f"| {q_id} | {name} | {old_val} | {new_val} | {old_unc} | {new_unc} | {matched_ver} | {delta_str} |")
 
-    lines.append("\n## Semantic Annotations in Updated Turtle File\n")
-    lines.append("Each updated physical constant entity in the exported Turtle file includes machine-readable provenance metadata:\n")
-    lines.append("```turtle")
-    lines.append("constant:AlphaParticleMassEnergyEquivalentInMeV a qudt:PhysicalConstant ;")
-    lines.append(f"    dcterms:modified \"{now_str}\"^^xsd:date ;")
-    lines.append("    skos:changeNote \"Updated to CODATA 2022 recommended value: value changed from 3727.379109 to 3727.3794118 (previously matched CODATA 2006).\"@en .")
-    lines.append("```\n")
-
-    lines.append("## SPARQL Query Example for Auditing Changes\n")
-    lines.append("You can audit all updated constants in the Turtle file using the following SPARQL query:\n")
-    lines.append("```sparql")
-    lines.append("PREFIX constant: <http://qudt.org/vocab/constant/>")
-    lines.append("PREFIX qudt: <http://qudt.org/schema/qudt/>")
-    lines.append("PREFIX skos: <http://www.w3.org/2004/02/skos/core#>")
-    lines.append("PREFIX dcterms: <http://purl.org/dc/terms/>")
-    lines.append("")
-    lines.append("SELECT ?constant ?label ?changeNote ?modified WHERE {")
-    lines.append("    ?constant a qudt:PhysicalConstant ;")
-    lines.append("              rdfs:label ?label ;")
-    lines.append("              skos:changeNote ?changeNote ;")
-    lines.append("              dcterms:modified ?modified .")
-    lines.append("}")
-    lines.append("ORDER BY ?constant")
-    lines.append("```\n")
+    lines.append("\n## Notes\n")
+    lines.append(
+        f"Only `qudt:value`, `qudt:valueSN`, `qudt:standardUncertainty`, and `qudt:standardUncertaintySN` "
+        f"were updated in [`{ttl_name}`]({ttl_name}); no comments or additional properties were added so the file stays minimally changed from the upstream QUDT vocabulary."
+    )
 
     output_md_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_md_path, "w", encoding="utf-8") as f:
@@ -865,30 +846,14 @@ def export_updated_ttl(
 ) -> tuple[Path, Path]:
     """
     Produces and exports an updated QUDT Turtle file with latest CODATA constant values
-    and uncertainties for the specified target release version (e.g., qudt_constants_constant.2022.ttl)
-    with the complete list of changes documented:
-    1. Human-readable header comment block with changelog and summary at the top of the Turtle file.
-    2. Machine-readable RDF annotations (skos:changeNote, dcterms:modified) on each updated constant & value node.
-    3. Ontology-level metadata (owl:versionInfo, skos:changeNote, dcterms:modified) on the vocabulary graph.
-    4. Comprehensive companion Markdown change document (qudt_constants_constant.2022.md).
-    All original RDF properties, metadata, and language labels (@en, @en-US) are preserved intact.
+    and uncertainties for the specified target release version (e.g., qudt_constants_constant.2022.ttl),
+    alongside a companion Markdown change document (qudt_constants_constant.2022.md).
+    Only qudt:value, qudt:valueSN, qudt:standardUncertainty, and qudt:standardUncertaintySN
+    are updated; no comments or additional properties are added.
     """
     logging.info(f"Loading QUDT Turtle graph from {input_ttl_path} for updated export...")
     g = rdflib.Graph()
     g.parse(input_ttl_path, format="turtle")
-
-    g.bind("constant", CONST_NS)
-    g.bind("qudt", QUDT_NS)
-    g.bind("skos", SKOS_NS)
-    g.bind("dcterms", DCTERMS_NS)
-    g.bind("owl", OWL_NS)
-    g.bind("vaem", VAEM_NS)
-    g.bind("rdfs", RDFS_NS)
-    g.bind("xsd", XSD_NS)
-
-    now_utc = datetime.now(timezone.utc)
-    current_date_str = now_utc.strftime("%Y-%m-%d")
-    current_iso_datetime = now_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     # Filter outdated constants from comparison results
     if results is not None:
@@ -902,9 +867,6 @@ def export_updated_ttl(
         val_raw = r.get("codata_val")
         unc_raw = r.get("codata_unc")
         is_exact = r.get("codata_is_exact", False)
-        old_val = r.get("qudt_val", "N/A")
-        old_unc = r.get("qudt_unc") or ("Exact" if is_exact else "N/A")
-        matched_hist = r.get("matched_version")
 
         subj = CONST_NS[qudt_id]
         val_uri = g.value(subj, QUDT_NS.quantityValue)
@@ -938,129 +900,22 @@ def export_updated_ttl(
                 g.add((val_uri, QUDT_NS.standardUncertainty, rdflib.Literal(dec_unc, datatype=XSD_NS.decimal)))
                 g.add((val_uri, QUDT_NS.standardUncertaintySN, rdflib.Literal(sn_unc, datatype=XSD_NS.double)))
             elif is_exact:
-                dec_unc = "0.0"
-                sn_unc = "0.0e+00"
                 g.add((val_uri, QUDT_NS.standardUncertainty, rdflib.Literal("0.0", datatype=XSD_NS.decimal)))
                 g.add((val_uri, QUDT_NS.standardUncertaintySN, rdflib.Literal("0.0e+00", datatype=XSD_NS.double)))
-            else:
-                dec_unc = "N/A"
-                sn_unc = "N/A"
-
-            # Create detailed change note
-            hist_note = f"; previously matched CODATA {matched_hist}" if matched_hist else ""
-            new_unc_str = "0.0 (Exact)" if is_exact else (dec_unc if dec_unc != "N/A" else "N/A")
-            change_note_text = (
-                f"Updated to CODATA {target_version} recommended value: "
-                f"value changed from {old_val} to {dec_val}, "
-                f"uncertainty changed from {old_unc} to {new_unc_str}{hist_note}."
-            )
-
-            # Annotate constant subject
-            g.remove((subj, SKOS_NS.changeNote, None))
-            g.add((subj, SKOS_NS.changeNote, rdflib.Literal(change_note_text, lang="en")))
-            g.remove((subj, DCTERMS_NS.modified, None))
-            g.add((subj, DCTERMS_NS.modified, rdflib.Literal(current_date_str, datatype=XSD_NS.date)))
-
-            # Annotate quantity value node
-            g.remove((val_uri, SKOS_NS.changeNote, None))
-            g.add((val_uri, SKOS_NS.changeNote, rdflib.Literal(change_note_text, lang="en")))
-            g.remove((val_uri, DCTERMS_NS.modified, None))
-            g.add((val_uri, DCTERMS_NS.modified, rdflib.Literal(current_date_str, datatype=XSD_NS.date)))
-
-            # Annotate any alias subjects
-            for alias in r.get("qudt_aliases", []):
-                if alias != qudt_id:
-                    alias_subj = CONST_NS[alias]
-                    if (alias_subj, rdflib.RDF.type, QUDT_NS.PhysicalConstant) in g:
-                        g.remove((alias_subj, SKOS_NS.changeNote, None))
-                        g.add((alias_subj, SKOS_NS.changeNote, rdflib.Literal(change_note_text, lang="en")))
-                        g.remove((alias_subj, DCTERMS_NS.modified, None))
-                        g.add((alias_subj, DCTERMS_NS.modified, rdflib.Literal(current_date_str, datatype=XSD_NS.date)))
 
             updated_count += 1
-
-    # Update ontology-level metadata
-    onto_uri = rdflib.URIRef("http://qudt.org/3.5.0/vocab/constant")
-    g.remove((onto_uri, OWL_NS.versionInfo, None))
-    g.add((onto_uri, OWL_NS.versionInfo, rdflib.Literal(f"3.5.0-codata{target_version}")))
-
-    onto_change_note = (
-        f"Updated {updated_count} physical constant values and standard uncertainties "
-        f"to official CODATA {target_version} recommendations from NIST (CODATA-DRUM Task Group)."
-    )
-    g.remove((onto_uri, SKOS_NS.changeNote, None))
-    g.add((onto_uri, SKOS_NS.changeNote, rdflib.Literal(onto_change_note, lang="en")))
-    g.remove((onto_uri, DCTERMS_NS.modified, None))
-    g.add((onto_uri, DCTERMS_NS.modified, rdflib.Literal(current_iso_datetime, datatype=XSD_NS.dateTime)))
-
-    # Update vaem:GMD_QUDT-CONSTANTS metadata
-    gmd_uri = VAEM_NS["GMD_QUDT-CONSTANTS"]
-    if (gmd_uri, None, None) in g:
-        g.remove((gmd_uri, DCTERMS_NS.modified, None))
-        g.add((gmd_uri, DCTERMS_NS.modified, rdflib.Literal(current_iso_datetime, datatype=XSD_NS.dateTime)))
-        g.remove((gmd_uri, SKOS_NS.changeNote, None))
-        g.add((gmd_uri, SKOS_NS.changeNote, rdflib.Literal(onto_change_note, lang="en")))
 
     if output_md_path is None:
         output_md_path = output_ttl_path.with_suffix(".md")
 
-    # Serialize Turtle graph
+    # Serialize Turtle graph without extra comments or additional properties
     serialized_ttl = g.serialize(format="turtle")
-
-    # Build header comment block documenting list of changes
-    header_lines = [
-        "# ==============================================================================",
-        f"# QUDT Physical Constants Vocabulary — Synchronized with CODATA {target_version}",
-        "#",
-        "# Generated by : codata-compare-qudt (CODATA-DRUM Task Group)",
-        f"# Update Date  : {current_date_str}",
-        "# Base Ontology: http://qudt.org/3.5.0/vocab/constant",
-        f"# Version Info : 3.5.0-codata{target_version}",
-        f"# Total Constants Evaluated : {len(results) if results else 'N/A'}",
-        f"# Total Constants Updated   : {updated_count}",
-        "#",
-        "# HISTORICAL RELEASE BREAKDOWN OF UPDATED VALUES:",
-    ]
-    hist_counts = {}
-    for r in outdated_items:
-        v = r.get("matched_version") or "Unknown/Custom"
-        hist_counts[v] = hist_counts.get(v, 0) + 1
-    for v in sorted(hist_counts.keys(), reverse=True):
-        header_lines.append(f"#   - CODATA {v}: {hist_counts[v]} constants")
-
-    header_lines.extend([
-        "#",
-        f"# DOCUMENTED LIST OF CHANGES ({updated_count} CONSTANTS UPDATED):",
-        "# " + "-" * 115,
-        f"# {'QUDT CONSTANT ID':<42} | {'PREVIOUS VALUE':<22} -> {'UPDATED CODATA VALUE':<22} | {'PREV RELEASE'}",
-        "# " + "-" * 115,
-    ])
-
-    for r in outdated_items:
-        q_id = r["qudt_id"]
-        old_v = r.get("qudt_val") or "N/A"
-        new_v = to_decimal_str(r.get("codata_val")) or "N/A"
-        prev_v = f"CODATA {r.get('matched_version')}" if r.get("matched_version") else "Unknown"
-        header_lines.append(f"# {q_id:<42} | {old_v:<22} -> {new_v:<22} | {prev_v}")
-
-    header_lines.extend([
-        "# " + "-" * 115,
-        "# Every updated entity in this graph contains machine-readable annotations:",
-        f"#   skos:changeNote \"Updated to CODATA {target_version}...\"@en ;",
-        f"#   dcterms:modified \"{current_date_str}\"^^xsd:date .",
-        "#",
-        f"# Detailed companion changelog and uncertainty analysis: {output_md_path.name}",
-        "# ==============================================================================",
-        "",
-    ])
-
-    final_ttl_content = "\n".join(header_lines) + serialized_ttl
 
     output_ttl_path.parent.mkdir(parents=True, exist_ok=True)
     with open(output_ttl_path, "w", encoding="utf-8") as f:
-        f.write(final_ttl_content)
+        f.write(serialized_ttl)
 
-    logging.info(f"Successfully exported updated Turtle file to {output_ttl_path} ({updated_count} constants updated with changelog annotations).")
+    logging.info(f"Successfully exported updated Turtle file to {output_ttl_path} ({updated_count} constants updated).")
 
     # Generate companion Markdown update document
     if results is not None:

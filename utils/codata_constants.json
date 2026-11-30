@@ -2453,7 +2453,23 @@
             "type": "Concept",
             "id": "ElementaryChargeOverH",
             "ids": {},
-            "name": "Elementary Charge Over H-Bar",
+            "name": "Elementary Charge Over h",
+            "is_quantity": true,
+            "is_ratio": false,
+            "is_relationship": false,
+            "broader": [],
+            "groups": [],
+            "parts": [
+                "Charge"
+            ],
+            "related": [],
+            "same_as": []
+        },
+        {
+            "type": "Concept",
+            "id": "ElementaryChargeOverHBar",
+            "ids": {},
+            "name": "Elementary Charge Over h-bar",
             "is_quantity": true,
             "is_ratio": false,
             "is_relationship": false,
@@ -26915,70 +26931,28 @@
             "type": "Quantity",
             "id": "ElementaryChargeOverH",
             "ids": {},
-            "name": "Elementary Charge Over H-Bar",
+            "name": "Elementary Charge Over h",
             "constants": [
                 {
                     "type": "Constant",
                     "id": "ElementaryChargeOverH",
                     "ids": {
-                        "NIST": "eshbar",
+                        "NIST": "esh",
                         "QUDT": "ElementaryChargeOverH"
                     },
-                    "name": "Elementary Charge Over h-bar",
-                    "name_fr": "Rapport entre la charge élémentaire et la constante de Planck réduite",
-                    "name_bipm_en": "elementary charge over h-bar",
-                    "name_bipm_fr": "rapport entre la charge élémentaire et la constante de Planck réduite",
-                    "symbol_tex": "e/\\hbar",
-                    "formula": "ElementaryCharge / ReducedPlanckConstant",
-                    "formula_tex": "\\frac{e}{\\hbar}",
+                    "name": "Elementary Charge Over h",
+                    "name_fr": "Rapport entre la charge élémentaire et la constante de Planck",
+                    "name_bipm_en": "elementary charge over h",
+                    "name_bipm_fr": "rapport entre la charge élémentaire et la constante de Planck",
+                    "symbol_tex": "e/h",
+                    "formula": "ElementaryCharge / PlanckConstant",
+                    "formula_tex": "\\frac{e}{h}",
                     "derived_from": [
                         "ElementaryCharge",
-                        "ReducedPlanckConstant"
+                        "PlanckConstant"
                     ],
                     "unit_id": "A_J-1",
                     "values": [
-                        {
-                            "type": "ConstantVersion",
-                            "ids": {},
-                            "version": "2022",
-                            "name": "elementary charge over h-bar",
-                            "value": "1.519267447878626201250234970894513e15",
-                            "value_source": "computed",
-                            "uncertainty": null,
-                            "value_nist": "1.519267447e15",
-                            "nist_exponent": 15,
-                            "units": "A J^-1",
-                            "is_exact": true,
-                            "is_truncated": true,
-                            "is_nist_truncated": true,
-                            "significant_digits": 34,
-                            "fits_float32": false,
-                            "fits_float64": false,
-                            "recommended_numeric_type": "decimal",
-                            "adjustment_role": "computed_exact",
-                            "is_computed": true
-                        },
-                        {
-                            "type": "ConstantVersion",
-                            "ids": {},
-                            "version": "2018",
-                            "name": "elementary charge over h-bar",
-                            "value": "1.519267447878626201250234970894513e15",
-                            "value_source": "computed",
-                            "uncertainty": null,
-                            "value_nist": "1.519267447e15",
-                            "nist_exponent": 15,
-                            "units": "A J^-1",
-                            "is_exact": true,
-                            "is_truncated": true,
-                            "is_nist_truncated": true,
-                            "significant_digits": 34,
-                            "fits_float32": false,
-                            "fits_float64": false,
-                            "recommended_numeric_type": "decimal",
-                            "adjustment_role": "computed_exact",
-                            "is_computed": true
-                        },
                         {
                             "type": "ConstantVersion",
                             "ids": {},
@@ -27077,6 +27051,77 @@
                             "fits_float64": true,
                             "recommended_numeric_type": "float64",
                             "adjustment_role": "computed_derived",
+                            "is_computed": true
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "Quantity",
+            "id": "ElementaryChargeOverHBar",
+            "ids": {},
+            "name": "Elementary Charge Over h-bar",
+            "constants": [
+                {
+                    "type": "Constant",
+                    "id": "ElementaryChargeOverHBar",
+                    "ids": {
+                        "NIST": "eshbar"
+                    },
+                    "name": "Elementary Charge Over h-bar",
+                    "name_fr": "Rapport entre la charge élémentaire et la constante de Planck réduite",
+                    "name_bipm_en": "elementary charge over h-bar",
+                    "name_bipm_fr": "rapport entre la charge élémentaire et la constante de Planck réduite",
+                    "symbol_tex": "e/\\hbar",
+                    "formula": "ElementaryCharge / ReducedPlanckConstant",
+                    "formula_tex": "\\frac{e}{\\hbar}",
+                    "derived_from": [
+                        "ElementaryCharge",
+                        "ReducedPlanckConstant"
+                    ],
+                    "unit_id": "A_J-1",
+                    "values": [
+                        {
+                            "type": "ConstantVersion",
+                            "ids": {},
+                            "version": "2022",
+                            "name": "elementary charge over h-bar",
+                            "value": "1.519267447878626201250234970894513e15",
+                            "value_source": "computed",
+                            "uncertainty": null,
+                            "value_nist": "1.519267447e15",
+                            "nist_exponent": 15,
+                            "units": "A J^-1",
+                            "is_exact": true,
+                            "is_truncated": true,
+                            "is_nist_truncated": true,
+                            "significant_digits": 34,
+                            "fits_float32": false,
+                            "fits_float64": false,
+                            "recommended_numeric_type": "decimal",
+                            "adjustment_role": "computed_exact",
+                            "is_computed": true
+                        },
+                        {
+                            "type": "ConstantVersion",
+                            "ids": {},
+                            "version": "2018",
+                            "name": "elementary charge over h-bar",
+                            "value": "1.519267447878626201250234970894513e15",
+                            "value_source": "computed",
+                            "uncertainty": null,
+                            "value_nist": "1.519267447e15",
+                            "nist_exponent": 15,
+                            "units": "A J^-1",
+                            "is_exact": true,
+                            "is_truncated": true,
+                            "is_nist_truncated": true,
+                            "significant_digits": 34,
+                            "fits_float32": false,
+                            "fits_float64": false,
+                            "recommended_numeric_type": "decimal",
+                            "adjustment_role": "computed_exact",
                             "is_computed": true
                         }
                     ]
