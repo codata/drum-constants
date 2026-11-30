@@ -100,11 +100,12 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.amendLibrary("md", (mdLib) => {
         mdLib.use(renderMathInMarkdown);
         mdLib.use(markdownItAnchor, {
-            permalink: markdownItAnchor.permalink.headerLink({ safariReaderFix: true }),
             level: [2, 3],
         });
         mdLib.use(markdownItLinkAttributes, {
-            pattern: /^https?:/,
+            matcher(href) {
+                return /^https?:\/\//i.test(href);
+            },
             attrs: { target: "_blank", rel: "noopener noreferrer" },
         });
     });
