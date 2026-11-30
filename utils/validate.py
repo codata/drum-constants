@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from collections import Counter
+from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation, localcontext
 from pathlib import Path
 from typing import Any, Literal
@@ -13,7 +14,12 @@ import typer
 from pydantic import BaseModel, Field, computed_field
 
 from utils.dataset import DATA_DIR, ROOT_DIR, load_dataset
-from utils.formulas import evaluate_exact_dag, evaluate_formula_decimal, validate_formula_syntax
+from utils.formulas import (
+    evaluate_exact_dag,
+    evaluate_formula_decimal,
+    extract_dependencies,
+    validate_formula_syntax,
+)
 from utils.models import ConstantValueModel, DatasetModel
 
 app = typer.Typer(help="Validate CODATA DRUM YAML dataset integrity and NIST alignment.")
@@ -606,11 +612,117 @@ def _check_excessive_version_changes(
             )
 
 
+# --- Formula check for computed_derived values -------------------------------------------------
+#
+# A computed_derived value x is published rounded to a stated number of digits, and so are the
+# arguments of its formula. Recomputing the formula from the rounded arguments therefore gives a
+# value x_hat that differs from x by representation (rounding) error alone, even when formula and
+# data are correct. The check accepts
+#
+#     |x - x_hat| <= B_y + B_f + eps_num
+#
+# B_y      half a unit in the last digit of the reference representation of x.
+# B_f      estimated propagated argument rounding: for each argument, the larger change in x_hat
+#          when that argument alone is moved by +delta or -delta, summed over the arguments.
+#          delta is half a unit in the last digit of the argument's reference representation
+#          (non-exact arguments), zero for exact arguments that are exactly represented or
+#          reconstructed at high precision, and one unit for exact arguments only available as a
+#          truncated stored decimal.
+# eps_num  bound on numerical evaluation error (formulas are evaluated at
+#          _FORMULA_EVAL_PREC significant digits).
+#
+# This is an estimated bound, not rigorous interval arithmetic. In an offline analysis for the
+# PR #18 review, combined (corner) perturbations exceeded the per-argument sum by less than 1e-7
+# of B_f in every release 1998-2022, and for the 2022 formulas every argument moves x_hat
+# monotonically over its interval, so the extremes lie at the interval ends.
+#
+# The measurement uncertainty u is NOT the acceptance criterion: it describes knowledge of the
+# quantity, not rounding of its decimal representation. It is reported for context only.
+#
+# Reference representation (whose last digit sets the resolution): value_nist when present,
+# otherwise the NIST source string for the release (nist/<year>/allascii_<year>.json), otherwise
+# the curated value (reported as a warning, because a degraded candidate would then enlarge its
+# own allowance). x_hat is evaluated from the curated argument values, so this check tests the
+# algebraic consistency of the curated data; fidelity to the NIST source is the job of the
+# separate NIST string comparison. Checked property (offline analysis, releases 1998-2022):
+# B_y <= 0.05 u, because CODATA states two-digit uncertainties aligned with the value's last digit.
+_FORMULA_EVAL_PREC = 80
+_FORMULA_EPS_NUM_REL = Decimal("1e-60")
+
+
+def _last_digit_unit(value_str: str) -> Decimal:
+    """Return one unit in the last stated digit of a finite decimal string (trailing zeros count)."""
+    dec = Decimal(value_str)
+    exponent = dec.as_tuple().exponent
+    if not isinstance(exponent, int):
+        raise InvalidOperation(f"non-finite decimal {value_str!r}")
+    return Decimal(1).scaleb(exponent)
+
+
+def _load_nist_reference_strings(dataset: DatasetModel, nist_dir: Path | None, version_id: str) -> dict[str, str]:
+    """Map constant id -> NIST source string for one release, or {} if the source file is unavailable."""
+    if nist_dir is None:
+        return {}
+    path = nist_dir / version_id / f"allascii_{version_id}.json"
+    if not path.exists():
+        return {}
+    with open(path, encoding="utf-8") as handle:
+        rows = json.load(handle)
+    by_nist_id = {row["nist_id"]: row["str_value"] for row in rows if row.get("nist_id") and row.get("str_value")}
+    return {c.id: by_nist_id[c.ids["NIST"]] for c in dataset.constants if c.ids.get("NIST") in by_nist_id}
+
+
+@dataclass(frozen=True)
+class _DerivedFormulaCheck:
+    computed: Decimal
+    discrepancy: Decimal
+    b_y: Decimal
+    b_f: Decimal
+    eps_num: Decimal
+
+    @property
+    def bound(self) -> Decimal:
+        return self.b_y + self.b_f + self.eps_num
+
+
+def _check_derived_formula(
+    formula: str,
+    published: str,
+    result_reference: str,
+    inputs: dict[str, Decimal | str],
+    argument_deltas: dict[str, Decimal],
+) -> _DerivedFormulaCheck:
+    """Evaluate a computed_derived formula and its estimated representation-error bound."""
+    prec = _FORMULA_EVAL_PREC
+    with localcontext() as ctx:
+        ctx.prec = prec + 20
+        computed = evaluate_formula_decimal(formula, inputs, prec=prec)
+        b_f = Decimal(0)
+        for arg_id, delta in sorted(argument_deltas.items()):
+            if delta == 0:
+                continue
+            centre = Decimal(inputs[arg_id])
+            changes: list[Decimal] = []
+            for shifted in (centre + delta, centre - delta):
+                perturbed = dict(inputs)
+                perturbed[arg_id] = shifted
+                changes.append((evaluate_formula_decimal(formula, perturbed, prec=prec) - computed).copy_abs())
+            b_f += max(changes)
+        return _DerivedFormulaCheck(
+            computed=computed,
+            discrepancy=(Decimal(published) - computed).copy_abs(),
+            b_y=_last_digit_unit(result_reference) / 2,
+            b_f=b_f,
+            eps_num=computed.copy_abs() * _FORMULA_EPS_NUM_REL,
+        )
+
+
 def _validate_layer4_nist_and_identities(
     dataset: DatasetModel,
     nist_dir: Path | None,
     diags: list[Diagnostic],
     identity_checks: list[IdentityCheck],
+    reference_dir: Path | None = None,
 ) -> dict[str, Any]:
     nist_checked_values = 0
     nist_versions_checked: list[str] = []
@@ -895,59 +1007,101 @@ def _validate_layer4_nist_and_identities(
     all_latest_inputs: dict[str, Decimal | str] = {cid: v.value for cid, v in latest_vals.items()}
     all_latest_inputs.update(exact_high_prec)
 
-    with localcontext() as ctx:
-        ctx.prec = 100
-        for const in sorted(dataset.constants, key=lambda c: c.id):
-            cval = latest_vals.get(const.id)
-            if not cval or cval.adjustment_role != "computed_derived" or not const.formula:
-                continue
-            formulas_checked += 1
-            try:
-                computed_dec = evaluate_formula_decimal(const.formula, all_latest_inputs, prec=80)
-                actual_dec = Decimal(cval.value)
-            except (ValueError, KeyError, InvalidOperation, ZeroDivisionError) as exc:
-                diags.append(
-                    Diagnostic(
-                        layer=4,
-                        severity="error",
-                        entity_type="Constant",
-                        entity_id=const.id,
-                        code="FORMULA_EVAL_ERROR",
-                        message=f"{const.id} ({const.formula}) evaluation error: {exc}",
-                    )
-                )
-                continue
+    # Reference representations for the representation-error bound (see _check_derived_formula).
+    nist_reference = _load_nist_reference_strings(dataset, reference_dir, latest)
+    curated_reference_ids: list[str] = []
 
-            diff_dec = (actual_dec - computed_dec).copy_abs()
-            rel_err_dec = diff_dec / computed_dec.copy_abs() if computed_dec != 0 else diff_dec
-            if cval.uncertainty is not None and actual_dec != 0 and Decimal(cval.uncertainty) != 0:
-                # Accept a disagreement of at most the relative standard uncertainty u_r,
-                # plus half a unit in the last stated digit of the published value
-                # (rounding of the value itself). A fixed floor such as 1e-7 would set the
-                # threshold for most values (median u_r ~ 3e-10) and let wrong formulas pass.
-                u_r = (Decimal(cval.uncertainty) / actual_dec).copy_abs()
-                last_digit_exp = actual_dec.adjusted() - len(actual_dec.as_tuple().digits) + 1
-                half_unit = (Decimal(5).scaleb(last_digit_exp - 1) / actual_dec).copy_abs()
-                tol = u_r + half_unit
-            else:
-                tol = Decimal("1e-7")
+    def _reference_string(const_id: str) -> str:
+        val = latest_vals[const_id]
+        if val.value_nist is not None:
+            return val.value_nist
+        if const_id in nist_reference:
+            return nist_reference[const_id]
+        curated_reference_ids.append(const_id)
+        return val.value
 
-            if rel_err_dec > tol:
-                diags.append(
-                    Diagnostic(
-                        layer=4,
-                        severity="error",
-                        entity_type="Constant",
-                        entity_id=const.id,
-                        code="FORMULA_MISMATCH",
-                        message=(
-                            f"{const.id} ({const.formula}) failed: "
-                            f"rel_error={float(rel_err_dec):.3e} > tol={float(tol):.3e}"
-                        ),
-                    )
+    def _argument_delta(const_id: str) -> Decimal:
+        if const_id in exact_high_prec:
+            return Decimal(0)  # reconstructed from the defining constants at high precision
+        val = latest_vals.get(const_id)
+        if val is None:
+            return Decimal(0)  # missing argument: evaluation raises KeyError below
+        if val.is_exact:
+            return _last_digit_unit(val.value) if val.is_truncated else Decimal(0)
+        return _last_digit_unit(_reference_string(const_id)) / 2
+
+    derived_max_ratio = Decimal(0)
+    derived_max_ratio_id: str | None = None
+
+    for const in sorted(dataset.constants, key=lambda c: c.id):
+        cval = latest_vals.get(const.id)
+        if not cval or cval.adjustment_role != "computed_derived" or not const.formula:
+            continue
+        formulas_checked += 1
+        try:
+            deltas = {dep: _argument_delta(dep) for dep in extract_dependencies(const.formula)}
+            check = _check_derived_formula(
+                const.formula,
+                cval.value,
+                _reference_string(const.id),
+                all_latest_inputs,
+                deltas,
+            )
+        except (ValueError, KeyError, InvalidOperation, ZeroDivisionError) as exc:
+            diags.append(
+                Diagnostic(
+                    layer=4,
+                    severity="error",
+                    entity_type="Constant",
+                    entity_id=const.id,
+                    code="FORMULA_EVAL_ERROR",
+                    message=f"{const.id} ({const.formula}) evaluation error: {exc}",
                 )
-            else:
-                formulas_passed += 1
+            )
+            continue
+
+        ratio = check.discrepancy / check.bound
+        if ratio > derived_max_ratio or derived_max_ratio_id is None:
+            derived_max_ratio, derived_max_ratio_id = ratio, const.id
+        if check.discrepancy > check.bound:
+            u_context = (
+                f", discrepancy/u={float(check.discrepancy / Decimal(cval.uncertainty)):.3g}"
+                if cval.uncertainty is not None and Decimal(cval.uncertainty) != 0
+                else ""
+            )
+            diags.append(
+                Diagnostic(
+                    layer=4,
+                    severity="error",
+                    entity_type="Constant",
+                    entity_id=const.id,
+                    code="FORMULA_MISMATCH",
+                    message=(
+                        f"{const.id} ({const.formula}) failed: published={cval.value}, "
+                        f"computed={float(check.computed):.15g}, discrepancy={float(check.discrepancy):.3e} > "
+                        f"B={float(check.bound):.3e} (B_y={float(check.b_y):.3e}, B_f={float(check.b_f):.3e}), "
+                        f"discrepancy/B={float(ratio):.3g}{u_context}"
+                    ),
+                )
+            )
+        else:
+            formulas_passed += 1
+
+    if curated_reference_ids:
+        diags.append(
+            Diagnostic(
+                layer=4,
+                severity="warning",
+                entity_type="Dataset",
+                entity_id=latest,
+                code="FORMULA_REFERENCE_UNAVAILABLE",
+                message=(
+                    f"No NIST reference representation for {len(set(curated_reference_ids))} value(s) in {latest}; "
+                    "the formula check used the curated values' own resolution "
+                    f"(e.g. {', '.join(sorted(set(curated_reference_ids))[:5])})"
+                ),
+            )
+        )
 
     roles_counts = dict(Counter(v.adjustment_role or "deprecated" for v in latest_vals.values()))
     all_values = [v for c in dataset.constants for v in c.values]
@@ -965,6 +1119,8 @@ def _validate_layer4_nist_and_identities(
         "nist_checked_values": nist_checked_values,
         "formulas_checked": formulas_checked,
         "formulas_passed": formulas_passed,
+        "derived_formula_max_ratio": float(derived_max_ratio),
+        "derived_formula_max_ratio_id": derived_max_ratio_id,
         "computed_exact_upgraded": computed_exact_upgraded,
         "terminating_exact_recovered": terminating_exact_recovered,
         "computed_exact_upgraded_latest": computed_exact_upgraded_latest,
@@ -995,6 +1151,7 @@ def validate_dataset(
         None if skip_nist else nist_dir,
         diagnostics,
         identity_checks,
+        reference_dir=nist_dir,
     )
 
     deprecated = dataset.deprecated_ids()
