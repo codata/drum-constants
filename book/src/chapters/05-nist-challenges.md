@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: II
-partTitle: "Part II — NIST Source Files"
-order: 5
-title: "5. Catalog of NIST Parsing & Semantic Challenges"
-navTitle: "5. NIST Parsing Challenges"
+part: V
+partTitle: "Part V — NIST Source Files"
+order: 9
+title: "9. Catalog of NIST Parsing & Semantic Challenges"
+navTitle: "9. NIST Parsing Challenges"
 permalink: /chapters/05-nist-challenges/
 ---
 

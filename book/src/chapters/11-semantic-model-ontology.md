@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: VI
-partTitle: "Part VI — Semantic Web & APIs"
-order: 11
-title: "11. The CODATA Semantic Model & OWL Ontology"
-navTitle: "11. Semantic Model & Ontology"
+part: IV
+partTitle: "Part IV — Semantic Web & APIs"
+order: 5
+title: "5. The CODATA Semantic Model & OWL Ontology"
+navTitle: "5. Semantic Model & Ontology"
 permalink: /chapters/11-semantic-model-ontology/
 ---
 

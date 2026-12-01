@@ -112,7 +112,7 @@ permalink: /
             <div>
                 <div class="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">{{ part.title }}</div>
                 <p class="text-xs text-theme-muted mt-1 mb-4">{{ part.subtitle }}</p>
-                {% if part.id == "V" %}
+                {% if part.id == "III" %}
                 <ul class="space-y-2 text-sm">
                     <li><a href="/constants/" class="font-medium hover:text-sky-500">Interactive Constants Explorer (360) &rarr;</a></li>
                     <li><a href="/groups/si-defining/" class="hover:text-sky-500">{{ generated.groups.length }} Major Thematic Groups &rarr;</a></li>
@@ -131,11 +131,11 @@ permalink: /
                     {% if part.id == "I" %}
                     <li><a href="/si-redefinition/" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">Interactive Showcase: 2019 SI Redefinition &rarr;</a></li>
                     {% endif %}
-                    {% if part.id == "III" %}
-                    <li><a href="/quality/" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">Live Quality &amp; QUDT Audit Dashboard &rarr;</a></li>
-                    {% endif %}
-                    {% if part.id == "IV" %}
+                    {% if part.id == "II" %}
                     <li><a href="/history/2022/" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">Browse All 7 CODATA Edition Pages &rarr;</a></li>
+                    {% endif %}
+                    {% if part.id == "VI" %}
+                    <li><a href="/quality/" class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">Live Quality &amp; QUDT Audit Dashboard &rarr;</a></li>
                     {% endif %}
                 </ul>
                 {% endif %}

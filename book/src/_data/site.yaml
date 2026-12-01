@@ -21,20 +21,20 @@ parts:
     title: "Part I — Foundations"
     subtitle: Understanding Fundamental Constants & the 2019 SI Redefinition
   - id: II
-    title: "Part II — NIST Source Files"
-    subtitle: Parsing Challenges, Naming Drift & Historical Quirks
-  - id: III
-    title: "Part III — Technical Architecture"
-    subtitle: YAML Curation, Algebraic DAGs, Precision & Validation
-  - id: IV
-    title: "Part IV — Evolution (1998–2022)"
+    title: "Part II — Evolution (1998–2022)"
     subtitle: A Quarter-Century of CODATA Adjustments
-  - id: V
-    title: "Part V — Reference Encyclopedia"
-    subtitle: Interactive Explorer, Groups, 360 Constants & Units
-  - id: VI
-    title: "Part VI — Semantic Web & APIs"
+  - id: III
+    title: "Part III — Explore"
+    subtitle: Interactive Explorer, 13 Groups, 360 Constants & Units
+  - id: IV
+    title: "Part IV — Semantic Web & APIs"
     subtitle: Ontology, SI Reference Point, QUDT, SPARQL & AI
+  - id: V
+    title: "Part V — NIST Source Files"
+    subtitle: Parsing Challenges, Naming Drift & Historical Quirks
+  - id: VI
+    title: "Part VI — Technical Architecture"
+    subtitle: YAML Curation, Algebraic DAGs, Precision & Validation
   - id: Appendix
     title: "Appendices"
     subtitle: Bibliography, Glossary, Licensing & Roadmap

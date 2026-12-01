@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: II
-partTitle: "Part II — NIST Source Files"
-order: 4
-title: "4. Anatomy of NIST's Published Files (1998–2022)"
-navTitle: "4. NIST Published Files"
+part: V
+partTitle: "Part V — NIST Source Files"
+order: 8
+title: "8. Anatomy of NIST's Published Files (1998–2022)"
+navTitle: "8. NIST Published Files"
 permalink: /chapters/04-nist-files-anatomy/
 ---
 

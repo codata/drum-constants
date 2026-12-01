@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: IV
-partTitle: "Part IV — Evolution (1998–2022)"
-order: 10
-title: "10. A Quarter-Century of CODATA Adjustments"
-navTitle: "10. CODATA 1998–2022"
+part: II
+partTitle: "Part II — Evolution (1998–2022)"
+order: 4
+title: "4. A Quarter-Century of CODATA Adjustments"
+navTitle: "4. CODATA 1998–2022"
 permalink: /chapters/10-codata-history-1998-2022/
 ---
 

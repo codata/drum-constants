@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: III
-partTitle: "Part III — Technical Architecture"
-order: 9
-title: "9. Four-Layer Validation & Quality Assurance"
-navTitle: "9. Validation & QA"
+part: VI
+partTitle: "Part VI — Technical Architecture"
+order: 13
+title: "13. Four-Layer Validation & Quality Assurance"
+navTitle: "13. Validation & QA"
 permalink: /chapters/09-validation-and-qa/
 ---
 

@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: VI
-partTitle: "Part VI — Semantic Web & APIs"
-order: 12
-title: "12. Interoperability: BIPM SI Reference Point, QUDT, UCUM & Wikidata"
-navTitle: "12. SI Reference Point & QUDT"
+part: IV
+partTitle: "Part IV — Semantic Web & APIs"
+order: 6
+title: "6. Interoperability: BIPM SI Reference Point, QUDT, UCUM & Wikidata"
+navTitle: "6. SI Reference Point & QUDT"
 permalink: /chapters/12-si-reference-point-and-qudt/
 ---
 

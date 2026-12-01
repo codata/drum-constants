@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: III
-partTitle: "Part III — Technical Architecture"
-order: 8
-title: "8. Two-Source Precision Model & IEEE 754 Guardrails"
-navTitle: "8. Precision & IEEE 754"
+part: VI
+partTitle: "Part VI — Technical Architecture"
+order: 12
+title: "12. Two-Source Precision Model & IEEE 754 Guardrails"
+navTitle: "12. Precision & IEEE 754"
 permalink: /chapters/08-precision-and-ieee754/
 ---
 

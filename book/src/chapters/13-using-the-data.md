@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: VI
-partTitle: "Part VI — Semantic Web & APIs"
-order: 13
-title: "13. Using the Data: Downloads, REST API, SPARQL & AI Agents"
-navTitle: "13. Downloads, API & SPARQL"
+part: IV
+partTitle: "Part IV — Semantic Web & APIs"
+order: 7
+title: "7. Using the Data: Downloads, REST API, SPARQL & AI Agents"
+navTitle: "7. Downloads, API & SPARQL"
 permalink: /chapters/13-using-the-data/
 ---
 

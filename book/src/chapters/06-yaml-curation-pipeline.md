@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: III
-partTitle: "Part III — Technical Architecture"
-order: 6
-title: "6. Curation Pipeline & Git-Native YAML Architecture"
-navTitle: "6. YAML Curation Pipeline"
+part: VI
+partTitle: "Part VI — Technical Architecture"
+order: 10
+title: "10. Curation Pipeline & Git-Native YAML Architecture"
+navTitle: "10. YAML Curation Pipeline"
 permalink: /chapters/06-yaml-curation-pipeline/
 ---
 

@@ -12,7 +12,7 @@
     "build": "npm-run-all -s build:eleventy build:tailwind build:pagefind",
     "build:eleventy": "eleventy",
     "build:tailwind": "tailwindcss -i ./src/styles/tailwind.css -o ./_site/assets/css/style.css --minify",
-    "build:pagefind": "pagefind --site _site"
+    "build:pagefind": "pagefind --site _site --exclude-selectors \".katex\""
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",

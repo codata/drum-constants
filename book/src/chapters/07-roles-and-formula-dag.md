@@ -1,10 +1,10 @@
 ---
 layout: layouts/chapter.njk
-part: III
-partTitle: "Part III — Technical Architecture"
-order: 7
-title: "7. Computable Constants, Determination Roles & Algebraic DAG"
-navTitle: "7. Roles & Formula DAG"
+part: VI
+partTitle: "Part VI — Technical Architecture"
+order: 11
+title: "11. Computable Constants, Determination Roles & Algebraic DAG"
+navTitle: "11. Roles & Formula DAG"
 permalink: /chapters/07-roles-and-formula-dag/
 ---
 
