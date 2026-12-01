@@ -55,36 +55,36 @@ permalink: /
         </div>
 
         <!-- 7 SI Defining Constants Quick-Jump -->
-        <div class="mt-10 pt-8 border-t border-theme-text/10">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="mt-8 pt-6 border-t border-theme-text/10">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                 <div class="text-xs font-semibold uppercase tracking-wider text-theme-muted">
                     Quick Jump: The 7 Exact SI Defining Constants
                 </div>
                 <a href="/chapters/01-what-are-constants/#the-seven-defining-constants-of-the-si"
                    class="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline">
-                    What are these 7 constants? Read their biographies in Ch. 1 &rarr;
+                    Read biographies in Ch. 1 &rarr;
                 </a>
             </div>
-            {% set bioAnchors = {
-                "HyperfineTransitionFrequencyOfCs133": "caesium-133-hyperfine-transition-frequency",
-                "SpeedOfLight": "speed-of-light-in-vacuum",
-                "PlanckConstant": "planck-constant",
-                "ElementaryCharge": "elementary-charge",
-                "BoltzmannConstant": "boltzmann-constant",
-                "AvogadroConstant": "avogadro-constant",
-                "LuminousEfficacy": "luminous-efficacy-of-monochromatic-radiation"
+            {% set bioMeta = {
+                "HyperfineTransitionFrequencyOfCs133": { "anchor": "caesium-133-hyperfine-transition-frequency", "short": "Cs-133" },
+                "SpeedOfLight": { "anchor": "speed-of-light-in-vacuum", "short": "Speed of Light" },
+                "PlanckConstant": { "anchor": "planck-constant", "short": "Planck" },
+                "ElementaryCharge": { "anchor": "elementary-charge", "short": "Elem. Charge" },
+                "BoltzmannConstant": { "anchor": "boltzmann-constant", "short": "Boltzmann" },
+                "AvogadroConstant": { "anchor": "avogadro-constant", "short": "Avogadro" },
+                "LuminousEfficacy": { "anchor": "luminous-efficacy-of-monochromatic-radiation", "short": "Lum. Efficacy" }
             } %}
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
                 {% for c in generated.si_redefinition.defining_2022 %}
-                    {% if bioAnchors[c.id] %}
-                    <div class="drum-card px-3 py-2.5 flex items-center justify-between gap-2 hover:border-sky-500/40 transition-colors">
-                        <a href="/constants/{{ c.id }}/" class="inline-flex items-center gap-2 min-w-0">
-                            <span class="font-semibold text-sm shrink-0">{{ c.symbol_tex | katex | safe }}</span>
-                            <span class="text-xs font-medium text-theme-text truncate hover:text-sky-500">{{ c.name }}</span>
+                    {% if bioMeta[c.id] %}
+                    <div class="drum-card px-2.5 py-1.5 flex items-center justify-between gap-1.5 hover:border-sky-500/40 transition-colors min-w-0">
+                        <a href="/constants/{{ c.id }}/" title="{{ c.name }}" class="inline-flex items-center gap-1.5 min-w-0">
+                            <span class="font-semibold text-xs shrink-0">{{ c.symbol_tex | katex | safe }}</span>
+                            <span class="text-[11px] font-medium text-theme-text truncate hover:text-sky-500">{{ bioMeta[c.id].short }}</span>
                         </a>
-                        <a href="/chapters/01-what-are-constants/#{{ bioAnchors[c.id] }}"
-                           class="text-[11px] font-semibold text-sky-600 dark:text-sky-400 hover:underline shrink-0"
-                           title="Read biography in Chapter 1">Bio</a>
+                        <a href="/chapters/01-what-are-constants/#{{ bioMeta[c.id].anchor }}"
+                           class="text-[10px] font-semibold text-sky-600 dark:text-sky-400 hover:underline shrink-0"
+                           title="Read biography of {{ c.name }} in Chapter 1">Bio</a>
                     </div>
                     {% endif %}
                 {% endfor %}
