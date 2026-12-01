@@ -1,20 +1,45 @@
 ---
 layout: layouts/base.njk
-title: Units & UCUM / SI Reference
+title: Units Crosswalks
 permalink: /units/
 ---
 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10"
      x-data="{ q: '' }" data-pagefind-body>
     <div class="mb-6">
         <div class="text-xs font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Part III — Explore</div>
-        <h1 class="text-3xl font-bold tracking-tight mt-1">Units of Measurement ({{ generated.units.length }})</h1>
-        <p class="mt-2 text-sm text-theme-muted">
-            All physical units used across CODATA constants, harmonized with UCUM and the BIPM SI Digital Framework (SI Reference Point).
+        <h1 class="text-3xl font-bold tracking-tight mt-1">Units Crosswalks ({{ generated.units.length }})</h1>
+        <p class="mt-2 text-sm text-theme-muted max-w-3xl">
+            Crosswalks between CODATA physical measurement units and external standards:
+            <strong>QUDT</strong>, <strong>BIPM SI Reference Point</strong>, and <strong>UCUM</strong>.
         </p>
     </div>
 
+    <!-- Coverage Summary Cards -->
+    {% set qudtMapped = 0 %}
+    {% set siMapped = 0 %}
+    {% set ucumMapped = 0 %}
+    {% for u in generated.units %}
+        {% if u.qudt_uri %}{% set qudtMapped = qudtMapped + 1 %}{% endif %}
+        {% if u.si_uri %}{% set siMapped = siMapped + 1 %}{% endif %}
+        {% if u.ucum_uri %}{% set ucumMapped = ucumMapped + 1 %}{% endif %}
+    {% endfor %}
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 text-xs">
+        <div class="drum-card p-4">
+            <div class="text-xl font-bold font-mono text-purple-600 dark:text-purple-400">{{ qudtMapped }} / {{ generated.units.length }}</div>
+            <div class="text-theme-muted mt-1">QUDT Units</div>
+        </div>
+        <div class="drum-card p-4">
+            <div class="text-xl font-bold font-mono text-emerald-600 dark:text-emerald-400">{{ siMapped }} / {{ generated.units.length }}</div>
+            <div class="text-theme-muted mt-1">SI Reference Point</div>
+        </div>
+        <div class="drum-card p-4">
+            <div class="text-xl font-bold font-mono text-sky-600 dark:text-sky-400">{{ ucumMapped }} / {{ generated.units.length }}</div>
+            <div class="text-theme-muted mt-1">UCUM Codes</div>
+        </div>
+    </div>
+
     <div class="mb-4 max-w-md">
-        <input type="text" x-model="q" placeholder="Filter units by ID, name, or UCUM code..."
+        <input type="text" x-model="q" placeholder="Filter units by ID, name, SI, QUDT, or UCUM code..."
                class="w-full px-3 py-2 rounded-lg drum-card text-sm focus:outline-none focus:border-sky-500">
     </div>
 
@@ -24,29 +49,33 @@ permalink: /units/
                 <tr>
                     <th class="px-4 py-3">Unit ID</th>
                     <th class="px-4 py-3">Name</th>
-                    <th class="px-4 py-3">UCUM</th>
+                    <th class="px-4 py-3">QUDT</th>
                     <th class="px-4 py-3">SI Reference Point</th>
+                    <th class="px-4 py-3">UCUM</th>
                     <th class="px-4 py-3">Constants</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-theme-text/10">
                 {% for u in generated.units %}
                 <tr id="{{ u.id }}"
-                    x-show="!q || '{{ u.id | lower }} {{ u.name | lower }} {{ (u.ucum_id or '') | lower }}'.includes(q.toLowerCase())"
+                    x-show="!q || '{{ u.id | lower }} {{ u.name | lower }} {{ (u.ucum_id or '') | lower }} {{ (u.si_id or '') | lower }} {{ (u.qudt_id or '') | lower }}'.includes(q.toLowerCase())"
                     class="hover:bg-theme-text/5">
                     <td class="px-4 py-2.5 font-mono font-semibold">{{ u.id }}</td>
                     <td class="px-4 py-2.5">{{ u.name }}</td>
                     <td class="px-4 py-2.5 font-mono">
-                        {% if u.ucum_uri %}<a href="{{ u.ucum_uri }}" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">{{ u.ucum_id }}</a>{% else %}<span class="text-theme-muted">—</span>{% endif %}
+                        {% if u.qudt_uri %}<a href="{{ u.qudt_uri }}" target="_blank" rel="noopener noreferrer" class="text-purple-600 dark:text-purple-400 hover:underline">{{ u.qudt_id }}</a>{% else %}<span class="text-theme-muted">—</span>{% endif %}
                     </td>
                     <td class="px-4 py-2.5 font-mono">
                         {% if u.si_uri %}<a href="{{ u.si_uri }}" target="_blank" rel="noopener noreferrer" class="text-emerald-600 dark:text-emerald-400 hover:underline">{{ u.si_id }}</a>{% else %}<span class="text-theme-muted">—</span>{% endif %}
+                    </td>
+                    <td class="px-4 py-2.5 font-mono">
+                        {% if u.ucum_uri %}<a href="{{ u.ucum_uri }}" target="_blank" rel="noopener noreferrer" class="text-sky-600 dark:text-sky-400 hover:underline">{{ u.ucum_id }}</a>{% else %}<span class="text-theme-muted">—</span>{% endif %}
                     </td>
                     <td class="px-4 py-2.5">
                         <span class="font-mono font-semibold">{{ u.constant_count }}</span>
                         {% if u.constants.length > 0 %}
                         <span class="text-theme-muted ml-1">
-                            ({% for c in u.constants.slice(0, 3) %}<a href="/constants/{{ c.id }}/" class="underline hover:text-theme-text">{{ c.id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if u.constants.length > 3 %}, +{{ u.constants.length - 3 }} more{% endif %})
+                            ({% for c in u.constants.slice(0, 2) %}<a href="/constants/{{ c.id }}/" class="underline hover:text-theme-text">{{ c.id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if u.constants.length > 2 %}, +{{ u.constants.length - 2 }}{% endif %})
                         </span>
                         {% endif %}
                     </td>

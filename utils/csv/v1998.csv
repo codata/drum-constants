@@ -105,7 +105,7 @@ electron-neutron mass ratio,5.438673462e-4,,mesmn,5.438673462e-4,nist,0.00054386
 electron-proton magnetic moment ratio,-658.2106875,,muemsmup,-658.2106875,nist,-658.2106875,0.0000066,6.6e-06,False,False,False,,10,False,True,float64,adjusted,False
 electron-proton mass ratio,5.446170232e-4,,mesmp,5.446170232e-4,nist,0.0005446170232,0.000000012e-4,1.2e-12,False,False,False,-4,10,False,True,float64,computed_derived,True
 electron-tau mass ratio,2.87555e-4,,mesmtau,2.87555e-4,nist,0.000287555,0.00047e-4,4.7e-08,False,False,False,-4,6,True,True,float32,computed_derived,True
-elementary charge over h,2.417989491e14,A J^-1,eshbar,2.417989491e14,nist,241798949100000.0,0.000000095e14,9500000.0,False,False,False,14,10,False,True,float64,computed_derived,True
+elementary charge over h,2.417989491e14,A J^-1,esh,2.417989491e14,nist,241798949100000.0,0.000000095e14,9500000.0,False,False,False,14,10,False,True,float64,computed_derived,True
 Faraday constant,96485.3415,C mol^-1,f,96485.3415,nist,96485.3415,0.0039,0.0039,False,False,False,,9,False,True,float64,computed_derived,True
 Faraday constant for conventional electric current,96485.3432,C_90 mol^-1,f90,96485.3432,nist,96485.3432,0.0076,0.0076,False,False,False,,9,False,True,float64,computed_derived,True
 Fermi coupling constant,1.16639e-5,GeV^-2,gf,1.16639e-5,nist,1.16639e-05,0.00001e-5,1e-10,False,False,False,-5,6,True,True,float32,adjusted,False

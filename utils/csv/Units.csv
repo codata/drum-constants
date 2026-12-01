@@ -1,7 +1,7 @@
 id,name,parts,si_expression,si_id,si_uri,ucum_id,ucum_uri,n_constants,wikidata_id,wikipedia
 A,ampere,,A,ampere,https://si-digital-framework.org/SI/units/ampere,A,https://w3id.org/uom/A,1,,
 AXC,ampere-90,,,,,,,1,,
-A_J-1,ampere per joule,"A,J",A.J-1,ampere.joule-1,https://si-digital-framework.org/SI/units/ampere.joule-1,A.J-1,https://w3id.org/uom/A.J-1,1,,
+A_J-1,ampere per joule,"A,J",A.J-1,ampere.joule-1,https://si-digital-framework.org/SI/units/ampere.joule-1,A.J-1,https://w3id.org/uom/A.J-1,2,,
 C,coulomb,C,C,coulomb,https://si-digital-framework.org/SI/units/coulomb,C,https://w3id.org/uom/C,2,,
 C2_m2_J-1,,"C,m,J",C2.m2.J-1,coulomb2.metre2.joule-1,https://si-digital-framework.org/SI/units/coulomb2.metre2.joule-1,C2.m2.J-1,https://w3id.org/uom/C2.m2.J-1,1,,
 C3_m3_J-2,,"C,m,J",C3.m3.J-2,coulomb3.metre3.joule-2,https://si-digital-framework.org/SI/units/coulomb3.metre3.joule-2,C3.m3.J-2,https://w3id.org/uom/C3.m3.J-2,1,,

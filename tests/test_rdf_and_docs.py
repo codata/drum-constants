@@ -147,6 +147,7 @@ def test_english_labels_keep_nist_symbol_case(graph: rdflib.Graph):
 def test_deprecated_constants_and_2022_coverage(graph: rdflib.Graph):
     """Verify every constant either has a 2022 ConstantValue or is marked owl:deprecated true."""
     expected_deprecated = {
+        "ElementaryChargeOverH",
         "FaradayConstantConventionalElectricCurrent",
         "MolarPlanckConstantTimesC",
         "TritonElectronMagneticMomentRatio",

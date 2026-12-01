@@ -3,55 +3,292 @@ layout: layouts/base.njk
 title: Concept Taxonomy (Experimental)
 permalink: /taxonomy/
 ---
+<script id="taxonomy-concepts-data" type="application/json">{{ generated.concepts | taxonomyJson | safe }}</script>
+
 <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10"
-     x-data="{ q: '', onlyQty: false }" data-pagefind-body>
+     x-data="{
+        q: '',
+        mode: 'all',
+        selectedParts: [],
+        selectedId: 'ElectronMass',
+        concepts: JSON.parse(document.getElementById('taxonomy-concepts-data').textContent),
+        get conceptMap() {
+            const m = {};
+            for (const c of this.concepts) m[c.id] = c;
+            return m;
+        },
+        get selected() {
+            return this.conceptMap[this.selectedId] || this.filtered[0] || this.concepts[0];
+        },
+        togglePart(partId) {
+            if (this.selectedParts.includes(partId)) {
+                this.selectedParts = this.selectedParts.filter(p => p !== partId);
+            } else {
+                this.selectedParts = [...this.selectedParts, partId];
+            }
+        },
+        selectConcept(id) {
+            if (this.conceptMap[id]) this.selectedId = id;
+        },
+        handleGraphClick(event) {
+            const node = event.target.closest('[data-concept-id]');
+            if (node) {
+                this.selectConcept(node.getAttribute('data-concept-id'));
+            }
+        },
+        esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&quot;/g, '&quot;').replace(/&quot;/g, '&quot;');
+        },
+        trunc(s, n) {
+            const str = String(s || '');
+            return str.length > n ? str.slice(0, n - 1) + '…' : str;
+        },
+        egoGraphSvg(sel) {
+            if (!sel) return '';
+            const parts = (sel.parts || []).slice(0, 4);
+            const usedIn = (sel.used_in_parts || []).slice(0, 4);
+            const broader = (sel.broader || []).slice(0, 2);
+            const narrower = (sel.narrower || []).slice(0, 2);
+            const consts = (sel.constants || []).slice(0, 2);
+            const constBase = '{{ '/constants/' | url }}';
+            const out = [
+                '<svg viewBox=&quot;0 0 600 240&quot; class=&quot;w-full h-auto text-theme-text select-none&quot;>'
+            ];
+
+            // Left: Parts (Ingredients)
+            parts.forEach((p, idx) => {
+                const y = 26 + idx * 48;
+                out.push(`<g class=&quot;cursor-pointer&quot; data-concept-id=&quot;${this.esc(p)}&quot;>`);
+                out.push(`<line x1=&quot;160&quot; y1=&quot;${y + 14}&quot; x2=&quot;205&quot; y2=&quot;118&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.3&quot; stroke-width=&quot;1.5&quot; />`);
+                out.push(`<rect x=&quot;10&quot; y=&quot;${y}&quot; width=&quot;150&quot; height=&quot;28&quot; rx=&quot;6&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.07&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.28&quot; />`);
+                out.push(`<text x=&quot;85&quot; y=&quot;${y + 18}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;currentColor&quot;>${this.esc(this.trunc(p, 20))}</text></g>`);
+            });
+
+            // Right: Used In Parts
+            usedIn.forEach((u, idx) => {
+                const y = 26 + idx * 48;
+                out.push(`<g class=&quot;cursor-pointer&quot; data-concept-id=&quot;${this.esc(u)}&quot;>`);
+                out.push(`<line x1=&quot;395&quot; y1=&quot;118&quot; x2=&quot;440&quot; y2=&quot;${y + 14}&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.3&quot; stroke-width=&quot;1.5&quot; />`);
+                out.push(`<rect x=&quot;440&quot; y=&quot;${y}&quot; width=&quot;150&quot; height=&quot;28&quot; rx=&quot;6&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.07&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.28&quot; />`);
+                out.push(`<text x=&quot;515&quot; y=&quot;${y + 18}&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;currentColor&quot;>${this.esc(this.trunc(u, 20))}</text></g>`);
+            });
+
+            // Top: Broader or Narrower
+            const topNodes = broader.length > 0 ? broader : narrower;
+            const topColor = broader.length > 0 ? '#10b981' : '#6366f1';
+            topNodes.forEach((b, idx) => {
+                const x = topNodes.length === 1 ? 235 : (175 + idx * 130);
+                out.push(`<g class=&quot;cursor-pointer&quot; data-concept-id=&quot;${this.esc(b)}&quot;>`);
+                out.push(`<line x1=&quot;${x + 65}&quot; y1=&quot;40&quot; x2=&quot;300&quot; y2=&quot;96&quot; stroke=&quot;${topColor}&quot; stroke-opacity=&quot;0.55&quot; stroke-width=&quot;1.5&quot; />`);
+                out.push(`<rect x=&quot;${x}&quot; y=&quot;12&quot; width=&quot;130&quot; height=&quot;28&quot; rx=&quot;6&quot; fill=&quot;${topColor}&quot; fill-opacity=&quot;0.14&quot; stroke=&quot;${topColor}&quot; stroke-opacity=&quot;0.55&quot; />`);
+                out.push(`<text x=&quot;${x + 65}&quot; y=&quot;30&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;currentColor&quot;>${this.esc(this.trunc(b, 18))}</text></g>`);
+            });
+
+            // Bottom: Linked Constants
+            consts.forEach((c, idx) => {
+                const x = consts.length === 1 ? 225 : (155 + idx * 150);
+                out.push(`<a href=&quot;${constBase}${encodeURIComponent(c.id)}/&quot;>`);
+                out.push(`<line x1=&quot;300&quot; y1=&quot;140&quot; x2=&quot;${x + 75}&quot; y2=&quot;190&quot; stroke=&quot;#f59e0b&quot; stroke-opacity=&quot;0.65&quot; stroke-width=&quot;1.5&quot; />`);
+                out.push(`<rect x=&quot;${x}&quot; y=&quot;190&quot; width=&quot;150&quot; height=&quot;30&quot; rx=&quot;6&quot; fill=&quot;#f59e0b&quot; fill-opacity=&quot;0.16&quot; stroke=&quot;#f59e0b&quot; stroke-opacity=&quot;0.65&quot; />`);
+                out.push(`<text x=&quot;${x + 75}&quot; y=&quot;209&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; font-weight=&quot;600&quot; fill=&quot;currentColor&quot;>${this.esc(this.trunc(c.id, 20))}</text></a>`);
+            });
+
+            // Center Selected Node (drawn on top)
+            out.push(`<rect x=&quot;205&quot; y=&quot;96&quot; width=&quot;190&quot; height=&quot;44&quot; rx=&quot;8&quot; fill=&quot;#0ea5e9&quot; fill-opacity=&quot;0.22&quot; stroke=&quot;#0ea5e9&quot; stroke-width=&quot;2&quot; />`);
+            out.push(`<text x=&quot;300&quot; y=&quot;116&quot; text-anchor=&quot;middle&quot; font-size=&quot;11&quot; font-weight=&quot;700&quot; fill=&quot;currentColor&quot;>${this.esc(this.trunc(sel.id, 24))}</text>`);
+            out.push(`<text x=&quot;300&quot; y=&quot;131&quot; text-anchor=&quot;middle&quot; font-size=&quot;9&quot; fill=&quot;currentColor&quot; fill-opacity=&quot;0.7&quot;>${sel.is_quantity ? 'Quantity' : 'Concept'}</text>`);
+            out.push('</svg>');
+            return out.join('');
+        },
+        get filtered() {
+            const term = this.q.trim().toLowerCase();
+            return this.concepts.filter(c => {
+                if (this.mode === 'quantities' && !c.is_quantity) return false;
+                if (this.mode === 'blocks' && c.is_quantity) return false;
+                if (this.mode === 'ratios' && !c.is_ratio) return false;
+                if (this.mode === 'relationships' && !c.is_relationship) return false;
+                if (this.mode === 'wikidata' && !c.wikidata_id) return false;
+                if (this.mode === 'orphans' && !c.is_orphan) return false;
+                for (const p of this.selectedParts) {
+                    if (!c.parts.includes(p)) return false;
+                }
+                if (term) {
+                    if (!c.id.toLowerCase().includes(term) &&
+                        !c.name.toLowerCase().includes(term) &&
+                        !(c.definition || '').toLowerCase().includes(term)) return false;
+                }
+                return true;
+            });
+        }
+     }" data-pagefind-body>
+
+    <!-- Header & Experimental Warning -->
     <div class="mb-6">
         <div class="inline-flex items-center gap-2 mb-2">
             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/40">
                 Experimental — Research in Progress
             </span>
         </div>
-        <h1 class="text-3xl font-bold tracking-tight">SKOS Concept &amp; Quantity Taxonomy</h1>
+        <h1 class="text-3xl font-bold tracking-tight">Interactive Concept &amp; Quantity Explorer</h1>
         <p class="mt-2 text-sm text-theme-muted max-w-3xl">
-            Exploratory view of the <code>codata:Concept</code> ({{ generated.concepts.length }} nodes) and <code>codata:Quantity</code> ({{ generated.stats.total_quantities }} nodes) layer.
+            Explore how {{ generated.concepts.length }} <code>codata:Concept</code> nodes and {{ generated.stats.total_quantities }} <code>codata:Quantity</code> nodes compose physical constants from reusable building blocks.
         </p>
-        <div class="mt-4 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-theme-text max-w-3xl">
+        <div class="mt-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-theme-text max-w-4xl">
             <strong>Experimental Notice:</strong> The SKOS Concept layer in <code>data/concepts.yaml</code> is actively evolving research in progress.
-            Concept boundaries, <code>broader</code>/<code>parts</code> hierarchies, and definitions are subject to substantial revision as DRUM and partner metrology communities harmonize semantic conventions.
+            Concept boundaries, <code>broader</code>/<code>parts</code> decompositions, and definitions are open for DRUM Working Group review.
         </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-4 mb-5 text-xs">
-        <input type="text" x-model="q" placeholder="Filter concepts..."
+    <!-- Building-Block Composer (Multi-Tag AND Filter) -->
+    <div class="drum-card p-4 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-theme-muted">
+                Compose by Building-Block Parts <span class="font-normal">(click one or more tags to intersect)</span>
+            </div>
+            <button x-show="selectedParts.length > 0" @click="selectedParts = []"
+                    class="text-xs underline text-sky-600 dark:text-sky-400 hover:opacity-80">
+                Clear selected (<span x-text="selectedParts.length"></span>)
+            </button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+            {% for tp in generated.stats.top_concept_parts %}
+            <button type="button"
+                    @click="togglePart('{{ tp.id }}')"
+                    :class="selectedParts.includes('{{ tp.id }}') ? 'bg-sky-500 text-white border-sky-500 font-semibold' : 'bg-theme-bg/70 text-theme-muted border-theme-text/15 hover:border-sky-500/50 hover:text-theme-text'"
+                    class="px-2.5 py-1 rounded-full border transition-colors inline-flex items-center gap-1.5">
+                <span>{{ tp.id }}</span>
+                <span class="font-mono text-[10px] opacity-75">{{ tp.count }}</span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Search & Curation Filter Bar -->
+    <div class="flex flex-wrap items-center gap-2 mb-4 text-xs">
+        <input type="text" x-model="q" placeholder="Search concepts, definitions, IDs..."
                class="px-3 py-2 rounded-lg drum-card text-sm w-64 focus:outline-none focus:border-sky-500">
-        <label class="inline-flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" x-model="onlyQty" class="rounded">
-            <span>Quantities only ({{ generated.stats.total_quantities }})</span>
-        </label>
+        <button @click="mode='all'" :class="mode==='all' ? 'bg-theme-accent text-theme-accent-fg' : 'drum-card text-theme-muted'" class="px-3 py-1.5 rounded-lg font-medium">All ({{ generated.concepts.length }})</button>
+        <button @click="mode='quantities'" :class="mode==='quantities' ? 'bg-theme-accent text-theme-accent-fg' : 'drum-card text-theme-muted'" class="px-3 py-1.5 rounded-lg font-medium">Quantities ({{ generated.stats.total_quantities }})</button>
+        <button @click="mode='blocks'" :class="mode==='blocks' ? 'bg-theme-accent text-theme-accent-fg' : 'drum-card text-theme-muted'" class="px-3 py-1.5 rounded-lg font-medium">Building Blocks</button>
+        <button @click="mode='ratios'" :class="mode==='ratios' ? 'bg-theme-accent text-theme-accent-fg' : 'drum-card text-theme-muted'" class="px-3 py-1.5 rounded-lg font-medium">Ratios</button>
+        <button @click="mode='relationships'" :class="mode==='relationships' ? 'bg-theme-accent text-theme-accent-fg' : 'drum-card text-theme-muted'" class="px-3 py-1.5 rounded-lg font-medium">Relationships</button>
+        <button @click="mode='wikidata'" :class="mode==='wikidata' ? 'bg-theme-accent text-theme-accent-fg' : 'drum-card text-theme-muted'" class="px-3 py-1.5 rounded-lg font-medium">Has Wikidata</button>
+        <button @click="mode='orphans'" :class="mode==='orphans' ? 'bg-amber-500 text-slate-950 font-semibold' : 'drum-card text-theme-muted'" class="px-3 py-1.5 rounded-lg font-medium">Orphans</button>
+        <span class="ml-auto text-theme-muted">Showing <strong class="text-theme-text" x-text="filtered.length"></strong></span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-        {% for cp in generated.concepts %}
-        <div class="drum-card p-4"
-             x-show="(!onlyQty || {{ cp.is_quantity | json }}) && (!q || '{{ cp.id | lower }} {{ cp.name | lower }}'.includes(q.toLowerCase()))">
-            <div class="flex items-start justify-between gap-2">
-                <div class="font-bold text-sm text-theme-text">{{ cp.name }}</div>
-                {% if cp.is_quantity %}
-                <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-700 dark:text-sky-300 text-[10px] font-semibold">Quantity</span>
-                {% endif %}
+    <!-- Master-Detail Split Pane -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Scrollable Concept List -->
+        <div class="lg:col-span-5 drum-card divide-y divide-theme-text/10 max-h-[70vh] overflow-y-auto">
+            <template x-for="cp in filtered" :key="cp.id">
+                <button type="button"
+                        @click="selectedId = cp.id"
+                        :class="selected && selected.id === cp.id ? 'bg-sky-500/15 border-l-4 border-l-sky-500' : 'hover:bg-theme-text/5'"
+                        class="w-full text-left px-4 py-3 transition-colors block">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-semibold text-sm text-theme-text" x-text="cp.name"></span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold shrink-0"
+                              :class="cp.is_quantity ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300' : 'bg-theme-text/10 text-theme-muted'"
+                              x-text="cp.is_quantity ? 'Quantity' : (cp.is_orphan ? 'Orphan' : 'Block')"></span>
+                    </div>
+                    <div class="text-[11px] font-mono text-theme-muted mt-0.5 flex items-center justify-between">
+                        <span x-text="cp.id"></span>
+                        <span x-show="cp.parts.length || cp.used_in_parts.length"
+                              x-text="(cp.parts.length ? cp.parts.length + ' parts' : '') + (cp.parts.length && cp.used_in_parts.length ? ' · ' : '') + (cp.used_in_parts.length ? 'used in ' + cp.used_in_parts.length : '')"></span>
+                    </div>
+                </button>
+            </template>
+            <div x-show="filtered.length === 0" class="p-6 text-center text-xs text-theme-muted">
+                No concepts match the current filter combination.
             </div>
-            <div class="font-mono text-[11px] text-theme-muted mt-0.5">{{ cp.id }}</div>
-            {% if cp.definition %}
-            <p class="mt-2 text-theme-muted">{{ cp.definition }}</p>
-            {% endif %}
-            {% if cp.constants.length > 0 %}
-            <div class="mt-2 pt-2 border-t border-theme-text/10 flex flex-wrap gap-1.5">
-                {% for c in cp.constants %}
-                <a href="/constants/{{ c.id }}/" class="text-sky-600 dark:text-sky-400 hover:underline">{{ c.name }}</a>
-                {% endfor %}
-            </div>
-            {% endif %}
         </div>
-        {% endfor %}
+
+        <!-- Right: Sticky Concept Inspector + Interactive SVG Ego Graph -->
+        <div class="lg:col-span-7 lg:sticky lg:top-24 drum-card p-6" x-show="selected">
+            <template x-if="selected">
+                <div class="space-y-5">
+                    <!-- Title & Badges -->
+                    <div class="flex flex-wrap items-start justify-between gap-3 border-b border-theme-text/10 pb-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                                      :class="selected.is_quantity ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300' : 'bg-theme-text/10 text-theme-muted'"
+                                      x-text="selected.is_quantity ? 'codata:Quantity' : 'codata:Concept'"></span>
+                                <span x-show="selected.is_ratio" class="px-2 py-0.5 rounded-full text-[11px] bg-indigo-500/15 text-indigo-700 dark:text-indigo-300">Ratio</span>
+                                <span x-show="selected.is_relationship" class="px-2 py-0.5 rounded-full text-[11px] bg-purple-500/15 text-purple-700 dark:text-purple-300">Relationship</span>
+                                <span x-show="selected.is_orphan" class="px-2 py-0.5 rounded-full text-[11px] bg-amber-500/20 text-amber-700 dark:text-amber-300">Orphan</span>
+                            </div>
+                            <h2 class="text-xl font-bold" x-text="selected.name"></h2>
+                            <div class="font-mono text-xs text-theme-muted" x-text="selected.id"></div>
+                        </div>
+                        <a x-show="selected.wikidata_url" :href="selected.wikidata_url" target="_blank" rel="noopener noreferrer"
+                           class="px-2.5 py-1 rounded-lg border border-theme-text/15 text-xs font-mono hover:border-sky-500"
+                           x-text="'Wikidata: ' + selected.wikidata_id"></a>
+                    </div>
+
+                    <!-- Definition -->
+                    <div class="text-xs">
+                        <div class="font-semibold uppercase tracking-wider text-theme-muted mb-1">Definition</div>
+                        <p x-show="selected.definition" class="text-sm leading-relaxed" x-text="selected.definition"></p>
+                        <p x-show="!selected.definition" class="italic text-theme-muted">No curated definition yet (open for DRUM WG contribution).</p>
+                    </div>
+
+                    <!-- Interactive SVG Neighborhood Ego-Graph -->
+                    <div class="p-3 rounded-xl bg-theme-bg/70 border border-theme-text/10">
+                        <div class="text-[11px] font-semibold uppercase tracking-wider text-theme-muted mb-2">
+                            Interactive Neighborhood Graph <span class="font-normal">(parts ← concept → used in; click any node to jump)</span>
+                        </div>
+                        <div @click="handleGraphClick($event)" x-html="egoGraphSvg(selected)"></div>
+                    </div>
+
+                    <!-- Clickable Relationship Lists -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <div class="font-semibold uppercase tracking-wider text-theme-muted mb-1.5">
+                                Parts / Ingredients (<span x-text="selected.parts.length"></span>)
+                            </div>
+                            <div class="flex flex-wrap gap-1.5" x-show="selected.parts.length > 0">
+                                <template x-for="p in selected.parts" :key="p">
+                                    <button type="button" @click="selectConcept(p)"
+                                            class="px-2 py-1 rounded bg-theme-text/5 hover:bg-sky-500/15 border border-theme-text/15 font-mono"
+                                            x-text="p"></button>
+                                </template>
+                            </div>
+                            <p x-show="selected.parts.length === 0" class="text-theme-muted italic">Atomic / base concept.</p>
+                        </div>
+
+                        <div>
+                            <div class="font-semibold uppercase tracking-wider text-theme-muted mb-1.5">
+                                Used As Part In (<span x-text="selected.used_in_parts.length"></span>)
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto" x-show="selected.used_in_parts.length > 0">
+                                <template x-for="u in selected.used_in_parts" :key="u">
+                                    <button type="button" @click="selectConcept(u)"
+                                            class="px-2 py-1 rounded bg-theme-text/5 hover:bg-sky-500/15 border border-theme-text/15 font-mono"
+                                            x-text="u"></button>
+                                </template>
+                            </div>
+                            <p x-show="selected.used_in_parts.length === 0" class="text-theme-muted italic">Not referenced as a part.</p>
+                        </div>
+                    </div>
+
+                    <!-- Linked Constants -->
+                    <div class="text-xs pt-2 border-t border-theme-text/10">
+                        <div class="font-semibold uppercase tracking-wider text-theme-muted mb-1.5">
+                            Linked Constants (<span x-text="selected.constants.length"></span>)
+                        </div>
+                        <div class="flex flex-wrap gap-2" x-show="selected.constants.length > 0">
+                            <template x-for="c in selected.constants" :key="c.id">
+                                <a :href="'{{ '/constants/' | url }}' + c.id + '/'"
+                                   class="px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 font-semibold hover:opacity-80"
+                                   x-text="c.name"></a>
+                            </template>
+                        </div>
+                        <p x-show="selected.constants.length === 0" class="text-theme-muted italic">No constants directly linked to this node.</p>
+                    </div>
+                </div>
+            </template>
+        </div>
     </div>
 </div>

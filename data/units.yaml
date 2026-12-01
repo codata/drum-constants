@@ -2,6 +2,7 @@
   name: ampere
   si_expression: A
   ids:
+    QUDT: A
     SI: ampere
     UCUM: A
 - id: AXC
@@ -13,6 +14,7 @@
     - J
   si_expression: A.J-1
   ids:
+    QUDT: A-PER-J
     SI: ampere.joule-1
     UCUM: A.J-1
 - id: C
@@ -21,6 +23,7 @@
     - C
   si_expression: C
   ids:
+    QUDT: C
     SI: coulomb
     UCUM: C
 - id: C2_m2_J-1
@@ -30,6 +33,7 @@
     - J
   si_expression: C2.m2.J-1
   ids:
+    QUDT: C2-M2-PER-J
     SI: coulomb2.metre2.joule-1
     UCUM: C2.m2.J-1
 - id: C3_m3_J-2
@@ -39,6 +43,7 @@
     - J
   si_expression: C3.m3.J-2
   ids:
+    QUDT: C3-M-PER-J2
     SI: coulomb3.metre3.joule-2
     UCUM: C3.m3.J-2
 - id: C4_m4_J-3
@@ -48,6 +53,7 @@
     - J
   si_expression: C4.m4.J-3
   ids:
+    QUDT: C4-M4-PER-J3
     SI: coulomb4.metre4.joule-3
     UCUM: C4.m4.J-3
 - id: CXC
@@ -62,6 +68,7 @@
     - kg
   si_expression: C.kg-1
   ids:
+    QUDT: C-PER-KiloGM
     SI: coulomb.kilogram-1
     UCUM: C.kg-1
 - id: C_m
@@ -70,6 +77,7 @@
     - m
   si_expression: C.m
   ids:
+    QUDT: C-M
     SI: coulomb.metre
     UCUM: C.m
 - id: C_m-3
@@ -78,6 +86,7 @@
     - m
   si_expression: C.m-3
   ids:
+    QUDT: C-PER-M3
     SI: coulomb.metre-3
     UCUM: C.m-3
 - id: C_m2
@@ -86,6 +95,7 @@
     - m
   si_expression: C.m2
   ids:
+    QUDT: C-M2
     SI: coulomb.metre2
     UCUM: C.m2
 - id: C_mol-1
@@ -94,12 +104,14 @@
     - mol
   si_expression: C.mol-1
   ids:
+    QUDT: C-PER-MOL
     SI: coulomb.mole-1
     UCUM: C.mol-1
 - id: E_h
   name: hartree energy
   si_expression: J
   ids:
+    QUDT: E_h
     SI: joule
     UCUM: J
     WIKIDATA: Q476572
@@ -107,6 +119,7 @@
 - id: F
   si_expression: F
   ids:
+    QUDT: FARAD
     SI: farad
     UCUM: F
 - id: FXC
@@ -117,21 +130,25 @@
     - M
   si_expression: F.m-1
   ids:
+    QUDT: FARAD-PER-M
     SI: farad.metre-1
     UCUM: F.m-1
 - id: GeV
   si_expression: GeV
   ids:
+    QUDT: GigaEV
     SI: gigaelectronvolt
     UCUM: GeV
 - id: GeV-2
   si_expression: GeV-2
   ids:
+    QUDT: PER-GigaEV2
     SI: gigaelectronvolt-2
     UCUM: GeV-2
 - id: H
   si_expression: H
   ids:
+    QUDT: H
     SI: henry
     UCUM: H
 - id: HXC
@@ -139,6 +156,7 @@
 - id: Hz
   si_expression: Hz
   ids:
+    QUDT: HZ
     SI: hertz
     UCUM: Hz
 - id: Hz_K-1
@@ -147,6 +165,7 @@
     - K
   si_expression: Hz.K-1
   ids:
+    QUDT: HZ-PER-K
     SI: hertz.kelvin-1
     UCUM: Hz.K-1
 - id: Hz_T-1
@@ -155,6 +174,7 @@
     - T
   si_expression: Hz.T-1
   ids:
+    QUDT: HZ-PER-T
     SI: hertz.tesla-1
     UCUM: Hz.T-1
 - id: Hz_V-1
@@ -164,6 +184,7 @@
     - V
   si_expression: Hz.V-1
   ids:
+    QUDT: HZ-PER-V
     SI: hertz.volt-1
     UCUM: Hz.V-1
 - id: Hz_VXC-1
@@ -174,6 +195,7 @@
 - id: J
   si_expression: J
   ids:
+    QUDT: J
     SI: joule
     UCUM: J
 - id: J_Hz-1
@@ -182,6 +204,7 @@
     - Hz
   si_expression: J.Hz-1
   ids:
+    QUDT: J-SEC
     SI: joule.hertz-1
     UCUM: J.Hz-1
 - id: J_Hz-1_mol-1
@@ -191,6 +214,7 @@
     - mol
   si_expression: J.Hz-1.mol-1
   ids:
+    QUDT: J-SEC-PER-MOL
     SI: joule.hertz-1.mole-1
     UCUM: J.Hz-1.mol-1
 - id: J_K-1
@@ -199,6 +223,7 @@
     - K
   si_expression: J.K-1
   ids:
+    QUDT: J-PER-K
     SI: joule.kelvin-1
     UCUM: J.K-1
 - id: J_T-1
@@ -207,6 +232,7 @@
     - T
   si_expression: J.T-1
   ids:
+    QUDT: J-PER-T
     SI: joule.tesla-1
     UCUM: J.T-1
 - id: J_T-2
@@ -215,6 +241,7 @@
     - T
   si_expression: J.T-2
   ids:
+    QUDT: J-PER-T2
     SI: joule.tesla-2
     UCUM: J.T-2
 - id: J_m_mol-1
@@ -224,6 +251,7 @@
     - mol
   si_expression: J.m.mol-1
   ids:
+    QUDT: J-M-PER-MOL
     SI: joule.metre.mole-1
     UCUM: J.m.mol-1
 - id: J_mol-1_K-1
@@ -233,6 +261,7 @@
     - K
   si_expression: J.mol-1.K-1
   ids:
+    QUDT: J-PER-MOL-K
     SI: joule.mole-1.kelvin-1
     UCUM: J.mol-1.K-1
 - id: J_s
@@ -241,11 +270,13 @@
     - s
   si_expression: J.s
   ids:
+    QUDT: J-SEC
     SI: joule.second
     UCUM: J.s
 - id: K
   si_expression: K
   ids:
+    QUDT: K
     SI: kelvin
     UCUM: K
 - id: K_T-1
@@ -254,6 +285,7 @@
     - T
   si_expression: K.T-1
   ids:
+    QUDT: K-PER-T
     SI: kelvin.tesla-1
     UCUM: K.T-1
 - id: MHz_T-1
@@ -262,11 +294,13 @@
     - T
   si_expression: MHz.T-1
   ids:
+    QUDT: MegaHZ-PER-T
     SI: megahertz.tesla-1
     UCUM: MHz.T-1
 - id: MeV
   si_expression: MeV
   ids:
+    QUDT: MegaEV
     SI: megaelectronvolt
     UCUM: MeV
 - id: MeV_c-1
@@ -275,6 +309,7 @@
     - m
   si_expression: MeV.m-1.s
   ids:
+    QUDT: MegaEV-PER-SpeedOfLight
     SI: megaelectronvolt.metre-1.second
     UCUM: MeV.[c]-1
 - id: MeV_fm
@@ -283,11 +318,13 @@
     - m
   si_expression: MeV.fm
   ids:
+    QUDT: MegaEV-FemtoM
     SI: megaelectronvolt.femtometre
     UCUM: MeV.fm
 - id: "N"
   si_expression: "N"
   ids:
+    QUDT: "N"
     SI: newton
     UCUM: "N"
 - id: N_A-2
@@ -296,26 +333,31 @@
     - A
   si_expression: N.A-2
   ids:
+    QUDT: H-PER-M
     SI: newton.ampere-2
     UCUM: N.A-2
 - id: Pa
   si_expression: Pa
   ids:
+    QUDT: PA
     SI: pascal
     UCUM: Pa
 - id: S
   si_expression: S
   ids:
+    QUDT: S
     SI: siemens
     UCUM: S
 - id: T
   si_expression: T
   ids:
+    QUDT: T
     SI: tesla
     UCUM: T
 - id: V
   si_expression: V
   ids:
+    QUDT: V
     SI: volt
     UCUM: V
 - id: VXC
@@ -326,6 +368,7 @@
     - m
   si_expression: V.m-1
   ids:
+    QUDT: V-PER-M
     SI: volt.metre-1
     UCUM: V.m-1
 - id: V_m-2
@@ -334,11 +377,13 @@
     - m
   si_expression: V.m-2
   ids:
+    QUDT: V-PER-M2
     SI: volt.metre-2
     UCUM: V.m-2
 - id: W
   si_expression: W
   ids:
+    QUDT: W
     SI: watt
     UCUM: W
 - id: WXC
@@ -350,6 +395,7 @@
     - K
   si_expression: W.m-2.K-4
   ids:
+    QUDT: W-PER-M2-K4
     SI: watt.metre-2.kelvin-4
     UCUM: W.m-2.K-4
 - id: W_m2
@@ -358,6 +404,7 @@
     - m
   si_expression: W.m2
   ids:
+    QUDT: W-M2
     SI: watt.metre2
     UCUM: W.m2
 - id: W_m2_sr-1
@@ -367,16 +414,19 @@
     - sr
   si_expression: W.m2.sr-1
   ids:
+    QUDT: W-M2-PER-SR
     SI: watt.metre2.steradian-1
     UCUM: W.m2.sr-1
 - id: Wb
   si_expression: Wb
   ids:
+    QUDT: WB
     SI: weber
     UCUM: Wb
 - id: eV
   si_expression: eV
   ids:
+    QUDT: EV
     SI: electronvolt
     UCUM: eV
 - id: eV_Hz-1
@@ -385,6 +435,7 @@
     - Hz
   si_expression: eV.Hz-1
   ids:
+    QUDT: EV-SEC
     SI: electronvolt.hertz-1
     UCUM: eV.Hz-1
 - id: eV_K-1
@@ -393,6 +444,7 @@
     - K
   si_expression: eV.K-1
   ids:
+    QUDT: EV-PER-K
     SI: electronvolt.kelvin-1
     UCUM: eV.K-1
 - id: eV_T-1
@@ -401,6 +453,7 @@
     - T
   si_expression: eV.T-1
   ids:
+    QUDT: EV-PER-T
     SI: electronvolt.tesla-1
     UCUM: eV.T-1
 - id: eV_s
@@ -409,11 +462,13 @@
     - s
   si_expression: eV.s
   ids:
+    QUDT: EV-SEC
     SI: electronvolt.second
     UCUM: eV.s
 - id: kg
   si_expression: kg
   ids:
+    QUDT: KiloGM
     SI: kilogram
     UCUM: kg
 - id: kg_m_s-1
@@ -423,6 +478,7 @@
     - s
   si_expression: kg.m.s-1
   ids:
+    QUDT: KiloGM-M-PER-SEC
     SI: kilogram.metre.second-1
     UCUM: kg.m.s-1
 - id: kg_mol-1
@@ -431,6 +487,7 @@
     - mol
   si_expression: kg.mol-1
   ids:
+    QUDT: KiloGM-PER-MOL
     SI: kilogram.mole-1
     UCUM: kg.mol-1
 - id: lm_W-1
@@ -439,16 +496,19 @@
     - W
   si_expression: lm.W-1
   ids:
+    QUDT: LM-PER-W
     SI: lumen.watt-1
     UCUM: lm.W-1
 - id: m
   si_expression: m
   ids:
+    QUDT: M
     SI: metre
     UCUM: m
 - id: m-1
   si_expression: m-1
   ids:
+    QUDT: PER-M
     SI: metre-1
     UCUM: m-1
 - id: m-1_K-1
@@ -456,6 +516,7 @@
     - m.K
   si_expression: m-1.K-1
   ids:
+    QUDT: PER-M-K
     SI: metre-1.kelvin-1
     UCUM: m-1.K-1
 - id: m-1_T-1
@@ -464,16 +525,19 @@
     - T
   si_expression: m-1.T-1
   ids:
+    QUDT: PER-T-M
     SI: metre-1.tesla-1
     UCUM: m-1.T-1
 - id: m-3
   si_expression: m-3
   ids:
+    QUDT: PER-M3
     SI: metre-3
     UCUM: m-3
 - id: m2
   si_expression: m2
   ids:
+    QUDT: M2
     SI: metre2
     UCUM: m2
 - id: m2_s-1
@@ -482,6 +546,7 @@
     - s
   si_expression: m2.s-1
   ids:
+    QUDT: M2-PER-SEC
     SI: metre2.second-1
     UCUM: m2.s-1
 - id: m3_kg-1_s-2
@@ -491,6 +556,7 @@
     - s
   si_expression: m3.kg-1.s-2
   ids:
+    QUDT: M3-PER-KiloGM-SEC2
     SI: metre3.kilogram-1.second-2
     UCUM: m3.kg-1.s-2
 - id: m3_mol-1
@@ -499,6 +565,7 @@
     - mol
   si_expression: m3.mol-1
   ids:
+    QUDT: M3-PER-MOL
     SI: metre3.mole-1
     UCUM: m3.mol-1
 - id: m_K
@@ -507,6 +574,7 @@
     - K
   si_expression: m.K
   ids:
+    QUDT: M-K
     SI: metre.kelvin
     UCUM: m.K
 - id: m_s-1
@@ -515,6 +583,7 @@
     - s
   si_expression: m.s-1
   ids:
+    QUDT: M-PER-SEC
     SI: metre.second-1
     UCUM: m.s-1
 - id: m_s-2
@@ -523,16 +592,19 @@
     - s
   si_expression: m.s-2
   ids:
+    QUDT: M-PER-SEC2
     SI: metre.second-2
     UCUM: m.s-2
 - id: mol-1
   si_expression: mol-1
   ids:
+    QUDT: PER-MOL
     SI: mole-1
     UCUM: mol-1
 - id: ohm
   si_expression: Ω
   ids:
+    QUDT: OHM
     SI: ohm
     UCUM: Ohm
 - id: ohmXC
@@ -540,6 +612,7 @@
 - id: s
   si_expression: s
   ids:
+    QUDT: SEC
     SI: second
     UCUM: s
 - id: s-1_T-1
@@ -548,11 +621,13 @@
     - T
   si_expression: s-1.T-1
   ids:
+    QUDT: PER-T-SEC
     SI: second-1.tesla-1
     UCUM: s-1.T-1
 - id: u
   name: atomic mass unit
   si_expression: Da
   ids:
+    QUDT: U
     SI: dalton
     UCUM: u

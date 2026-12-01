@@ -684,11 +684,14 @@ def generate_book_data(
             "name": u.display_name or u.id,
             "parts": list(u.parts),
             "si_expression": u.si_expression,
+            "qudt_id": u.ids.get("QUDT"),
+            "qudt_uri": f"https://qudt.org/vocab/unit/{u.ids['QUDT']}" if u.ids.get("QUDT") else None,
             "si_id": u.ids.get("SI"),
             "si_uri": u.si_uri,
             "ucum_id": u.ids.get("UCUM"),
             "ucum_uri": u.ucum_uri,
             "wikidata_id": u.ids.get("WIKIDATA"),
+            "wikidata_url": f"https://www.wikidata.org/wiki/{u.ids['WIKIDATA']}" if u.ids.get("WIKIDATA") else None,
             "wikipedia": u.wikipedia,
             "constants": consts_by_unit.get(u.id, []),
             "constant_count": len(consts_by_unit.get(u.id, [])),
@@ -701,24 +704,53 @@ def generate_book_data(
     consts_by_qty: dict[str, list[dict[str, str]]] = {}
     for c in sorted(dataset.constants, key=lambda x: x.id):
         consts_by_qty.setdefault(c.quantity_id, []).append({"id": c.id, "name": c.name})
-    concepts_out = [
-        {
-            "id": cp.id,
-            "name": cp.name,
-            "name_fr": cp.name_fr,
-            "definition": cp.definition,
-            "notation_tex": cp.notation_tex,
-            "is_quantity": cp.id in qty_ids_set,
-            "is_ratio": cp.is_ratio,
-            "is_relationship": cp.is_relationship,
-            "broader": list(cp.broader),
-            "parts": cp.effective_parts,
-            "wikidata_id": cp.ids.get("WIKIDATA"),
-            "wikidata_url": cp.wikidata_url,
-            "constants": consts_by_qty.get(cp.id, []),
-        }
-        for cp in sorted(dataset.concepts, key=lambda item: item.id)
-    ]
+
+    narrower_map: dict[str, list[str]] = {cp.id: [] for cp in dataset.concepts}
+    used_in_parts_map: dict[str, list[str]] = {cp.id: [] for cp in dataset.concepts}
+    part_usage_counts: dict[str, int] = {}
+    for cp in dataset.concepts:
+        for b in cp.broader:
+            if b in narrower_map:
+                narrower_map[b].append(cp.id)
+        for p in cp.effective_parts:
+            part_usage_counts[p] = part_usage_counts.get(p, 0) + 1
+            if p in used_in_parts_map:
+                used_in_parts_map[p].append(cp.id)
+
+    concepts_out = []
+    for cp in sorted(dataset.concepts, key=lambda item: item.id):
+        is_qty = cp.id in qty_ids_set
+        narrower = sorted(narrower_map.get(cp.id, []))
+        used_in_parts = sorted(used_in_parts_map.get(cp.id, []))
+        linked_consts = consts_by_qty.get(cp.id, [])
+        is_orphan = (
+            not is_qty
+            and not cp.broader
+            and not narrower
+            and not cp.effective_parts
+            and not used_in_parts
+            and not linked_consts
+        )
+        concepts_out.append(
+            {
+                "id": cp.id,
+                "name": cp.name,
+                "name_fr": cp.name_fr,
+                "definition": cp.definition,
+                "notation_tex": cp.notation_tex,
+                "is_quantity": is_qty,
+                "is_ratio": cp.is_ratio,
+                "is_relationship": cp.is_relationship,
+                "is_orphan": is_orphan,
+                "broader": list(cp.broader),
+                "narrower": narrower,
+                "parts": cp.effective_parts,
+                "used_in_parts": used_in_parts,
+                "wikidata_id": cp.ids.get("WIKIDATA"),
+                "wikidata_url": cp.wikidata_url,
+                "constants": linked_consts,
+            }
+        )
 
     # Stats & Quality summary
     active_consts = [c for c in constants_out if not c["is_deprecated"]]
@@ -757,6 +789,10 @@ def generate_book_data(
         "formulas_passed": validation.stats.get("formulas_passed", 0),
         "nist_checked_values": validation.stats.get("nist_checked_values", 0),
         "storage_2022": storage_counts,
+        "top_concept_parts": [
+            {"id": pid, "count": cnt}
+            for pid, cnt in sorted(part_usage_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:18]
+        ],
         "coverage": [
             {"label": "NIST Identifiers", "scope": "Constants", "mapped": len(dataset.constants), "total": len(dataset.constants)},
             {"label": "QUDT Constants", "scope": "Constants", "mapped": qudt_mapped, "total": len(dataset.constants)},

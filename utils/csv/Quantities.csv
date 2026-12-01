@@ -106,7 +106,8 @@ ElectronVoltJouleRelationship,Electronvolt - Joule Relationship,,1,1,https://w3i
 ElectronVoltKelvinRelationship,Electronvolt - Kelvin Relationship,,1,1,https://w3id.org/codata/quantities/ElectronVoltKelvinRelationship
 ElectronVoltKilogramRelationship,Electronvolt - Kilogram Relationship,,1,1,https://w3id.org/codata/quantities/ElectronVoltKilogramRelationship
 ElementaryCharge,Elementary Charge,,1,1,https://w3id.org/codata/quantities/ElementaryCharge
-ElementaryChargeOverH,Elementary Charge Over H-Bar,,1,1,https://w3id.org/codata/quantities/ElementaryChargeOverH
+ElementaryChargeOverH,Elementary Charge Over h,,1,1,https://w3id.org/codata/quantities/ElementaryChargeOverH
+ElementaryChargeOverHBar,Elementary Charge Over h-bar,,1,1,https://w3id.org/codata/quantities/ElementaryChargeOverHBar
 FaradayConstant,Faraday Constant,,1,2,https://w3id.org/codata/quantities/FaradayConstant
 FermiCouplingConstant,Fermi Coupling Constant,,1,1,https://w3id.org/codata/quantities/FermiCouplingConstant
 FineStructureConstant,Fine-Structure Constant,,1,1,https://w3id.org/codata/quantities/FineStructureConstant

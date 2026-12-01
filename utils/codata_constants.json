@@ -7411,6 +7411,7 @@
             "name": "ampere",
             "si_expression": "A",
             "ids": {
+                "QUDT": "A",
                 "SI": "ampere",
                 "UCUM": "A"
             }
@@ -7427,6 +7428,7 @@
             "name": "ampere per joule",
             "si_expression": "A.J-1",
             "ids": {
+                "QUDT": "A-PER-J",
                 "SI": "ampere.joule-1",
                 "UCUM": "A.J-1"
             }
@@ -7437,6 +7439,7 @@
             "name": "coulomb",
             "si_expression": "C",
             "ids": {
+                "QUDT": "C",
                 "SI": "coulomb",
                 "UCUM": "C"
             }
@@ -7447,6 +7450,7 @@
             "name": "coulomb2 metre2 joule-1",
             "si_expression": "C2.m2.J-1",
             "ids": {
+                "QUDT": "C2-M2-PER-J",
                 "SI": "coulomb2.metre2.joule-1",
                 "UCUM": "C2.m2.J-1"
             }
@@ -7457,6 +7461,7 @@
             "name": "coulomb3 metre3 joule-2",
             "si_expression": "C3.m3.J-2",
             "ids": {
+                "QUDT": "C3-M-PER-J2",
                 "SI": "coulomb3.metre3.joule-2",
                 "UCUM": "C3.m3.J-2"
             }
@@ -7467,6 +7472,7 @@
             "name": "coulomb4 metre4 joule-3",
             "si_expression": "C4.m4.J-3",
             "ids": {
+                "QUDT": "C4-M4-PER-J3",
                 "SI": "coulomb4.metre4.joule-3",
                 "UCUM": "C4.m4.J-3"
             }
@@ -7488,6 +7494,7 @@
             "name": "coulomb kilogram-1",
             "si_expression": "C.kg-1",
             "ids": {
+                "QUDT": "C-PER-KiloGM",
                 "SI": "coulomb.kilogram-1",
                 "UCUM": "C.kg-1"
             }
@@ -7498,6 +7505,7 @@
             "name": "coulomb metre",
             "si_expression": "C.m",
             "ids": {
+                "QUDT": "C-M",
                 "SI": "coulomb.metre",
                 "UCUM": "C.m"
             }
@@ -7508,6 +7516,7 @@
             "name": "coulomb metre-3",
             "si_expression": "C.m-3",
             "ids": {
+                "QUDT": "C-PER-M3",
                 "SI": "coulomb.metre-3",
                 "UCUM": "C.m-3"
             }
@@ -7518,6 +7527,7 @@
             "name": "coulomb metre2",
             "si_expression": "C.m2",
             "ids": {
+                "QUDT": "C-M2",
                 "SI": "coulomb.metre2",
                 "UCUM": "C.m2"
             }
@@ -7528,6 +7538,7 @@
             "name": "coulomb mole-1",
             "si_expression": "C.mol-1",
             "ids": {
+                "QUDT": "C-PER-MOL",
                 "SI": "coulomb.mole-1",
                 "UCUM": "C.mol-1"
             }
@@ -7539,6 +7550,7 @@
             "si_expression": "J",
             "wikipedia": "https://en.wikipedia.org/wiki/Hartree",
             "ids": {
+                "QUDT": "E_h",
                 "SI": "joule",
                 "UCUM": "J",
                 "WIKIDATA": "Q476572"
@@ -7550,6 +7562,7 @@
             "name": "farad",
             "si_expression": "F",
             "ids": {
+                "QUDT": "FARAD",
                 "SI": "farad",
                 "UCUM": "F"
             }
@@ -7566,6 +7579,7 @@
             "name": "farad metre-1",
             "si_expression": "F.m-1",
             "ids": {
+                "QUDT": "FARAD-PER-M",
                 "SI": "farad.metre-1",
                 "UCUM": "F.m-1"
             }
@@ -7576,6 +7590,7 @@
             "name": "gigaelectronvolt",
             "si_expression": "GeV",
             "ids": {
+                "QUDT": "GigaEV",
                 "SI": "gigaelectronvolt",
                 "UCUM": "GeV"
             }
@@ -7586,6 +7601,7 @@
             "name": "gigaelectronvolt-2",
             "si_expression": "GeV-2",
             "ids": {
+                "QUDT": "PER-GigaEV2",
                 "SI": "gigaelectronvolt-2",
                 "UCUM": "GeV-2"
             }
@@ -7596,6 +7612,7 @@
             "name": "henry",
             "si_expression": "H",
             "ids": {
+                "QUDT": "H",
                 "SI": "henry",
                 "UCUM": "H"
             }
@@ -7612,6 +7629,7 @@
             "name": "hertz",
             "si_expression": "Hz",
             "ids": {
+                "QUDT": "HZ",
                 "SI": "hertz",
                 "UCUM": "Hz"
             }
@@ -7622,6 +7640,7 @@
             "name": "hertz kelvin-1",
             "si_expression": "Hz.K-1",
             "ids": {
+                "QUDT": "HZ-PER-K",
                 "SI": "hertz.kelvin-1",
                 "UCUM": "Hz.K-1"
             }
@@ -7632,6 +7651,7 @@
             "name": "hertz tesla-1",
             "si_expression": "Hz.T-1",
             "ids": {
+                "QUDT": "HZ-PER-T",
                 "SI": "hertz.tesla-1",
                 "UCUM": "Hz.T-1"
             }
@@ -7642,6 +7662,7 @@
             "name": "hertz per volt",
             "si_expression": "Hz.V-1",
             "ids": {
+                "QUDT": "HZ-PER-V",
                 "SI": "hertz.volt-1",
                 "UCUM": "Hz.V-1"
             }
@@ -7658,6 +7679,7 @@
             "name": "joule",
             "si_expression": "J",
             "ids": {
+                "QUDT": "J",
                 "SI": "joule",
                 "UCUM": "J"
             }
@@ -7668,6 +7690,7 @@
             "name": "joule hertz-1",
             "si_expression": "J.Hz-1",
             "ids": {
+                "QUDT": "J-SEC",
                 "SI": "joule.hertz-1",
                 "UCUM": "J.Hz-1"
             }
@@ -7678,6 +7701,7 @@
             "name": "joule hertz-1 mole-1",
             "si_expression": "J.Hz-1.mol-1",
             "ids": {
+                "QUDT": "J-SEC-PER-MOL",
                 "SI": "joule.hertz-1.mole-1",
                 "UCUM": "J.Hz-1.mol-1"
             }
@@ -7688,6 +7712,7 @@
             "name": "joule kelvin-1",
             "si_expression": "J.K-1",
             "ids": {
+                "QUDT": "J-PER-K",
                 "SI": "joule.kelvin-1",
                 "UCUM": "J.K-1"
             }
@@ -7698,6 +7723,7 @@
             "name": "joule tesla-1",
             "si_expression": "J.T-1",
             "ids": {
+                "QUDT": "J-PER-T",
                 "SI": "joule.tesla-1",
                 "UCUM": "J.T-1"
             }
@@ -7708,6 +7734,7 @@
             "name": "joule tesla-2",
             "si_expression": "J.T-2",
             "ids": {
+                "QUDT": "J-PER-T2",
                 "SI": "joule.tesla-2",
                 "UCUM": "J.T-2"
             }
@@ -7718,6 +7745,7 @@
             "name": "joule metre mole-1",
             "si_expression": "J.m.mol-1",
             "ids": {
+                "QUDT": "J-M-PER-MOL",
                 "SI": "joule.metre.mole-1",
                 "UCUM": "J.m.mol-1"
             }
@@ -7728,6 +7756,7 @@
             "name": "joule mole-1 kelvin-1",
             "si_expression": "J.mol-1.K-1",
             "ids": {
+                "QUDT": "J-PER-MOL-K",
                 "SI": "joule.mole-1.kelvin-1",
                 "UCUM": "J.mol-1.K-1"
             }
@@ -7738,6 +7767,7 @@
             "name": "joule second",
             "si_expression": "J.s",
             "ids": {
+                "QUDT": "J-SEC",
                 "SI": "joule.second",
                 "UCUM": "J.s"
             }
@@ -7748,6 +7778,7 @@
             "name": "kelvin",
             "si_expression": "K",
             "ids": {
+                "QUDT": "K",
                 "SI": "kelvin",
                 "UCUM": "K"
             }
@@ -7758,6 +7789,7 @@
             "name": "kelvin tesla-1",
             "si_expression": "K.T-1",
             "ids": {
+                "QUDT": "K-PER-T",
                 "SI": "kelvin.tesla-1",
                 "UCUM": "K.T-1"
             }
@@ -7768,6 +7800,7 @@
             "name": "megahertz tesla-1",
             "si_expression": "MHz.T-1",
             "ids": {
+                "QUDT": "MegaHZ-PER-T",
                 "SI": "megahertz.tesla-1",
                 "UCUM": "MHz.T-1"
             }
@@ -7778,6 +7811,7 @@
             "name": "megaelectronvolt",
             "si_expression": "MeV",
             "ids": {
+                "QUDT": "MegaEV",
                 "SI": "megaelectronvolt",
                 "UCUM": "MeV"
             }
@@ -7788,6 +7822,7 @@
             "name": "megaelectronvolt metre-1 second",
             "si_expression": "MeV.m-1.s",
             "ids": {
+                "QUDT": "MegaEV-PER-SpeedOfLight",
                 "SI": "megaelectronvolt.metre-1.second",
                 "UCUM": "MeV.[c]-1"
             }
@@ -7798,6 +7833,7 @@
             "name": "megaelectronvolt femtometre",
             "si_expression": "MeV.fm",
             "ids": {
+                "QUDT": "MegaEV-FemtoM",
                 "SI": "megaelectronvolt.femtometre",
                 "UCUM": "MeV.fm"
             }
@@ -7808,6 +7844,7 @@
             "name": "newton",
             "si_expression": "N",
             "ids": {
+                "QUDT": "N",
                 "SI": "newton",
                 "UCUM": "N"
             }
@@ -7818,6 +7855,7 @@
             "name": "newton ampere-2",
             "si_expression": "N.A-2",
             "ids": {
+                "QUDT": "H-PER-M",
                 "SI": "newton.ampere-2",
                 "UCUM": "N.A-2"
             }
@@ -7828,6 +7866,7 @@
             "name": "pascal",
             "si_expression": "Pa",
             "ids": {
+                "QUDT": "PA",
                 "SI": "pascal",
                 "UCUM": "Pa"
             }
@@ -7838,6 +7877,7 @@
             "name": "siemens",
             "si_expression": "S",
             "ids": {
+                "QUDT": "S",
                 "SI": "siemens",
                 "UCUM": "S"
             }
@@ -7848,6 +7888,7 @@
             "name": "tesla",
             "si_expression": "T",
             "ids": {
+                "QUDT": "T",
                 "SI": "tesla",
                 "UCUM": "T"
             }
@@ -7858,6 +7899,7 @@
             "name": "volt",
             "si_expression": "V",
             "ids": {
+                "QUDT": "V",
                 "SI": "volt",
                 "UCUM": "V"
             }
@@ -7874,6 +7916,7 @@
             "name": "volt metre-1",
             "si_expression": "V.m-1",
             "ids": {
+                "QUDT": "V-PER-M",
                 "SI": "volt.metre-1",
                 "UCUM": "V.m-1"
             }
@@ -7884,6 +7927,7 @@
             "name": "volt metre-2",
             "si_expression": "V.m-2",
             "ids": {
+                "QUDT": "V-PER-M2",
                 "SI": "volt.metre-2",
                 "UCUM": "V.m-2"
             }
@@ -7894,6 +7938,7 @@
             "name": "watt",
             "si_expression": "W",
             "ids": {
+                "QUDT": "W",
                 "SI": "watt",
                 "UCUM": "W"
             }
@@ -7910,6 +7955,7 @@
             "name": "watt metre-2 kelvin-4",
             "si_expression": "W.m-2.K-4",
             "ids": {
+                "QUDT": "W-PER-M2-K4",
                 "SI": "watt.metre-2.kelvin-4",
                 "UCUM": "W.m-2.K-4"
             }
@@ -7920,6 +7966,7 @@
             "name": "watt metre2",
             "si_expression": "W.m2",
             "ids": {
+                "QUDT": "W-M2",
                 "SI": "watt.metre2",
                 "UCUM": "W.m2"
             }
@@ -7930,6 +7977,7 @@
             "name": "watt metre2 steradian-1",
             "si_expression": "W.m2.sr-1",
             "ids": {
+                "QUDT": "W-M2-PER-SR",
                 "SI": "watt.metre2.steradian-1",
                 "UCUM": "W.m2.sr-1"
             }
@@ -7940,6 +7988,7 @@
             "name": "weber",
             "si_expression": "Wb",
             "ids": {
+                "QUDT": "WB",
                 "SI": "weber",
                 "UCUM": "Wb"
             }
@@ -7950,6 +7999,7 @@
             "name": "electronvolt",
             "si_expression": "eV",
             "ids": {
+                "QUDT": "EV",
                 "SI": "electronvolt",
                 "UCUM": "eV"
             }
@@ -7960,6 +8010,7 @@
             "name": "electronvolt hertz-1",
             "si_expression": "eV.Hz-1",
             "ids": {
+                "QUDT": "EV-SEC",
                 "SI": "electronvolt.hertz-1",
                 "UCUM": "eV.Hz-1"
             }
@@ -7970,6 +8021,7 @@
             "name": "electronvolt kelvin-1",
             "si_expression": "eV.K-1",
             "ids": {
+                "QUDT": "EV-PER-K",
                 "SI": "electronvolt.kelvin-1",
                 "UCUM": "eV.K-1"
             }
@@ -7980,6 +8032,7 @@
             "name": "electronvolt tesla-1",
             "si_expression": "eV.T-1",
             "ids": {
+                "QUDT": "EV-PER-T",
                 "SI": "electronvolt.tesla-1",
                 "UCUM": "eV.T-1"
             }
@@ -7990,6 +8043,7 @@
             "name": "electronvolt second",
             "si_expression": "eV.s",
             "ids": {
+                "QUDT": "EV-SEC",
                 "SI": "electronvolt.second",
                 "UCUM": "eV.s"
             }
@@ -8000,6 +8054,7 @@
             "name": "kilogram",
             "si_expression": "kg",
             "ids": {
+                "QUDT": "KiloGM",
                 "SI": "kilogram",
                 "UCUM": "kg"
             }
@@ -8010,6 +8065,7 @@
             "name": "kilogram metre second-1",
             "si_expression": "kg.m.s-1",
             "ids": {
+                "QUDT": "KiloGM-M-PER-SEC",
                 "SI": "kilogram.metre.second-1",
                 "UCUM": "kg.m.s-1"
             }
@@ -8020,6 +8076,7 @@
             "name": "kilogram mole-1",
             "si_expression": "kg.mol-1",
             "ids": {
+                "QUDT": "KiloGM-PER-MOL",
                 "SI": "kilogram.mole-1",
                 "UCUM": "kg.mol-1"
             }
@@ -8030,6 +8087,7 @@
             "name": "lumen watt-1",
             "si_expression": "lm.W-1",
             "ids": {
+                "QUDT": "LM-PER-W",
                 "SI": "lumen.watt-1",
                 "UCUM": "lm.W-1"
             }
@@ -8040,6 +8098,7 @@
             "name": "metre",
             "si_expression": "m",
             "ids": {
+                "QUDT": "M",
                 "SI": "metre",
                 "UCUM": "m"
             }
@@ -8050,6 +8109,7 @@
             "name": "metre-1",
             "si_expression": "m-1",
             "ids": {
+                "QUDT": "PER-M",
                 "SI": "metre-1",
                 "UCUM": "m-1"
             }
@@ -8060,6 +8120,7 @@
             "name": "metre-1 kelvin-1",
             "si_expression": "m-1.K-1",
             "ids": {
+                "QUDT": "PER-M-K",
                 "SI": "metre-1.kelvin-1",
                 "UCUM": "m-1.K-1"
             }
@@ -8070,6 +8131,7 @@
             "name": "metre-1 tesla-1",
             "si_expression": "m-1.T-1",
             "ids": {
+                "QUDT": "PER-T-M",
                 "SI": "metre-1.tesla-1",
                 "UCUM": "m-1.T-1"
             }
@@ -8080,6 +8142,7 @@
             "name": "metre-3",
             "si_expression": "m-3",
             "ids": {
+                "QUDT": "PER-M3",
                 "SI": "metre-3",
                 "UCUM": "m-3"
             }
@@ -8090,6 +8153,7 @@
             "name": "metre2",
             "si_expression": "m2",
             "ids": {
+                "QUDT": "M2",
                 "SI": "metre2",
                 "UCUM": "m2"
             }
@@ -8100,6 +8164,7 @@
             "name": "metre2 second-1",
             "si_expression": "m2.s-1",
             "ids": {
+                "QUDT": "M2-PER-SEC",
                 "SI": "metre2.second-1",
                 "UCUM": "m2.s-1"
             }
@@ -8110,6 +8175,7 @@
             "name": "metre3 kilogram-1 second-2",
             "si_expression": "m3.kg-1.s-2",
             "ids": {
+                "QUDT": "M3-PER-KiloGM-SEC2",
                 "SI": "metre3.kilogram-1.second-2",
                 "UCUM": "m3.kg-1.s-2"
             }
@@ -8120,6 +8186,7 @@
             "name": "metre3 mole-1",
             "si_expression": "m3.mol-1",
             "ids": {
+                "QUDT": "M3-PER-MOL",
                 "SI": "metre3.mole-1",
                 "UCUM": "m3.mol-1"
             }
@@ -8130,6 +8197,7 @@
             "name": "metre kelvin",
             "si_expression": "m.K",
             "ids": {
+                "QUDT": "M-K",
                 "SI": "metre.kelvin",
                 "UCUM": "m.K"
             }
@@ -8140,6 +8208,7 @@
             "name": "metre second-1",
             "si_expression": "m.s-1",
             "ids": {
+                "QUDT": "M-PER-SEC",
                 "SI": "metre.second-1",
                 "UCUM": "m.s-1"
             }
@@ -8150,6 +8219,7 @@
             "name": "metre second-2",
             "si_expression": "m.s-2",
             "ids": {
+                "QUDT": "M-PER-SEC2",
                 "SI": "metre.second-2",
                 "UCUM": "m.s-2"
             }
@@ -8160,6 +8230,7 @@
             "name": "mole-1",
             "si_expression": "mol-1",
             "ids": {
+                "QUDT": "PER-MOL",
                 "SI": "mole-1",
                 "UCUM": "mol-1"
             }
@@ -8170,6 +8241,7 @@
             "name": "ohm",
             "si_expression": "Ω",
             "ids": {
+                "QUDT": "OHM",
                 "SI": "ohm",
                 "UCUM": "Ohm"
             }
@@ -8186,6 +8258,7 @@
             "name": "second",
             "si_expression": "s",
             "ids": {
+                "QUDT": "SEC",
                 "SI": "second",
                 "UCUM": "s"
             }
@@ -8196,6 +8269,7 @@
             "name": "second-1 tesla-1",
             "si_expression": "s-1.T-1",
             "ids": {
+                "QUDT": "PER-T-SEC",
                 "SI": "second-1.tesla-1",
                 "UCUM": "s-1.T-1"
             }
@@ -8206,6 +8280,7 @@
             "name": "atomic mass unit",
             "si_expression": "Da",
             "ids": {
+                "QUDT": "U",
                 "SI": "dalton",
                 "UCUM": "u"
             }

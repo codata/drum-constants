@@ -1,6 +1,6 @@
 # CODATA DRUM Constants — Dataset & Validation Report
 
-> **Validation Status**: ⚠️ PASS WITH WARNINGS (0 errors, 8 warnings)  
+> **Validation Status**: ⚠️ PASS WITH WARNINGS (0 errors, 9 warnings)  
 > **Latest CODATA Release**: `2022`  
 > **Schema Version**: `0.4.1`
 
@@ -9,26 +9,26 @@
 | Metric | Count |
 |---|---:|
 | CODATA Release Versions | 7 |
-| Physical Constants (Total) | 359 |
+| Physical Constants (Total) | 360 |
 | Physical Constants (Active in `2022`) | 355 |
-| Physical Constants (Deprecated / Historical) | 4 |
+| Physical Constants (Deprecated / Historical) | 5 |
 | Versioned Constant Values | 2313 |
-| Physical Quantities | 306 |
-| Taxonomic Concepts | 442 |
+| Physical Quantities | 307 |
+| Taxonomic Concepts | 443 |
 | Measurement Units | 84 |
 | NIST Values Cross-Checked | 2313 |
 | Formula DAG Checks Passed | 380 / 380 |
 | Computed-Exact Upgrades (`value_source=computed`) | 124 (62 in `2022`) |
 | Terminating Exact Rationals Recovered | 20 (10 in `2022`) |
 | Validation Errors | 0 |
-| Validation Warnings | 8 |
+| Validation Warnings | 9 |
 
 ## 2. CODATA Release Coverage Matrix
 
 | Release | Published | Constants | Exact | Measured | Truncated (DRUM) | NIST Truncated | Computed Upgrades | Added vs Prev | Retired vs Prev |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `2022` | 2024-05-09 | 355 | 81 | 274 | 52 | 62 | 62 | 1 | 0 |
-| `2018` | 2019-05-20 | 354 | 81 | 273 | 52 | 62 | 62 | 21 | 2 |
+| `2018` | 2019-05-20 | 354 | 81 | 273 | 52 | 62 | 62 | 22 | 3 |
 | `2014` | 2015-06-15 | 335 | 17 | 318 | 7 | 7 | 0 | 0 | 0 |
 | `2010` | 2011-06-02 | 335 | 17 | 318 | 7 | 7 | 0 | 14 | 3 |
 | `2006` | 2007-03-07 | 324 | 16 | 308 | 7 | 7 | 0 | 17 | 0 |
@@ -43,7 +43,7 @@
 | `computed_exact` | 69 | 19.4% | Yes | Exact algebraic functions of SI defining constants & π / Wien roots (`u = 0` since May 2019) |
 | `adjusted` | 32 | 9.0% | No | Independent CODATA least-squares adjustment (LSA) & theoretical input variables (`u > 0`) |
 | `computed_derived` | 242 | 68.2% | No | Algebraically derived from defining + adjusted constants (`u > 0`) |
-| *Deprecated (absent in `2022`)* | 4 | — | Historical | Retired in or before `2022` (`adjustment_role: null`) |
+| *Deprecated (absent in `2022`)* | 5 | — | Historical | Retired in or before `2022` (`adjustment_role: null`) |
 
 ### Historical Shift Across SI Regimes (2014 Pre-2019 vs 2022 Current SI)
 
@@ -101,7 +101,7 @@ When NIST SP 961 / SRD 121 truncates an exact constant (`is_nist_truncated: true
 | `ElectronVoltInverseMeterRelationship` | `computed` | `8.065543937e5` | `8.065543937349211641069007230570959e5` | 34 | True | True | `decimal` |
 | `ElectronVoltKelvinRelationship` | `computed` | `1.160451812e4` | `11604.51812155008260607873543529166` | 34 | True | True | `decimal` |
 | `ElectronVoltKilogramRelationship` | `computed` | `1.782661921e-36` | `1.782661921627897703181040761893362e-36` | 34 | True | True | `decimal` |
-| `ElementaryChargeOverH` | `computed` | `1.519267447e15` | `1.519267447878626201250234970894513e15` | 34 | True | True | `decimal` |
+| `ElementaryChargeOverHBar` | `computed` | `1.519267447e15` | `1.519267447878626201250234970894513e15` | 34 | True | True | `decimal` |
 | `FaradayConstant` | `computed` | `96485.33212` | `96485.3321233100184` | 18 | True | False | `decimal` |
 | `FirstRadiationConstant` | `computed` | `3.741771852e-16` | `3.741771852192758011367155555929985e-16` | 34 | True | True | `decimal` |
 | `FirstRadiationConstantForSpectralRadiance` | `computed` | `1.191042972e-16` | `1.1910429723971884140794892e-16` | 26 | True | False | `decimal` |
@@ -154,20 +154,20 @@ When NIST SP 961 / SRD 121 truncates an exact constant (`is_nist_truncated: true
 
 | Alignment / Field | Entity Scope | Mapped | Total | Coverage | Progress |
 |---|---|---:|---:|---:|---|
-| NIST Identifiers | Constants | 359 | 359 | 100.0% | `████████████` |
-| QUDT Constants (`qudt_id`) | Constants | 325 | 359 | 90.5% | `███████████░` |
-| SI Digital Framework (`si_id`) | Constants | 7 | 359 | 1.9% | `░░░░░░░░░░░░` |
-| UCUM Constant Codes (`ucum_id`) | Constants | 11 | 359 | 3.1% | `░░░░░░░░░░░░` |
-| French Labels (`name_fr`) | Constants | 359 | 359 | 100.0% | `████████████` |
-| LaTeX Symbols (`symbol_tex`) | Constants | 359 | 359 | 100.0% | `████████████` |
-| Computable Formulas (`formula`) | Constants | 315 | 359 | 87.7% | `███████████░` |
+| NIST Identifiers | Constants | 360 | 360 | 100.0% | `████████████` |
+| QUDT Constants (`qudt_id`) | Constants | 325 | 360 | 90.3% | `███████████░` |
+| SI Digital Framework (`si_id`) | Constants | 7 | 360 | 1.9% | `░░░░░░░░░░░░` |
+| UCUM Constant Codes (`ucum_id`) | Constants | 11 | 360 | 3.1% | `░░░░░░░░░░░░` |
+| French Labels (`name_fr`) | Constants | 360 | 360 | 100.0% | `████████████` |
+| LaTeX Symbols (`symbol_tex`) | Constants | 360 | 360 | 100.0% | `████████████` |
+| Computable Formulas (`formula`) | Constants | 316 | 360 | 87.8% | `███████████░` |
 | SI Digital Framework (`si_id`) | Units | 75 | 84 | 89.3% | `███████████░` |
 | UCUM Unit Codes (`ucum_id`) | Units | 75 | 84 | 89.3% | `███████████░` |
 | Wikidata (`wikidata_id`) | Units | 1 | 84 | 1.2% | `░░░░░░░░░░░░` |
-| Wikidata (`wikidata_id`) | Concepts | 14 | 442 | 3.2% | `░░░░░░░░░░░░` |
-| Definitions (`definition`) | Concepts | 14 | 442 | 3.2% | `░░░░░░░░░░░░` |
+| Wikidata (`wikidata_id`) | Concepts | 14 | 443 | 3.2% | `░░░░░░░░░░░░` |
+| Definitions (`definition`) | Concepts | 14 | 443 | 3.2% | `░░░░░░░░░░░░` |
 
-<details><summary>Constants without QUDT mapping (34)</summary>
+<details><summary>Constants without QUDT mapping (35)</summary>
 
 | Constant ID | Name | NIST ID |
 |---|---|---|
@@ -185,6 +185,7 @@ When NIST SP 961 / SRD 121 truncates an exact constant (`is_nist_truncated: true
 | `ElectronRelativeAtomicMass` | Electron Relative Atomic Mass | `are` |
 | `ElectronTritonMassRatio` | Electron - Triton Mass Ratio | `mesmt` |
 | `ElectronVolt` | Electronvolt | `tevj` |
+| `ElementaryChargeOverHBar` | Elementary Charge Over h-bar | `eshbar` |
 | `FaradayConstantConventionalElectricCurrent` | Faraday Constant For Conventional Electric Current | `f90` |
 | `HelionGFactor` | Helion g Factor | `ghn` |
 | `HelionMagneticMoment` | Helion Magnetic Moment | `muh` |
@@ -228,6 +229,7 @@ When NIST SP 961 / SRD 121 truncates an exact constant (`is_nist_truncated: true
 
 | Constant ID | Name | NIST ID | Active Releases | Last Release |
 |---|---|---|---|---|
+| `ElementaryChargeOverH` | Elementary Charge Over h | `esh` | 1998, 2002, 2006, 2010, 2014 | `2014` |
 | `FaradayConstantConventionalElectricCurrent` | Faraday Constant For Conventional Electric Current | `f90` | 1998, 2002, 2006, 2010, 2014 | `2014` |
 | `MolarPlanckConstantTimesC` | Molar Planck Constant Times c | `nahc` | 1998, 2002, 2006, 2010, 2014 | `2014` |
 | `TritonElectronMagneticMomentRatio` | Triton - Electron Magnetic Moment Ratio | `mutsmuem` | 2006 | `2006` |
@@ -253,7 +255,7 @@ All **380 / 380** formula evaluations across exact (`evaluate_exact_dag`) and de
 
 - **Layer 1 (Schema & Precision)**: 0 issues
 - **Layer 2 (Referential Integrity & Topology)**: 8 issues
-- **Layer 3 (Domain, Labels & SI Hygiene)**: 0 issues
+- **Layer 3 (Domain, Labels & SI Hygiene)**: 1 issues
 - **Layer 4 (NIST Cross-Check & Identities)**: 0 issues
 
 | Layer | Severity | Entity | Code | Message |
@@ -266,6 +268,7 @@ All **380 / 380** formula evaluations across exact (`evaluate_exact_dag`) and de
 | L2 | ⚠️ WARNING | `Concept:Meter` | `ORPHAN_CONCEPT` | Concept is neither a Quantity nor linked in concept relationships |
 | L2 | ⚠️ WARNING | `Concept:RmsCharge` | `ORPHAN_CONCEPT` | Concept is neither a Quantity nor linked in concept relationships |
 | L2 | ⚠️ WARNING | `Concept:ShieldingDifference` | `ORPHAN_CONCEPT` | Concept is neither a Quantity nor linked in concept relationships |
+| L3 | ⚠️ WARNING | `Constant:ElectromagneticPermeabilityOfVacuum` | `EXCESSIVE_VALUE_CHANGE` | ElectromagneticPermeabilityOfVacuum changed by 100.00% between 1998 (1256637.061435917) and 2002 (0.0000012566370614) (threshold 5.0%) |
 
 ## 9. Primary Bibliographic References
 

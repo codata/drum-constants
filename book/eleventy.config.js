@@ -149,6 +149,10 @@ module.exports = function (eleventyConfig) {
         return JSON.stringify(slim).replace(/<\//g, "<\\/");
     });
 
+    eleventyConfig.addFilter("taxonomyJson", (concepts) => {
+        return JSON.stringify(concepts || []).replace(/<\//g, "<\\/");
+    });
+
     eleventyConfig.addFilter("roleBadgeClass", (role) => {
         switch (role) {
             case "defining":
