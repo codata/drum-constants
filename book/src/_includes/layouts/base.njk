@@ -11,6 +11,19 @@
     <meta property="og:type" content="book">
     <meta name="twitter:card" content="summary_large_image">
 
+    <!-- Prevent light-mode flash before Alpine.js initializes -->
+    <script>
+        (function () {
+            try {
+                var raw = localStorage.getItem("_x_theme");
+                var theme = raw ? JSON.parse(raw) : "dark";
+                document.documentElement.setAttribute("data-theme", theme === "light" ? "light" : "dark");
+            } catch (e) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        })();
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,6 +61,7 @@
     {% block head_extra %}{% endblock %}
 </head>
 <body x-data="{ theme: $persist('dark'), menuOpen: false, searchOpen: false }"
+      x-init="$watch('theme', val => document.documentElement.setAttribute('data-theme', val))"
       @keydown.window.cmd.k.prevent="searchOpen = true; $nextTick(() => initPagefind())"
       @keydown.window.ctrl.k.prevent="searchOpen = true; $nextTick(() => initPagefind())"
       @keydown.escape.window="searchOpen = false"

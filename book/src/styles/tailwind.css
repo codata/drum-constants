@@ -29,10 +29,13 @@
   --color-theme-accent-fg: #0e1525;
 }
 
-body {
+html, body {
   background-color: var(--color-theme-bg);
   color: var(--color-theme-text);
   font-family: var(--font-sans);
+}
+
+body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
