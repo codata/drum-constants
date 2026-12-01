@@ -20,7 +20,7 @@
     "@tailwindcss/typography": "^0.5.15",
     "alpinejs": "^3.14.8",
     "js-yaml": "^4.1.0",
-    "katex": "^0.16.11",
+    "katex": "^0.18.10",
     "markdown-it": "^14.1.1",
     "markdown-it-anchor": "^9.2.0",
     "markdown-it-link-attributes": "^4.0.1",
