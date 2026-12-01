@@ -20,7 +20,7 @@ All generated artifacts are published directly in the [codata/drum-constants](ht
 
 ## Companion DRUM Constants API
 
-The experimental [DRUM Constants API](https://api.codata.org/drum) (`drum-api`) serves the RDF knowledge graph over FastAPI with full HTTP content negotiation (`Accept` header or `?format=json|jsonld|turtle|rdfxml|ntriples|html`):
+The experimental [DRUM Constants API](https://api.codata.org/drum/constants) (`drum-api`) serves the RDF knowledge graph over FastAPI with full HTTP content negotiation (`Accept` header or `?format=json|jsonld|turtle|rdfxml|ntriples|html`):
 
 - `GET /constants` — Filter by `?q=`, `?version=`, `?role=`, `?is_exact=`, `?recommended_numeric_type=`, `?unit=`.
 - `GET /constants/{id}` — Retrieve full constant metadata, formula DAG links, and historical values (also supports symbol aliases such as `h`, `c`, `hbar`).
@@ -29,7 +29,7 @@ The experimental [DRUM Constants API](https://api.codata.org/drum) (`drum-api`) 
 
 ## SPARQL Cookbook
 
-Query all 2022 exact defining constants and their values directly in the [DRUM SPARQL Console](https://api.codata.org/drum/sparql):
+Query all 2022 exact defining constants and their values directly in the [DRUM SPARQL Console](https://api.codata.org/drum/constants/sparql):
 
 ```sparql
 PREFIX codata: <https://w3id.org/codata/model/>

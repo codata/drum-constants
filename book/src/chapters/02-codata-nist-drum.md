@@ -26,5 +26,5 @@ The `drum-constants` project transforms the seven CODATA releases (1998–2022) 
 
 - **Deterministic, version-controlled YAML** (`data/*.yaml`) with strict string-first precision.
 - **High-precision RDF/Turtle and JSON-LD** (`codata_constants.ttl`, `codata_constants.jsonld`) backed by a formal OWL/RDFS ontology (`codata.ttl`).
-- **REST & SPARQL APIs** via the companion [DRUM Constants API](https://api.codata.org/drum).
+- **REST & SPARQL APIs** via the companion [DRUM Constants API](https://api.codata.org/drum/constants).
 - **Cross-vocabulary harmonization** linking NIST identifiers to QUDT, UCUM, the BIPM SI Reference Point, and Wikidata.

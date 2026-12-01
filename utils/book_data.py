@@ -482,7 +482,7 @@ def generate_book_data(
                 "qudt_url": const.qudt_url,
                 "si_url": const.si_url,
                 "w3id_uri": f"https://w3id.org/codata/constants/{const.id}",
-                "api_url": f"https://api.codata.org/drum/constants/{const.id}",
+                "api_url": f"https://api.codata.org/drum/constants/constants/{const.id}",
                 "is_deprecated": is_dep,
                 "groups": const_groups[const.id],
                 "primary_group": const_groups[const.id][0] if const_groups[const.id] else None,
