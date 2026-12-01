@@ -8,6 +8,10 @@ navTitle: "C. Licensing & Roadmap"
 permalink: /chapters/appendix-c-licensing-roadmap/
 ---
 
+## Acknowledgments
+
+This publication is prepared and stewarded by the **[CODATA DRUM Working Group](https://drum.codata.org/)** (Digital Representation of Units of Measurement), with thanks to its members and contributors for their guidance, metrological review, and ongoing feedback.
+
 ## Licensing
 
 Consistent with [`LICENSING.md`](https://github.com/codata/drum-constants/blob/main/LICENSING.md) in the `drum-constants` repository:
