@@ -104,7 +104,8 @@ module.exports = function (eleventyConfig) {
         });
         mdLib.use(markdownItLinkAttributes, {
             matcher(href) {
-                return /^https?:\/\//i.test(href);
+                if (/^https?:\/\//i.test(href)) return true;
+                return /^\/(constants|groups|si-redefinition|units|taxonomy|quality|history)(\/|$)/.test(href);
             },
             attrs: { target: "_blank", rel: "noopener noreferrer" },
         });
