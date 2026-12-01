@@ -12,11 +12,11 @@
 | Physical Constants (Total) | 360 |
 | Physical Constants (Active in `2022`) | 355 |
 | Physical Constants (Deprecated / Historical) | 5 |
-| Versioned Constant Values | 2313 |
+| Versioned Constant Values | 2319 |
 | Physical Quantities | 307 |
 | Taxonomic Concepts | 443 |
 | Measurement Units | 84 |
-| NIST Values Cross-Checked | 2313 |
+| NIST Values Cross-Checked | 2319 |
 | Formula DAG Checks Passed | 380 / 380 |
 | Computed-Exact Upgrades (`value_source=computed`) | 124 (62 in `2022`) |
 | Terminating Exact Rationals Recovered | 20 (10 in `2022`) |
@@ -30,10 +30,10 @@
 | `2022` | 2024-05-09 | 355 | 81 | 274 | 52 | 62 | 62 | 1 | 0 |
 | `2018` | 2019-05-20 | 354 | 81 | 273 | 52 | 62 | 62 | 22 | 3 |
 | `2014` | 2015-06-15 | 335 | 17 | 318 | 7 | 7 | 0 | 0 | 0 |
-| `2010` | 2011-06-02 | 335 | 17 | 318 | 7 | 7 | 0 | 14 | 3 |
-| `2006` | 2007-03-07 | 324 | 16 | 308 | 7 | 7 | 0 | 17 | 0 |
-| `2002` | 2003-12-09 | 307 | 16 | 291 | 7 | 7 | 0 | 4 | 0 |
-| `1998` | 1999-07-23 | 303 | 16 | 287 | 4 | 4 | 0 | — | — |
+| `2010` | 2011-06-02 | 335 | 17 | 318 | 7 | 7 | 0 | 12 | 3 |
+| `2006` | 2007-03-07 | 326 | 16 | 310 | 7 | 7 | 0 | 17 | 0 |
+| `2002` | 2003-12-09 | 309 | 16 | 293 | 7 | 7 | 0 | 4 | 0 |
+| `1998` | 1999-07-23 | 305 | 16 | 289 | 4 | 4 | 0 | — | — |
 
 ## 3. Determination Role Breakdown (`2022`)
 
@@ -63,7 +63,7 @@ When NIST SP 961 / SRD 121 truncates an exact constant (`is_nist_truncated: true
 | Recommended Numeric Type | `2022` Values | Share (`2022`) | All Releases | Storage Precision Requirement |
 |---|---:|---:|---:|---|
 | `float32` | 36 | 10.1% | 294 | IEEE 754 binary32 (`24`-bit significand, ~6-7 exact decimal digits) |
-| `float64` | 258 | 72.7% | 1865 | IEEE 754 binary64 (`53`-bit significand, ~15-17 exact decimal digits) |
+| `float64` | 258 | 72.7% | 1871 | IEEE 754 binary64 (`53`-bit significand, ~15-17 exact decimal digits) |
 | `decimal` | 61 | 17.2% | 154 | Arbitrary-precision Decimal / BigDecimal (`> float64` precision or infinite expansion) |
 
 ### Terminating Exact Rationals Recovered in `2022` (10 constants)

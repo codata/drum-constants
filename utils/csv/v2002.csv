@@ -20,6 +20,7 @@ atomic mass unit-kilogram relationship,1.66053886e-27,kg,Rukg,1.66053886e-27,nis
 atomic unit of 1st hyperpolarizability,3.20636151e-53,C^3 m^3 J^-2,auhypol,3.20636151e-53,nist,3.20636151e-53,0.00000028e-53,2.8e-60,False,False,False,-53,9,False,True,float64,computed_derived,True
 atomic unit of 2nd hyperpolarizability,6.2353808e-65,C^4 m^4 J^-3,au2hypol,6.2353808e-65,nist,6.2353808e-65,0.0000011e-65,1.1e-71,False,False,False,-65,8,False,True,float64,computed_derived,True
 atomic unit of action,1.05457168e-34,J s,tthbar,1.05457168e-34,nist,1.05457168e-34,0.00000018e-34,1.8e-41,False,False,False,-34,9,False,True,float64,computed_derived,True
+atomic unit of charge,1.60217653e-19,C,Ae,1.60217653e-19,nist,1.60217653e-19,0.00000014e-19,1.4e-26,False,False,False,-19,9,False,True,float64,computed_derived,True
 atomic unit of charge density,1.081202317e12,C m^-3,aucd,1.081202317e12,nist,1081202317000.0,0.000000093e12,93000.0,False,False,False,12,10,False,True,float64,computed_derived,True
 atomic unit of current,6.62361782e-3,A,aucur,6.62361782e-3,nist,0.00662361782,0.00000057e-3,5.7e-10,False,False,False,-3,9,False,True,float64,computed_derived,True
 atomic unit of electric dipole moment,8.47835309e-30,C m,auedm,8.47835309e-30,nist,8.47835309e-30,0.00000073e-30,7.3e-37,False,False,False,-30,9,False,True,float64,computed_derived,True
@@ -106,6 +107,7 @@ electron-neutron mass ratio,5.4386734481e-4,,mesmn,5.4386734481e-4,nist,0.000543
 electron-proton magnetic moment ratio,-658.2106862,,muemsmup,-658.2106862,nist,-658.2106862,0.0000066,6.6e-06,False,False,False,,10,False,True,float64,adjusted,False
 electron-proton mass ratio,5.4461702173e-4,,mesmp,5.4461702173e-4,nist,0.00054461702173,0.0000000025e-4,2.5e-13,False,False,False,-4,11,False,True,float64,computed_derived,True
 electron-tau mass ratio,2.87564e-4,,mesmtau,2.87564e-4,nist,0.000287564,0.00047e-4,4.7e-08,False,False,False,-4,6,True,True,float32,computed_derived,True
+elementary charge,1.60217653e-19,C,e,1.60217653e-19,nist,1.60217653e-19,0.00000014e-19,1.4e-26,False,False,False,-19,9,False,True,float64,adjusted,False
 elementary charge over h,2.41798940e14,A J^-1,esh,2.41798940e14,nist,241798940000000.0,0.00000021e14,21000000.0,False,False,False,14,9,True,True,float32,computed_derived,True
 Faraday constant,96485.3383,C mol^-1,f,96485.3383,nist,96485.3383,0.0083,0.0083,False,False,False,,9,False,True,float64,computed_derived,True
 Faraday constant for conventional electric current,96485.336,C_90 mol^-1,f90,96485.336,nist,96485.336,0.016,0.016,False,False,False,,8,False,True,float64,computed_derived,True

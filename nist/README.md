@@ -49,3 +49,9 @@ To preserve source provenance, archived `nist/<year>/allascii_<year>.txt` files 
   - **Raw `nist/1998/allascii_1998.txt` (line 181)**: `1 256 637.061 435 917...` (`N A^{-2}`) — omits the exponent, making the value $10^{12}$ times too large relative to $\mu_0 = 4\pi \times 10^{-7}\text{ N A}^{-2}$.
   - **Patched value**: `12.566 370 614... e-7` (`str_value: "12.566370614e-7"`, `exponent: "e-7"`, `is_exact: true`, `is_truncated: true`), matching `nist/1998/all_1998.pdf`, Mohr & Taylor (2000), and the `e-7` notation used in 2002–2014.
   - **Verification**: Confirmed against `nist/1998/all_1998.pdf` and the peer-reviewed CODATA 1998 publication (Mohr & Taylor, 2000, *Rev. Mod. Phys.* **72**, Table XXIV, p. 448: `12.566 370 614... × 10^-7`).
+- **1998, 2002, and 2006 `elementary charge` (`e` / `ElementaryCharge`) and `atomic unit of charge` (`Ae` / `AtomicUnitOfCharge`)** ([Issue #24](https://github.com/codata/drum-constants/issues/24)):
+  - **Omission**: Both entries are absent from `nist/1998/allascii_1998.txt`, `nist/2002/allascii_2002.txt`, and `nist/2006/allascii_2006.txt` (they first appear in `allascii_2010.txt`), even though NIST published them in `all_<year>.pdf` (p. 1) and `nonsi_<year>.pdf` (p. 1).
+  - **Supplemented values** (via `NIST_ASCII_OMISSIONS` in `repackage.py`):
+    - **1998**: `1.602 176 462(63) e-19` `C` (`1.602176462e-19`, uncertainty `0.000000063e-19`)
+    - **2002**: `1.602 176 53(14) e-19` `C` (`1.60217653e-19`, uncertainty `0.00000014e-19`)
+    - **2006**: `1.602 176 487(40) e-19` `C` (`1.602176487e-19`, uncertainty `0.000000040e-19`)

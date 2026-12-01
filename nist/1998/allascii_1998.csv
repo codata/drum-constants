@@ -20,6 +20,7 @@ atomic mass unit-kilogram relationship,1.660 538 73 e-27,0.000 000 13 e-27,kg
 atomic unit of 1st hyperpolarizablity,3.206 361 57 e-53,0.000 000 14 e-53,C^3 m^3 J^{-2}
 atomic unit of 2nd hyperpolarizablity,6.235 381 12 e-65,0.000 000 51 e-65,C^4 m^4 J^{-3}
 atomic unit of action,1.054 571 596 e-34,0.000 000 082 e-34,J s
+atomic unit of charge,1.602 176 462 e-19,0.000 000 063 e-19,C
 atomic unit of charge density,1.081 202 285 e12,0.000 000 043 e12,C m^{-3}
 atomic unit of current,6.623 617 53 e-3,0.000 000 26 e-3,A
 atomic unit of electric dipole moment,8.478 352 67 e-30,0.000 000 33 e-30,C m
@@ -105,6 +106,7 @@ electron-neutron mass ratio,5.438 673 462 e-4,0.000 000 012 e-4,
 electron-proton magnetic moment ratio,- 658.210 6875,0.000 0066,
 electron-proton mass ratio,5.446 170 232 e-4,0.000 000 012 e-4,
 electron-tau mass ratio,2.875 55 e-4,0.000 47 e-4,
+elementary charge,1.602 176 462 e-19,0.000 000 063 e-19,C
 elementary charge over h,2.417 989 491 e14,0.000 000 095 e14,A J^{-1}
 Faraday constant,96 485.3415,0.0039,C mol^{-1}
 Faraday constant for conventional electric current,96 485.3432,0.0076,C_{90} mol^{-1}

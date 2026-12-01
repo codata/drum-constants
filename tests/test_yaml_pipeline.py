@@ -41,16 +41,16 @@ def test_load_yaml_dataset_counts():
     assert len(dataset.concepts) == 443
     assert len(dataset.quantities) == 307
     assert len(dataset.constants) == 360
-    assert sum(len(c.values) for c in dataset.constants) == 2313
+    assert sum(len(c.values) for c in dataset.constants) == 2319
 
 
 def test_full_four_layer_validation():
-    """Verify full 4-layer validation passes with 0 errors and verifies all 2313 NIST values."""
+    """Verify full 4-layer validation passes with 0 errors and verifies all 2319 NIST values."""
     dataset = load_dataset(DATA_DIR)
     report = validate_dataset(dataset, nist_dir=ROOT_DIR / "nist")
     assert report.passed, f"Validation errors: {[d for d in report.diagnostics if d.severity == 'error']}"
     assert report.error_count == 0
-    assert report.stats["nist_checked_values"] == 2313
+    assert report.stats["nist_checked_values"] == 2319
     assert report.stats["formulas_checked"] == 380
     assert report.stats["formulas_passed"] == 380
     assert report.stats["computed_exact_upgraded"] == 124
@@ -333,6 +333,43 @@ def test_nist_1998_mu0_erratum_patch():
     assert val_1998 is not None
     assert val_1998.value == "12.566370614e-7"
     assert val_1998.nist_exponent == -7
+
+
+def test_nist_1998_2006_e_and_ae_omission_patch():
+    """Verify 1998-2006 e and Ae omissions are absent in verbatim txt and supplemented during repackaging."""
+    expected = {
+        "1998": ("1.602176462e-19", "0.000000063e-19"),
+        "2002": ("1.60217653e-19", "0.00000014e-19"),
+        "2006": ("1.602176487e-19", "0.000000040e-19"),
+    }
+    dataset = load_dataset(DATA_DIR)
+    e_const = next(c for c in dataset.constants if c.id == "ElementaryCharge")
+    ae_const = next(c for c in dataset.constants if c.id == "AtomicUnitOfCharge")
+    assert len(e_const.values) == 7
+    assert len(ae_const.values) == 7
+
+    for year, (exp_val, exp_unc) in expected.items():
+        ascii_path = ROOT_DIR / "nist" / year / f"allascii_{year}.txt"
+        lines = ascii_path.read_text(encoding="utf-8").splitlines()
+        assert not any(
+            line.strip().startswith(("elementary charge  ", "atomic unit of charge  ")) for line in lines
+        )
+
+        parsed = read_allascii_file(str(ascii_path), int(year))
+        for qty in ("elementary charge", "atomic unit of charge"):
+            entry = next(c for c in parsed if c.quantity == qty)
+            assert entry.str_value == exp_val
+            assert entry.str_uncertainty == exp_unc
+            assert entry.exponent == "e-19"
+            assert entry.is_exact is False
+            assert entry.unit == "C"
+
+        e_val = e_const.value_for_version(year)
+        ae_val = ae_const.value_for_version(year)
+        assert e_val is not None and e_val.value == exp_val and e_val.uncertainty == exp_unc
+        assert e_val.adjustment_role == "adjusted"
+        assert ae_val is not None and ae_val.value == exp_val and ae_val.uncertainty == exp_unc
+        assert ae_val.adjustment_role == "computed_derived"
 
 
 def test_computable_precision_and_ieee754_sufficiency():

@@ -3716,6 +3716,69 @@ concept:ZBoson a codata:Concept ;
     schema:url <https://w3id.org/uom/%5Be%5D> ;
     schema:value "[e]" .
 
+<https://w3id.org/codata/constants/AtomicUnitOfCharge/1998> a codata:ConstantValue ;
+    dcterms:isVersionOf constant:AtomicUnitOfCharge ;
+    skos:prefLabel "1998 Atomic Unit Of Charge"@en ;
+    codata:adjustmentRole "computed_derived" ;
+    codata:fitsFloat32 false ;
+    codata:fitsFloat64 true ;
+    codata:hasVersion version:1998 ;
+    codata:isComputed true ;
+    codata:isExact false ;
+    codata:nistExponent -19 ;
+    codata:recommendedNumericType "float64" ;
+    codata:significantDigits 10 ;
+    codata:uncertainty "0.000000063e-19"^^xsd:string ;
+    codata:uncertaintyDecimal 0.0000000000000000000000000063 ;
+    codata:uncertaintyFloat 6.3e-27 ;
+    codata:value "1.602176462e-19"^^xsd:string ;
+    codata:valueDecimal 0.0000000000000000001602176462 ;
+    codata:valueFloat 1.602176462e-19 ;
+    codata:valueSource "nist" ;
+    codata:versionId "1998" .
+
+<https://w3id.org/codata/constants/AtomicUnitOfCharge/2002> a codata:ConstantValue ;
+    dcterms:isVersionOf constant:AtomicUnitOfCharge ;
+    skos:prefLabel "2002 Atomic Unit Of Charge"@en ;
+    codata:adjustmentRole "computed_derived" ;
+    codata:fitsFloat32 false ;
+    codata:fitsFloat64 true ;
+    codata:hasVersion version:2002 ;
+    codata:isComputed true ;
+    codata:isExact false ;
+    codata:nistExponent -19 ;
+    codata:recommendedNumericType "float64" ;
+    codata:significantDigits 9 ;
+    codata:uncertainty "0.00000014e-19"^^xsd:string ;
+    codata:uncertaintyDecimal 0.000000000000000000000000014 ;
+    codata:uncertaintyFloat 1.4e-26 ;
+    codata:value "1.60217653e-19"^^xsd:string ;
+    codata:valueDecimal 0.000000000000000000160217653 ;
+    codata:valueFloat 1.60217653e-19 ;
+    codata:valueSource "nist" ;
+    codata:versionId "2002" .
+
+<https://w3id.org/codata/constants/AtomicUnitOfCharge/2006> a codata:ConstantValue ;
+    dcterms:isVersionOf constant:AtomicUnitOfCharge ;
+    skos:prefLabel "2006 Atomic Unit Of Charge"@en ;
+    codata:adjustmentRole "computed_derived" ;
+    codata:fitsFloat32 false ;
+    codata:fitsFloat64 true ;
+    codata:hasVersion version:2006 ;
+    codata:isComputed true ;
+    codata:isExact false ;
+    codata:nistExponent -19 ;
+    codata:recommendedNumericType "float64" ;
+    codata:significantDigits 10 ;
+    codata:uncertainty "0.000000040e-19"^^xsd:string ;
+    codata:uncertaintyDecimal 0.0000000000000000000000000040 ;
+    codata:uncertaintyFloat 4e-27 ;
+    codata:value "1.602176487e-19"^^xsd:string ;
+    codata:valueDecimal 0.0000000000000000001602176487 ;
+    codata:valueFloat 1.602176487e-19 ;
+    codata:valueSource "nist" ;
+    codata:versionId "2006" .
+
 <https://w3id.org/codata/constants/AtomicUnitOfCharge/2010> a codata:ConstantValue ;
     dcterms:isVersionOf constant:AtomicUnitOfCharge ;
     skos:prefLabel "2010 Atomic Unit Of Charge"@en ;
@@ -17591,6 +17654,69 @@ concept:ZBoson a codata:Concept ;
     schema:propertyID "SI" ;
     schema:url si-constant:ElementaryCharge ;
     schema:value "ElementaryCharge" .
+
+<https://w3id.org/codata/constants/ElementaryCharge/1998> a codata:ConstantValue ;
+    dcterms:isVersionOf constant:ElementaryCharge ;
+    skos:prefLabel "1998 Elementary Charge"@en ;
+    codata:adjustmentRole "adjusted" ;
+    codata:fitsFloat32 false ;
+    codata:fitsFloat64 true ;
+    codata:hasVersion version:1998 ;
+    codata:isComputed false ;
+    codata:isExact false ;
+    codata:nistExponent -19 ;
+    codata:recommendedNumericType "float64" ;
+    codata:significantDigits 10 ;
+    codata:uncertainty "0.000000063e-19"^^xsd:string ;
+    codata:uncertaintyDecimal 0.0000000000000000000000000063 ;
+    codata:uncertaintyFloat 6.3e-27 ;
+    codata:value "1.602176462e-19"^^xsd:string ;
+    codata:valueDecimal 0.0000000000000000001602176462 ;
+    codata:valueFloat 1.602176462e-19 ;
+    codata:valueSource "nist" ;
+    codata:versionId "1998" .
+
+<https://w3id.org/codata/constants/ElementaryCharge/2002> a codata:ConstantValue ;
+    dcterms:isVersionOf constant:ElementaryCharge ;
+    skos:prefLabel "2002 Elementary Charge"@en ;
+    codata:adjustmentRole "adjusted" ;
+    codata:fitsFloat32 false ;
+    codata:fitsFloat64 true ;
+    codata:hasVersion version:2002 ;
+    codata:isComputed false ;
+    codata:isExact false ;
+    codata:nistExponent -19 ;
+    codata:recommendedNumericType "float64" ;
+    codata:significantDigits 9 ;
+    codata:uncertainty "0.00000014e-19"^^xsd:string ;
+    codata:uncertaintyDecimal 0.000000000000000000000000014 ;
+    codata:uncertaintyFloat 1.4e-26 ;
+    codata:value "1.60217653e-19"^^xsd:string ;
+    codata:valueDecimal 0.000000000000000000160217653 ;
+    codata:valueFloat 1.60217653e-19 ;
+    codata:valueSource "nist" ;
+    codata:versionId "2002" .
+
+<https://w3id.org/codata/constants/ElementaryCharge/2006> a codata:ConstantValue ;
+    dcterms:isVersionOf constant:ElementaryCharge ;
+    skos:prefLabel "2006 Elementary Charge"@en ;
+    codata:adjustmentRole "adjusted" ;
+    codata:fitsFloat32 false ;
+    codata:fitsFloat64 true ;
+    codata:hasVersion version:2006 ;
+    codata:isComputed false ;
+    codata:isExact false ;
+    codata:nistExponent -19 ;
+    codata:recommendedNumericType "float64" ;
+    codata:significantDigits 10 ;
+    codata:uncertainty "0.000000040e-19"^^xsd:string ;
+    codata:uncertaintyDecimal 0.0000000000000000000000000040 ;
+    codata:uncertaintyFloat 4e-27 ;
+    codata:value "1.602176487e-19"^^xsd:string ;
+    codata:valueDecimal 0.0000000000000000001602176487 ;
+    codata:valueFloat 1.602176487e-19 ;
+    codata:valueSource "nist" ;
+    codata:versionId "2006" .
 
 <https://w3id.org/codata/constants/ElementaryCharge/2010> a codata:ConstantValue ;
     dcterms:isVersionOf constant:ElementaryCharge ;
@@ -56201,27 +56327,6 @@ concept:ElementaryParticle a codata:Concept ;
     skos:prefLabel "Elementary Particle"@en ;
     schema:identifier "ElementaryParticle" .
 
-constant:AtomicUnitOfCharge a codata:Constant ;
-    skos:altLabel "atomic unit of charge"@en,
-        "unité atomique de charge"@fr ;
-    skos:prefLabel "Atomic Unit Of Charge"@en,
-        "Unité atomique de charge"@fr ;
-    schema:identifier <https://w3id.org/codata/constants/AtomicUnitOfCharge#NIST>,
-        <https://w3id.org/codata/constants/AtomicUnitOfCharge#QUDT>,
-        <https://w3id.org/codata/constants/AtomicUnitOfCharge#UCUM>,
-        "AtomicUnitOfCharge" ;
-    codata:derivedFrom constant:ElementaryCharge ;
-    codata:formula "ElementaryCharge" ;
-    codata:formulaLatex "e" ;
-    codata:hasQuantity quantity:AtomicUnitOfCharge ;
-    codata:hasSymbol "e" ;
-    codata:hasUnit unit:C ;
-    codata:hasValue <https://w3id.org/codata/constants/AtomicUnitOfCharge/2010>,
-        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2014>,
-        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2018>,
-        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2022> ;
-    ucum:ucum "[e]" .
-
 constant:ElectronHelionMassRatio a codata:Constant ;
     skos:altLabel "electron - helion mass ratio"@en,
         "rapport de la masse de l'hélion à celle de l'électron"@fr ;
@@ -57326,6 +57431,30 @@ constant:AtomicUnitOfAction a codata:Constant ;
         <https://w3id.org/codata/constants/AtomicUnitOfAction/2014>,
         <https://w3id.org/codata/constants/AtomicUnitOfAction/2018>,
         <https://w3id.org/codata/constants/AtomicUnitOfAction/2022> .
+
+constant:AtomicUnitOfCharge a codata:Constant ;
+    skos:altLabel "atomic unit of charge"@en,
+        "unité atomique de charge"@fr ;
+    skos:prefLabel "Atomic Unit Of Charge"@en,
+        "Unité atomique de charge"@fr ;
+    schema:identifier <https://w3id.org/codata/constants/AtomicUnitOfCharge#NIST>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge#QUDT>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge#UCUM>,
+        "AtomicUnitOfCharge" ;
+    codata:derivedFrom constant:ElementaryCharge ;
+    codata:formula "ElementaryCharge" ;
+    codata:formulaLatex "e" ;
+    codata:hasQuantity quantity:AtomicUnitOfCharge ;
+    codata:hasSymbol "e" ;
+    codata:hasUnit unit:C ;
+    codata:hasValue <https://w3id.org/codata/constants/AtomicUnitOfCharge/1998>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2002>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2006>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2010>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2014>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2018>,
+        <https://w3id.org/codata/constants/AtomicUnitOfCharge/2022> ;
+    ucum:ucum "[e]" .
 
 constant:AtomicUnitOfChargeDensity a codata:Constant ;
     skos:altLabel "atomic unit of charge density"@en,
@@ -63969,6 +64098,13 @@ constant:HartreeEnergy a codata:Constant ;
         <https://w3id.org/codata/constants/HartreeEnergy/2018>,
         <https://w3id.org/codata/constants/HartreeEnergy/2022> .
 
+concept:Electron a codata:Concept ;
+    skos:broader concept:ElementaryParticle ;
+    skos:definition "A subatomic particle with a negative electric charge."@en ;
+    skos:exactMatch wikidata:Q2225 ;
+    skos:prefLabel "Eletron"@en ;
+    schema:identifier "Electron" .
+
 constant:ElementaryCharge a codata:Constant ;
     skos:altLabel "elementary charge"@en,
         "charge élémentaire"@fr ;
@@ -63981,17 +64117,13 @@ constant:ElementaryCharge a codata:Constant ;
     codata:hasQuantity quantity:ElementaryCharge ;
     codata:hasSymbol "e" ;
     codata:hasUnit unit:C ;
-    codata:hasValue <https://w3id.org/codata/constants/ElementaryCharge/2010>,
+    codata:hasValue <https://w3id.org/codata/constants/ElementaryCharge/1998>,
+        <https://w3id.org/codata/constants/ElementaryCharge/2002>,
+        <https://w3id.org/codata/constants/ElementaryCharge/2006>,
+        <https://w3id.org/codata/constants/ElementaryCharge/2010>,
         <https://w3id.org/codata/constants/ElementaryCharge/2014>,
         <https://w3id.org/codata/constants/ElementaryCharge/2018>,
         <https://w3id.org/codata/constants/ElementaryCharge/2022> .
-
-concept:Electron a codata:Concept ;
-    skos:broader concept:ElementaryParticle ;
-    skos:definition "A subatomic particle with a negative electric charge."@en ;
-    skos:exactMatch wikidata:Q2225 ;
-    skos:prefLabel "Eletron"@en ;
-    schema:identifier "Electron" .
 
 constant:ReducedPlanckConstant a codata:Constant ;
     skos:altLabel "reduced Planck constant"@en,

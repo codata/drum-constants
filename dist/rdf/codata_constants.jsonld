@@ -22592,6 +22592,15 @@
             ],
             "codata:hasValue": [
                 {
+                    "@id": "constant:AtomicUnitOfCharge/1998"
+                },
+                {
+                    "@id": "constant:AtomicUnitOfCharge/2002"
+                },
+                {
+                    "@id": "constant:AtomicUnitOfCharge/2006"
+                },
+                {
                     "@id": "constant:AtomicUnitOfCharge/2010"
                 },
                 {
@@ -22670,6 +22679,348 @@
             "schema:value": [
                 {
                     "@value": "[e]"
+                }
+            ]
+        },
+        {
+            "@id": "constant:AtomicUnitOfCharge/1998",
+            "@type": [
+                "codata:ConstantValue"
+            ],
+            "dcterms:isVersionOf": [
+                {
+                    "@id": "constant:AtomicUnitOfCharge"
+                }
+            ],
+            "skos:prefLabel": [
+                {
+                    "@language": "en",
+                    "@value": "1998 Atomic Unit Of Charge"
+                }
+            ],
+            "codata:adjustmentRole": [
+                {
+                    "@value": "computed_derived"
+                }
+            ],
+            "codata:fitsFloat32": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:fitsFloat64": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:hasVersion": [
+                {
+                    "@id": "version:1998"
+                }
+            ],
+            "codata:isComputed": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:isExact": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:nistExponent": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": -19
+                }
+            ],
+            "codata:recommendedNumericType": [
+                {
+                    "@value": "float64"
+                }
+            ],
+            "codata:significantDigits": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": 10
+                }
+            ],
+            "codata:uncertainty": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "0.000000063e-19"
+                }
+            ],
+            "codata:uncertaintyDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000000000000063"
+                }
+            ],
+            "codata:uncertaintyFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 6.3e-27
+                }
+            ],
+            "codata:value": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "1.602176462e-19"
+                }
+            ],
+            "codata:valueDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000001602176462"
+                }
+            ],
+            "codata:valueFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.602176462e-19
+                }
+            ],
+            "codata:valueSource": [
+                {
+                    "@value": "nist"
+                }
+            ],
+            "codata:versionId": [
+                {
+                    "@value": "1998"
+                }
+            ]
+        },
+        {
+            "@id": "constant:AtomicUnitOfCharge/2002",
+            "@type": [
+                "codata:ConstantValue"
+            ],
+            "dcterms:isVersionOf": [
+                {
+                    "@id": "constant:AtomicUnitOfCharge"
+                }
+            ],
+            "skos:prefLabel": [
+                {
+                    "@language": "en",
+                    "@value": "2002 Atomic Unit Of Charge"
+                }
+            ],
+            "codata:adjustmentRole": [
+                {
+                    "@value": "computed_derived"
+                }
+            ],
+            "codata:fitsFloat32": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:fitsFloat64": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:hasVersion": [
+                {
+                    "@id": "version:2002"
+                }
+            ],
+            "codata:isComputed": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:isExact": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:nistExponent": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": -19
+                }
+            ],
+            "codata:recommendedNumericType": [
+                {
+                    "@value": "float64"
+                }
+            ],
+            "codata:significantDigits": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": 9
+                }
+            ],
+            "codata:uncertainty": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "0.00000014e-19"
+                }
+            ],
+            "codata:uncertaintyDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.000000000000000000000000014"
+                }
+            ],
+            "codata:uncertaintyFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.4e-26
+                }
+            ],
+            "codata:value": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "1.60217653e-19"
+                }
+            ],
+            "codata:valueDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.000000000000000000160217653"
+                }
+            ],
+            "codata:valueFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.60217653e-19
+                }
+            ],
+            "codata:valueSource": [
+                {
+                    "@value": "nist"
+                }
+            ],
+            "codata:versionId": [
+                {
+                    "@value": "2002"
+                }
+            ]
+        },
+        {
+            "@id": "constant:AtomicUnitOfCharge/2006",
+            "@type": [
+                "codata:ConstantValue"
+            ],
+            "dcterms:isVersionOf": [
+                {
+                    "@id": "constant:AtomicUnitOfCharge"
+                }
+            ],
+            "skos:prefLabel": [
+                {
+                    "@language": "en",
+                    "@value": "2006 Atomic Unit Of Charge"
+                }
+            ],
+            "codata:adjustmentRole": [
+                {
+                    "@value": "computed_derived"
+                }
+            ],
+            "codata:fitsFloat32": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:fitsFloat64": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:hasVersion": [
+                {
+                    "@id": "version:2006"
+                }
+            ],
+            "codata:isComputed": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:isExact": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:nistExponent": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": -19
+                }
+            ],
+            "codata:recommendedNumericType": [
+                {
+                    "@value": "float64"
+                }
+            ],
+            "codata:significantDigits": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": 10
+                }
+            ],
+            "codata:uncertainty": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "0.000000040e-19"
+                }
+            ],
+            "codata:uncertaintyDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000000000000040"
+                }
+            ],
+            "codata:uncertaintyFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 4e-27
+                }
+            ],
+            "codata:value": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "1.602176487e-19"
+                }
+            ],
+            "codata:valueDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000001602176487"
+                }
+            ],
+            "codata:valueFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.602176487e-19
+                }
+            ],
+            "codata:valueSource": [
+                {
+                    "@value": "nist"
+                }
+            ],
+            "codata:versionId": [
+                {
+                    "@value": "2006"
                 }
             ]
         },
@@ -105146,6 +105497,15 @@
             ],
             "codata:hasValue": [
                 {
+                    "@id": "constant:ElementaryCharge/1998"
+                },
+                {
+                    "@id": "constant:ElementaryCharge/2002"
+                },
+                {
+                    "@id": "constant:ElementaryCharge/2006"
+                },
+                {
                     "@id": "constant:ElementaryCharge/2010"
                 },
                 {
@@ -105219,6 +105579,348 @@
             "schema:value": [
                 {
                     "@value": "ElementaryCharge"
+                }
+            ]
+        },
+        {
+            "@id": "constant:ElementaryCharge/1998",
+            "@type": [
+                "codata:ConstantValue"
+            ],
+            "dcterms:isVersionOf": [
+                {
+                    "@id": "constant:ElementaryCharge"
+                }
+            ],
+            "skos:prefLabel": [
+                {
+                    "@language": "en",
+                    "@value": "1998 Elementary Charge"
+                }
+            ],
+            "codata:adjustmentRole": [
+                {
+                    "@value": "adjusted"
+                }
+            ],
+            "codata:fitsFloat32": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:fitsFloat64": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:hasVersion": [
+                {
+                    "@id": "version:1998"
+                }
+            ],
+            "codata:isComputed": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:isExact": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:nistExponent": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": -19
+                }
+            ],
+            "codata:recommendedNumericType": [
+                {
+                    "@value": "float64"
+                }
+            ],
+            "codata:significantDigits": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": 10
+                }
+            ],
+            "codata:uncertainty": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "0.000000063e-19"
+                }
+            ],
+            "codata:uncertaintyDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000000000000063"
+                }
+            ],
+            "codata:uncertaintyFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 6.3e-27
+                }
+            ],
+            "codata:value": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "1.602176462e-19"
+                }
+            ],
+            "codata:valueDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000001602176462"
+                }
+            ],
+            "codata:valueFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.602176462e-19
+                }
+            ],
+            "codata:valueSource": [
+                {
+                    "@value": "nist"
+                }
+            ],
+            "codata:versionId": [
+                {
+                    "@value": "1998"
+                }
+            ]
+        },
+        {
+            "@id": "constant:ElementaryCharge/2002",
+            "@type": [
+                "codata:ConstantValue"
+            ],
+            "dcterms:isVersionOf": [
+                {
+                    "@id": "constant:ElementaryCharge"
+                }
+            ],
+            "skos:prefLabel": [
+                {
+                    "@language": "en",
+                    "@value": "2002 Elementary Charge"
+                }
+            ],
+            "codata:adjustmentRole": [
+                {
+                    "@value": "adjusted"
+                }
+            ],
+            "codata:fitsFloat32": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:fitsFloat64": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:hasVersion": [
+                {
+                    "@id": "version:2002"
+                }
+            ],
+            "codata:isComputed": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:isExact": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:nistExponent": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": -19
+                }
+            ],
+            "codata:recommendedNumericType": [
+                {
+                    "@value": "float64"
+                }
+            ],
+            "codata:significantDigits": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": 9
+                }
+            ],
+            "codata:uncertainty": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "0.00000014e-19"
+                }
+            ],
+            "codata:uncertaintyDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.000000000000000000000000014"
+                }
+            ],
+            "codata:uncertaintyFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.4e-26
+                }
+            ],
+            "codata:value": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "1.60217653e-19"
+                }
+            ],
+            "codata:valueDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.000000000000000000160217653"
+                }
+            ],
+            "codata:valueFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.60217653e-19
+                }
+            ],
+            "codata:valueSource": [
+                {
+                    "@value": "nist"
+                }
+            ],
+            "codata:versionId": [
+                {
+                    "@value": "2002"
+                }
+            ]
+        },
+        {
+            "@id": "constant:ElementaryCharge/2006",
+            "@type": [
+                "codata:ConstantValue"
+            ],
+            "dcterms:isVersionOf": [
+                {
+                    "@id": "constant:ElementaryCharge"
+                }
+            ],
+            "skos:prefLabel": [
+                {
+                    "@language": "en",
+                    "@value": "2006 Elementary Charge"
+                }
+            ],
+            "codata:adjustmentRole": [
+                {
+                    "@value": "adjusted"
+                }
+            ],
+            "codata:fitsFloat32": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:fitsFloat64": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": true
+                }
+            ],
+            "codata:hasVersion": [
+                {
+                    "@id": "version:2006"
+                }
+            ],
+            "codata:isComputed": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:isExact": [
+                {
+                    "@type": "xsd:boolean",
+                    "@value": false
+                }
+            ],
+            "codata:nistExponent": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": -19
+                }
+            ],
+            "codata:recommendedNumericType": [
+                {
+                    "@value": "float64"
+                }
+            ],
+            "codata:significantDigits": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": 10
+                }
+            ],
+            "codata:uncertainty": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "0.000000040e-19"
+                }
+            ],
+            "codata:uncertaintyDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000000000000040"
+                }
+            ],
+            "codata:uncertaintyFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 4e-27
+                }
+            ],
+            "codata:value": [
+                {
+                    "@type": "xsd:string",
+                    "@value": "1.602176487e-19"
+                }
+            ],
+            "codata:valueDecimal": [
+                {
+                    "@type": "xsd:decimal",
+                    "@value": "0.0000000000000000001602176487"
+                }
+            ],
+            "codata:valueFloat": [
+                {
+                    "@type": "xsd:double",
+                    "@value": 1.602176487e-19
+                }
+            ],
+            "codata:valueSource": [
+                {
+                    "@value": "nist"
+                }
+            ],
+            "codata:versionId": [
+                {
+                    "@value": "2006"
                 }
             ]
         },

@@ -57,6 +57,80 @@ NIST_ASCII_ERRATA: dict[tuple[int, str], NistAsciiErratum] = {
     ),
 }
 
+
+@dataclass(frozen=True)
+class NistAsciiOmission:
+    """Published NIST constant omitted from a verbatim allascii_<year>.txt file."""
+
+    quantity: str
+    nist_value: str
+    nist_uncertainty: str | None
+    unit: str
+    issue: str
+    source: str
+
+
+# Pre-2010 NIST allascii_<year>.txt exports omitted elementary charge (e) and atomic unit of
+# charge (Ae), even though both were published in the accompanying PDF tables. They are
+# supplemented here deterministically during repackaging, guarded against duplicate insertion
+# if an upstream ASCII file already contains the quantity.
+NIST_ASCII_OMISSIONS: dict[int, tuple[NistAsciiOmission, ...]] = {
+    1998: (
+        NistAsciiOmission(
+            quantity="atomic unit of charge",
+            nist_value="1.602 176 462(63) e-19",
+            nist_uncertainty=None,
+            unit="C",
+            issue="https://github.com/codata/drum-constants/issues/24",
+            source="nist/1998/all_1998.pdf (p. 1) & nist/1998/nonsi_1998.pdf (p. 1)",
+        ),
+        NistAsciiOmission(
+            quantity="elementary charge",
+            nist_value="1.602 176 462(63) e-19",
+            nist_uncertainty=None,
+            unit="C",
+            issue="https://github.com/codata/drum-constants/issues/24",
+            source="nist/1998/all_1998.pdf (p. 1) & nist/1998/nonsi_1998.pdf (p. 1)",
+        ),
+    ),
+    2002: (
+        NistAsciiOmission(
+            quantity="atomic unit of charge",
+            nist_value="1.602 176 53(14) e-19",
+            nist_uncertainty=None,
+            unit="C",
+            issue="https://github.com/codata/drum-constants/issues/24",
+            source="nist/2002/all_2002.pdf (p. 1) & nist/2002/nonsi_2002.pdf (p. 1)",
+        ),
+        NistAsciiOmission(
+            quantity="elementary charge",
+            nist_value="1.602 176 53(14) e-19",
+            nist_uncertainty=None,
+            unit="C",
+            issue="https://github.com/codata/drum-constants/issues/24",
+            source="nist/2002/all_2002.pdf (p. 1) & nist/2002/nonsi_2002.pdf (p. 1)",
+        ),
+    ),
+    2006: (
+        NistAsciiOmission(
+            quantity="atomic unit of charge",
+            nist_value="1.602 176 487(40) e-19",
+            nist_uncertainty=None,
+            unit="C",
+            issue="https://github.com/codata/drum-constants/issues/24",
+            source="nist/2006/all_2006.pdf (p. 1) & nist/2006/nonsi_2006.pdf (p. 1)",
+        ),
+        NistAsciiOmission(
+            quantity="elementary charge",
+            nist_value="1.602 176 487(40) e-19",
+            nist_uncertainty=None,
+            unit="C",
+            issue="https://github.com/codata/drum-constants/issues/24",
+            source="nist/2006/all_2006.pdf (p. 1) & nist/2006/nonsi_2006.pdf (p. 1)",
+        ),
+    ),
+}
+
 @dataclass
 class PhysicalConstant:
     """
@@ -351,6 +425,31 @@ def read_allascii_file(filename: str, year: int) -> list[PhysicalConstant]:
                     unit=unit,
                 )
             )
+
+    present_quantities = {c.quantity for c in constants}
+    for omission in NIST_ASCII_OMISSIONS.get(year, ()):
+        if omission.quantity in present_quantities:
+            logging.info(
+                f"Skipping NIST ASCII omission patch for {year} {omission.quantity!r}: already present in file"
+            )
+            continue
+        logging.warning(
+            f"Supplementing NIST ASCII omission for {year} {omission.quantity!r}: "
+            f"{omission.nist_value!r} from {omission.source} ({omission.issue})"
+        )
+        patched = PhysicalConstant(
+            year=year,
+            quantity=omission.quantity,
+            nist_value=omission.nist_value,
+            nist_uncertainty=omission.nist_uncertainty,
+            unit=omission.unit,
+        )
+        insert_idx = next(
+            (i for i, existing in enumerate(constants) if existing.quantity.lower() > omission.quantity.lower()),
+            len(constants),
+        )
+        constants.insert(insert_idx, patched)
+        present_quantities.add(omission.quantity)
 
     return constants
 

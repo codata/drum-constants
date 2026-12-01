@@ -60,7 +60,7 @@ When NIST tabulates post-2019 `computed_exact` constants such as `ReducedPlanckC
 
 NIST ASCII tables write units as space-separated tokens with caret exponents (`J Hz^-1`, `m^3 kg^-1 s^-2`). Converting these reliably into **UCUM** codes and **BIPM SI Digital Framework** URIs requires an explicit curated mapping table (`data/units.yaml`), covered in Chapter 12.
 
-## 6. Upstream NIST ASCII Errata
+## 6. Upstream NIST ASCII Errata & Omissions
 
 Because archived `nist/<year>/allascii_<year>.txt` files are kept verbatim for provenance, Layer 3's `EXCESSIVE_VALUE_CHANGE` QA check (Chapter 13) surfaced a $10^{12}$ jump in `ElectromagneticPermeabilityOfVacuum` ($\mu_0$, `magnetic constant`) between `1998` and `2002`:
 
@@ -68,3 +68,5 @@ Because archived `nist/<year>/allascii_<year>.txt` files are kept verbatim for p
 - **Authoritative 1998 sources** — both `nist/1998/all_1998.pdf` and Mohr & Taylor (2000), *Rev. Mod. Phys.* **72**, Table XXIV, p. 448 — confirm the exact value $\mu_0 = 4\pi \times 10^{-7} = 12.566\,370\,614\dots \times 10^{-7}\text{ N A}^{-2}$.
 
 Rather than editing the archived ASCII source file, `nist/repackage.py` maintains an explicit `NIST_ASCII_ERRATA` registry that matches the exact raw string and substitutes `12.566 370 614... e-7` (`12.566370614e-7`, `nist_exponent: -7`, matching `nist/1998/all_1998.pdf`, Mohr & Taylor 2000, and 2002–2014) during repackaging (documented in [Issue #23](https://github.com/codata/drum-constants/issues/23)).
+
+Similarly, NIST's pre-2010 `allascii_<year>.txt` exports (`1998`, `2002`, and `2006`) omitted both `ElementaryCharge` ($e$) and `AtomicUnitOfCharge` ($A_{\text{e}}$), even though both values were published in `nist/<year>/all_<year>.pdf` (p. 1) and `nist/<year>/nonsi_<year>.pdf` (p. 1). `NIST_ASCII_OMISSIONS` in `nist/repackage.py` supplements those six entries deterministically during repackaging so the full 1998–2022 time series and formula dependencies remain intact ([Issue #24](https://github.com/codata/drum-constants/issues/24)).

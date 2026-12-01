@@ -1678,6 +1678,33 @@
       is_exact: false
       is_truncated: false
       adjustment_role: computed_derived
+    - version: "2006"
+      name: atomic unit of charge
+      value: "1.602176487e-19"
+      uncertainty: "0.000000040e-19"
+      nist_exponent: -19
+      units: C
+      is_exact: false
+      is_truncated: false
+      adjustment_role: computed_derived
+    - version: "2002"
+      name: atomic unit of charge
+      value: "1.60217653e-19"
+      uncertainty: "0.00000014e-19"
+      nist_exponent: -19
+      units: C
+      is_exact: false
+      is_truncated: false
+      adjustment_role: computed_derived
+    - version: "1998"
+      name: atomic unit of charge
+      value: "1.602176462e-19"
+      uncertainty: "0.000000063e-19"
+      nist_exponent: -19
+      units: C
+      is_exact: false
+      is_truncated: false
+      adjustment_role: computed_derived
 - id: AtomicUnitOfChargeDensity
   quantity_id: AtomicUnitOfChargeDensity
   unit_id: C_m-3
@@ -8382,6 +8409,33 @@
       name: elementary charge
       value: "1.602176565e-19"
       uncertainty: "0.000000035e-19"
+      nist_exponent: -19
+      units: C
+      is_exact: false
+      is_truncated: false
+      adjustment_role: adjusted
+    - version: "2006"
+      name: elementary charge
+      value: "1.602176487e-19"
+      uncertainty: "0.000000040e-19"
+      nist_exponent: -19
+      units: C
+      is_exact: false
+      is_truncated: false
+      adjustment_role: adjusted
+    - version: "2002"
+      name: elementary charge
+      value: "1.60217653e-19"
+      uncertainty: "0.00000014e-19"
+      nist_exponent: -19
+      units: C
+      is_exact: false
+      is_truncated: false
+      adjustment_role: adjusted
+    - version: "1998"
+      name: elementary charge
+      value: "1.602176462e-19"
+      uncertainty: "0.000000063e-19"
       nist_exponent: -19
       units: C
       is_exact: false

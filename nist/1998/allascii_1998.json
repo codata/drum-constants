@@ -316,6 +316,21 @@
   },
   {
     "year": 1998,
+    "quantity": "atomic unit of charge",
+    "nist_value": "1.602 176 462 e-19",
+    "nist_uncertainty": "0.000 000 063 e-19",
+    "unit": "C",
+    "nist_id": "Ae",
+    "exponent": "e-19",
+    "is_exact": false,
+    "is_truncated": false,
+    "str_value": "1.602176462e-19",
+    "str_uncertainty": "0.000000063e-19",
+    "numeric_value": 1.602176462e-19,
+    "numeric_uncertainty": 6.3e-27
+  },
+  {
+    "year": 1998,
     "quantity": "atomic unit of charge density",
     "nist_value": "1.081 202 285 e12",
     "nist_uncertainty": "0.000 000 043 e12",
@@ -1588,6 +1603,21 @@
     "str_uncertainty": "0.00047e-4",
     "numeric_value": 0.000287555,
     "numeric_uncertainty": 4.7e-08
+  },
+  {
+    "year": 1998,
+    "quantity": "elementary charge",
+    "nist_value": "1.602 176 462 e-19",
+    "nist_uncertainty": "0.000 000 063 e-19",
+    "unit": "C",
+    "nist_id": "e",
+    "exponent": "e-19",
+    "is_exact": false,
+    "is_truncated": false,
+    "str_value": "1.602176462e-19",
+    "str_uncertainty": "0.000000063e-19",
+    "numeric_value": 1.602176462e-19,
+    "numeric_uncertainty": 6.3e-27
   },
   {
     "year": 1998,
