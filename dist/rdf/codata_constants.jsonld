@@ -72903,25 +72903,25 @@
             "codata:significantDigits": [
                 {
                     "@type": "xsd:integer",
-                    "@value": 16
+                    "@value": 11
                 }
             ],
             "codata:value": [
                 {
                     "@type": "xsd:string",
-                    "@value": "12.56637061435917e-7"
+                    "@value": "12.566370614e-7"
                 }
             ],
             "codata:valueDecimal": [
                 {
                     "@type": "xsd:decimal",
-                    "@value": "0.000001256637061435917"
+                    "@value": "0.0000012566370614"
                 }
             ],
             "codata:valueFloat": [
                 {
                     "@type": "xsd:double",
-                    "@value": 1.256637061435917e-06
+                    "@value": 1.2566370614e-06
                 }
             ],
             "codata:valueSource": [

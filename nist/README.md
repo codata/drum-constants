@@ -47,5 +47,5 @@ To preserve source provenance, archived `nist/<year>/allascii_<year>.txt` files 
 
 - **1998 `magnetic constant` (`mu0` / `ElectromagneticPermeabilityOfVacuum`)** ([Issue #23](https://github.com/codata/drum-constants/issues/23)):
   - **Raw `nist/1998/allascii_1998.txt` (line 181)**: `1 256 637.061 435 917...` (`N A^{-2}`) — omits the exponent, making the value $10^{12}$ times too large relative to $\mu_0 = 4\pi \times 10^{-7}\text{ N A}^{-2}$.
-  - **Patched value**: `12.566 370 614 359 17... e-7` (`str_value: "12.56637061435917e-7"`, `exponent: "e-7"`, `is_exact: true`, `is_truncated: true`), matching the `e-7` notation used in 2002–2014.
+  - **Patched value**: `12.566 370 614... e-7` (`str_value: "12.566370614e-7"`, `exponent: "e-7"`, `is_exact: true`, `is_truncated: true`), matching `nist/1998/all_1998.pdf`, Mohr & Taylor (2000), and the `e-7` notation used in 2002–2014.
   - **Verification**: Confirmed against `nist/1998/all_1998.pdf` and the peer-reviewed CODATA 1998 publication (Mohr & Taylor, 2000, *Rev. Mod. Phys.* **72**, Table XXIV, p. 448: `12.566 370 614... × 10^-7`).

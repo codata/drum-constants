@@ -2552,16 +2552,16 @@
   {
     "year": 1998,
     "quantity": "magnetic constant",
-    "nist_value": "12.566 370 614 359 17 e-7",
+    "nist_value": "12.566 370 614 e-7",
     "nist_uncertainty": null,
     "unit": "N A^{-2}",
     "nist_id": "mu0",
     "exponent": "e-7",
     "is_exact": true,
     "is_truncated": true,
-    "str_value": "12.56637061435917e-7",
+    "str_value": "12.566370614e-7",
     "str_uncertainty": null,
-    "numeric_value": 1.256637061435917e-06,
+    "numeric_value": 1.2566370614e-06,
     "numeric_uncertainty": null
   },
   {

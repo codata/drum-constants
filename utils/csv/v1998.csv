@@ -169,7 +169,7 @@ kilogram-kelvin relationship,6.509651e39,K,kgk,6.509651e39,nist,6.509651e+39,0.0
 lattice parameter of silicon,543.102088e-12,m,asil,543.102088e-12,nist,5.43102088e-10,0.000016e-12,1.6e-17,False,False,False,-12,9,False,True,float64,computed_derived,True
 lattice spacing of Si (220),192.0155845e-12,m,d220sil,192.0155845e-12,nist,1.920155845e-10,0.0000056e-12,5.6e-18,False,False,False,-12,10,False,True,float64,adjusted,False
 "Loschmidt constant (273.15 K, 101.325 kPa)",2.6867775e25,m^-3,n0std,2.6867775e25,nist,2.6867775e+25,0.0000047e25,4.7e+19,False,False,False,25,8,False,True,float64,computed_derived,True
-magnetic constant,12.56637061435917e-7,N A^-2,mu0,12.56637061435917e-7,nist,1.256637061435917e-06,(exact),,True,True,True,-7,16,False,False,decimal,defining,False
+magnetic constant,12.566370614e-7,N A^-2,mu0,12.566370614e-7,nist,1.2566370614e-06,(exact),,True,True,True,-7,11,False,False,decimal,defining,False
 magnetic flux quantum,2.067833636e-15,Wb,flxquhs2e,2.067833636e-15,nist,2.067833636e-15,0.000000081e-15,8.1e-23,False,False,False,-15,10,False,True,float64,computed_derived,True
 Mo x unit,1.00209959e-13,m,xumokalph1,1.00209959e-13,nist,1.00209959e-13,0.00000053e-13,5.3e-20,False,False,False,-13,9,False,True,float64,adjusted,False
 molar gas constant,8.314472,J mol^-1 K^-1,r,8.314472,nist,8.314472,0.000015,1.5e-05,False,False,False,,7,True,True,float32,computed_derived,True

@@ -5861,7 +5861,7 @@
       adjustment_role: defining
     - version: "1998"
       name: magnetic constant
-      value: "12.56637061435917e-7"
+      value: "12.566370614e-7"
       nist_exponent: -7
       units: N A^-2
       is_exact: true

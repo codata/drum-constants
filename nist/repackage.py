@@ -47,7 +47,7 @@ class NistAsciiErratum:
 NIST_ASCII_ERRATA: dict[tuple[int, str], NistAsciiErratum] = {
     (1998, "magnetic constant"): NistAsciiErratum(
         expected_raw_value="1 256 637.061 435 917...",
-        patched_value="12.566 370 614 359 17... e-7",
+        patched_value="12.566 370 614... e-7",
         issue="https://github.com/codata/drum-constants/issues/23",
         reason=(
             "nist/1998/allascii_1998.txt (line 181) omits the exponent, making the printed "

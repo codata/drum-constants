@@ -322,7 +322,7 @@ def test_nist_1998_mu0_erratum_patch():
 
     parsed = read_allascii_file(str(ascii_1998), 1998)
     mu0_nist = next(c for c in parsed if c.quantity == "magnetic constant")
-    assert mu0_nist.str_value == "12.56637061435917e-7"
+    assert mu0_nist.str_value == "12.566370614e-7"
     assert mu0_nist.exponent == "e-7"
     assert mu0_nist.is_exact is True
     assert mu0_nist.is_truncated is True
@@ -331,7 +331,7 @@ def test_nist_1998_mu0_erratum_patch():
     mu0_yaml = next(c for c in dataset.constants if c.id == "ElectromagneticPermeabilityOfVacuum")
     val_1998 = mu0_yaml.value_for_version("1998")
     assert val_1998 is not None
-    assert val_1998.value == "12.56637061435917e-7"
+    assert val_1998.value == "12.566370614e-7"
     assert val_1998.nist_exponent == -7
 
 
