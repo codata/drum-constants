@@ -29,6 +29,34 @@ from functools import cache
 ALL_VERSIONS = [1998,2002,2006,2010,2014,2018,2022]
 script_dir = os.path.dirname(os.path.abspath(__file__))
 
+
+@dataclass(frozen=True)
+class NistAsciiErratum:
+    """Confirmed upstream typo in a verbatim NIST allascii_<year>.txt file."""
+
+    expected_raw_value: str
+    patched_value: str
+    issue: str
+    reason: str
+
+
+# Archived NIST ASCII files (nist/<year>/allascii_<year>.txt) are preserved verbatim for
+# provenance. Confirmed upstream typographical errors are patched deterministically here
+# during repackaging, guarded by exact-match checks on the raw ASCII string so an eventual
+# upstream correction is never overwritten.
+NIST_ASCII_ERRATA: dict[tuple[int, str], NistAsciiErratum] = {
+    (1998, "magnetic constant"): NistAsciiErratum(
+        expected_raw_value="1 256 637.061 435 917...",
+        patched_value="12.566 370 614 359 17... e-7",
+        issue="https://github.com/codata/drum-constants/issues/23",
+        reason=(
+            "nist/1998/allascii_1998.txt (line 181) omits the exponent, making the printed "
+            "value 10^12 times too large relative to mu_0 = 4*pi*10^-7 N A^-2. Confirmed against "
+            "nist/1998/all_1998.pdf and Mohr & Taylor (2000), Rev. Mod. Phys. 72, Table XXIV, p. 448."
+        ),
+    ),
+}
+
 @dataclass
 class PhysicalConstant:
     """
@@ -288,24 +316,41 @@ def read_allascii_file(filename: str, year: int) -> list[PhysicalConstant]:
         # Process the rest of the file
         for line in file:
             if year >= 2010:
-                constant = PhysicalConstant(
-                    year=year,
-                    quantity=line[0:60].strip(),
-                    nist_value=line[60:85].strip(),
-                    nist_uncertainty=line[85:110].strip(),
-                    unit=line[110:].strip()
-                )
+                quantity = line[0:60].strip()
+                raw_value = line[60:85].strip()
+                nist_uncertainty = line[85:110].strip()
+                unit = line[110:].strip()
             else:
                 # prior to 2010, the uncertainly is blended in the value
                 # and the column positions are different
-                constant = PhysicalConstant(
+                quantity = line[0:62].strip()
+                raw_value = line[62:96].strip()
+                nist_uncertainty = None
+                unit = line[96:].strip()
+
+            erratum = NIST_ASCII_ERRATA.get((year, quantity))
+            if erratum is not None:
+                if raw_value == erratum.expected_raw_value:
+                    logging.warning(
+                        f"Applying NIST ASCII erratum for {year} {quantity!r}: "
+                        f"{raw_value!r} -> {erratum.patched_value!r} ({erratum.issue})"
+                    )
+                    raw_value = erratum.patched_value
+                else:
+                    logging.info(
+                        f"Skipping NIST ASCII erratum for {year} {quantity!r}: "
+                        f"raw value {raw_value!r} differs from expected {erratum.expected_raw_value!r}"
+                    )
+
+            constants.append(
+                PhysicalConstant(
                     year=year,
-                    quantity=line[0:62].strip(),
-                    nist_value=line[62:96].strip(),
-                    nist_uncertainty=None,
-                    unit=line[96:].strip()
+                    quantity=quantity,
+                    nist_value=raw_value,
+                    nist_uncertainty=nist_uncertainty,
+                    unit=unit,
                 )
-            constants.append(constant)
+            )
 
     return constants
 

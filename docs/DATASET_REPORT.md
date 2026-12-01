@@ -1,6 +1,6 @@
 # CODATA DRUM Constants — Dataset & Validation Report
 
-> **Validation Status**: ⚠️ PASS WITH WARNINGS (0 errors, 9 warnings)  
+> **Validation Status**: ⚠️ PASS WITH WARNINGS (0 errors, 8 warnings)  
 > **Latest CODATA Release**: `2022`  
 > **Schema Version**: `0.4.1`
 
@@ -21,7 +21,7 @@
 | Computed-Exact Upgrades (`value_source=computed`) | 124 (62 in `2022`) |
 | Terminating Exact Rationals Recovered | 20 (10 in `2022`) |
 | Validation Errors | 0 |
-| Validation Warnings | 9 |
+| Validation Warnings | 8 |
 
 ## 2. CODATA Release Coverage Matrix
 
@@ -255,7 +255,7 @@ All **380 / 380** formula evaluations across exact (`evaluate_exact_dag`) and de
 
 - **Layer 1 (Schema & Precision)**: 0 issues
 - **Layer 2 (Referential Integrity & Topology)**: 8 issues
-- **Layer 3 (Domain, Labels & SI Hygiene)**: 1 issues
+- **Layer 3 (Domain, Labels & SI Hygiene)**: 0 issues
 - **Layer 4 (NIST Cross-Check & Identities)**: 0 issues
 
 | Layer | Severity | Entity | Code | Message |
@@ -268,7 +268,6 @@ All **380 / 380** formula evaluations across exact (`evaluate_exact_dag`) and de
 | L2 | ⚠️ WARNING | `Concept:Meter` | `ORPHAN_CONCEPT` | Concept is neither a Quantity nor linked in concept relationships |
 | L2 | ⚠️ WARNING | `Concept:RmsCharge` | `ORPHAN_CONCEPT` | Concept is neither a Quantity nor linked in concept relationships |
 | L2 | ⚠️ WARNING | `Concept:ShieldingDifference` | `ORPHAN_CONCEPT` | Concept is neither a Quantity nor linked in concept relationships |
-| L3 | ⚠️ WARNING | `Constant:ElectromagneticPermeabilityOfVacuum` | `EXCESSIVE_VALUE_CHANGE` | ElectromagneticPermeabilityOfVacuum changed by 100.00% between 1998 (1256637.061435917) and 2002 (0.0000012566370614) (threshold 5.0%) |
 
 ## 9. Primary Bibliographic References
 

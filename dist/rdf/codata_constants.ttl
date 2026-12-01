@@ -12129,11 +12129,12 @@ concept:ZBoson a codata:Concept ;
     codata:isExact true ;
     codata:isNistTruncated true ;
     codata:isTruncated true ;
+    codata:nistExponent -7 ;
     codata:recommendedNumericType "decimal" ;
     codata:significantDigits 16 ;
-    codata:value "1256637.061435917"^^xsd:string ;
-    codata:valueDecimal 1256637.061435917 ;
-    codata:valueFloat 1256637.061435917e0 ;
+    codata:value "12.56637061435917e-7"^^xsd:string ;
+    codata:valueDecimal 0.000001256637061435917 ;
+    codata:valueFloat 1.256637061435917e-06 ;
     codata:valueSource "nist" ;
     codata:versionId "1998" .
 

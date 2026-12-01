@@ -72889,6 +72889,12 @@
                     "@value": true
                 }
             ],
+            "codata:nistExponent": [
+                {
+                    "@type": "xsd:integer",
+                    "@value": -7
+                }
+            ],
             "codata:recommendedNumericType": [
                 {
                     "@value": "decimal"
@@ -72903,19 +72909,19 @@
             "codata:value": [
                 {
                     "@type": "xsd:string",
-                    "@value": "1256637.061435917"
+                    "@value": "12.56637061435917e-7"
                 }
             ],
             "codata:valueDecimal": [
                 {
                     "@type": "xsd:decimal",
-                    "@value": "1256637.061435917"
+                    "@value": "0.000001256637061435917"
                 }
             ],
             "codata:valueFloat": [
                 {
                     "@type": "xsd:double",
-                    "@value": 1256637.061435917
+                    "@value": 1.256637061435917e-06
                 }
             ],
             "codata:valueSource": [

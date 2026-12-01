@@ -12,6 +12,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+from nist.repackage import read_allascii_file
 from utils.dataset import DATA_DIR, ROOT_DIR, export_csv, export_json, load_dataset, save_dataset
 from utils.editor import create_app
 from utils.formulas import (
@@ -299,9 +300,8 @@ def test_excessive_version_value_change_warning():
     dataset = load_dataset(DATA_DIR)
     report = validate_dataset(dataset, skip_nist=True)
     excessive = [d for d in report.diagnostics if d.code == "EXCESSIVE_VALUE_CHANGE"]
-    # Real dataset flags the 1998 mu0 NIST typo, but not ProtonRmsChargeRadius (3.85%).
-    assert any(d.entity_id == "ElectromagneticPermeabilityOfVacuum" and d.severity == "warning" for d in excessive)
-    assert not any(d.entity_id == "ProtonRmsChargeRadius" for d in excessive)
+    # With the 1998 mu0 NIST erratum patched, no real constant exceeds 5% (ProtonRmsChargeRadius is 3.85%).
+    assert not excessive
 
     mutated = dataset.model_copy(deep=True)
     bohr = next(c for c in mutated.constants if c.id == "BohrRadius")
@@ -313,6 +313,26 @@ def test_excessive_version_value_change_warning():
         d.code == "EXCESSIVE_VALUE_CHANGE" and d.entity_id == "BohrRadius" and d.severity == "warning"
         for d in rep_mut.diagnostics
     )
+
+
+def test_nist_1998_mu0_erratum_patch():
+    """Verify the 1998 mu0 NIST ASCII typo is preserved verbatim in txt and patched during repackaging."""
+    ascii_1998 = ROOT_DIR / "nist" / "1998" / "allascii_1998.txt"
+    assert "1 256 637.061 435 917..." in ascii_1998.read_text(encoding="utf-8")
+
+    parsed = read_allascii_file(str(ascii_1998), 1998)
+    mu0_nist = next(c for c in parsed if c.quantity == "magnetic constant")
+    assert mu0_nist.str_value == "12.56637061435917e-7"
+    assert mu0_nist.exponent == "e-7"
+    assert mu0_nist.is_exact is True
+    assert mu0_nist.is_truncated is True
+
+    dataset = load_dataset(DATA_DIR)
+    mu0_yaml = next(c for c in dataset.constants if c.id == "ElectromagneticPermeabilityOfVacuum")
+    val_1998 = mu0_yaml.value_for_version("1998")
+    assert val_1998 is not None
+    assert val_1998.value == "12.56637061435917e-7"
+    assert val_1998.nist_exponent == -7
 
 
 def test_computable_precision_and_ieee754_sufficiency():
