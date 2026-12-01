@@ -53799,53 +53799,53 @@ unit:A a codata:Unit ;
     ucum:ucum "A" .
 
 <https://w3id.org/codata/units/A#QUDT> a schema:PropertyValue ;
-    schema:identifier "A" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/A> .
+    schema:url <http://qudt.org/vocab/unit/A> ;
+    schema:value "A" .
 
 <https://w3id.org/codata/units/A#SI> a schema:PropertyValue ;
-    schema:identifier "ampere" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:ampere .
+    schema:url si-unit:ampere ;
+    schema:value "ampere" .
 
 <https://w3id.org/codata/units/A#UCUM> a schema:PropertyValue ;
-    schema:identifier "A" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:A .
+    schema:url ucum:A ;
+    schema:value "A" .
 
 unit:AXC a codata:Unit ;
     skos:prefLabel "ampere-90"@en ;
     schema:identifier "AXC" .
 
 <https://w3id.org/codata/units/A_J-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "A-PER-J" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/A-PER-J> .
+    schema:url <http://qudt.org/vocab/unit/A-PER-J> ;
+    schema:value "A-PER-J" .
 
 <https://w3id.org/codata/units/A_J-1#SI> a schema:PropertyValue ;
-    schema:identifier "ampere.joule-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:ampere.joule-1 .
+    schema:url si-unit:ampere.joule-1 ;
+    schema:value "ampere.joule-1" .
 
 <https://w3id.org/codata/units/A_J-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "A.J-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:A.J-1 .
+    schema:url ucum:A.J-1 ;
+    schema:value "A.J-1" .
 
 <https://w3id.org/codata/units/C#QUDT> a schema:PropertyValue ;
-    schema:identifier "C" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C> .
+    schema:url <http://qudt.org/vocab/unit/C> ;
+    schema:value "C" .
 
 <https://w3id.org/codata/units/C#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb .
+    schema:url si-unit:coulomb ;
+    schema:value "coulomb" .
 
 <https://w3id.org/codata/units/C#UCUM> a schema:PropertyValue ;
-    schema:identifier "C" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C .
+    schema:url ucum:C ;
+    schema:value "C" .
 
 unit:C2_m2_J-1 a codata:Unit ;
     skos:prefLabel "coulomb2 metre2 joule-1"@en ;
@@ -53857,19 +53857,19 @@ unit:C2_m2_J-1 a codata:Unit ;
     ucum:ucum "C2.m2.J-1" .
 
 <https://w3id.org/codata/units/C2_m2_J-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "C2-M2-PER-J" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C2-M2-PER-J> .
+    schema:url <http://qudt.org/vocab/unit/C2-M2-PER-J> ;
+    schema:value "C2-M2-PER-J" .
 
 <https://w3id.org/codata/units/C2_m2_J-1#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb2.metre2.joule-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb2.metre2.joule-1 .
+    schema:url si-unit:coulomb2.metre2.joule-1 ;
+    schema:value "coulomb2.metre2.joule-1" .
 
 <https://w3id.org/codata/units/C2_m2_J-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "C2.m2.J-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C2.m2.J-1 .
+    schema:url ucum:C2.m2.J-1 ;
+    schema:value "C2.m2.J-1" .
 
 unit:C3_m3_J-2 a codata:Unit ;
     skos:prefLabel "coulomb3 metre3 joule-2"@en ;
@@ -53881,19 +53881,19 @@ unit:C3_m3_J-2 a codata:Unit ;
     ucum:ucum "C3.m3.J-2" .
 
 <https://w3id.org/codata/units/C3_m3_J-2#QUDT> a schema:PropertyValue ;
-    schema:identifier "C3-M-PER-J2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C3-M-PER-J2> .
+    schema:url <http://qudt.org/vocab/unit/C3-M-PER-J2> ;
+    schema:value "C3-M-PER-J2" .
 
 <https://w3id.org/codata/units/C3_m3_J-2#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb3.metre3.joule-2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb3.metre3.joule-2 .
+    schema:url si-unit:coulomb3.metre3.joule-2 ;
+    schema:value "coulomb3.metre3.joule-2" .
 
 <https://w3id.org/codata/units/C3_m3_J-2#UCUM> a schema:PropertyValue ;
-    schema:identifier "C3.m3.J-2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C3.m3.J-2 .
+    schema:url ucum:C3.m3.J-2 ;
+    schema:value "C3.m3.J-2" .
 
 unit:C4_m4_J-3 a codata:Unit ;
     skos:prefLabel "coulomb4 metre4 joule-3"@en ;
@@ -53905,19 +53905,19 @@ unit:C4_m4_J-3 a codata:Unit ;
     ucum:ucum "C4.m4.J-3" .
 
 <https://w3id.org/codata/units/C4_m4_J-3#QUDT> a schema:PropertyValue ;
-    schema:identifier "C4-M4-PER-J3" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C4-M4-PER-J3> .
+    schema:url <http://qudt.org/vocab/unit/C4-M4-PER-J3> ;
+    schema:value "C4-M4-PER-J3" .
 
 <https://w3id.org/codata/units/C4_m4_J-3#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb4.metre4.joule-3" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb4.metre4.joule-3 .
+    schema:url si-unit:coulomb4.metre4.joule-3 ;
+    schema:value "coulomb4.metre4.joule-3" .
 
 <https://w3id.org/codata/units/C4_m4_J-3#UCUM> a schema:PropertyValue ;
-    schema:identifier "C4.m4.J-3" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C4.m4.J-3 .
+    schema:url ucum:C4.m4.J-3 ;
+    schema:value "C4.m4.J-3" .
 
 unit:CXC a codata:Unit ;
     skos:prefLabel "coulomb-90"@en ;
@@ -53928,19 +53928,19 @@ unit:CXC_mol-1 a codata:Unit ;
     schema:identifier "CXC_mol-1" .
 
 <https://w3id.org/codata/units/C_kg-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "C-PER-KiloGM" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C-PER-KiloGM> .
+    schema:url <http://qudt.org/vocab/unit/C-PER-KiloGM> ;
+    schema:value "C-PER-KiloGM" .
 
 <https://w3id.org/codata/units/C_kg-1#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb.kilogram-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb.kilogram-1 .
+    schema:url si-unit:coulomb.kilogram-1 ;
+    schema:value "coulomb.kilogram-1" .
 
 <https://w3id.org/codata/units/C_kg-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "C.kg-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C.kg-1 .
+    schema:url ucum:C.kg-1 ;
+    schema:value "C.kg-1" .
 
 unit:C_m a codata:Unit ;
     skos:prefLabel "coulomb metre"@en ;
@@ -53952,19 +53952,19 @@ unit:C_m a codata:Unit ;
     ucum:ucum "C.m" .
 
 <https://w3id.org/codata/units/C_m#QUDT> a schema:PropertyValue ;
-    schema:identifier "C-M" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C-M> .
+    schema:url <http://qudt.org/vocab/unit/C-M> ;
+    schema:value "C-M" .
 
 <https://w3id.org/codata/units/C_m#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb.metre" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb.metre .
+    schema:url si-unit:coulomb.metre ;
+    schema:value "coulomb.metre" .
 
 <https://w3id.org/codata/units/C_m#UCUM> a schema:PropertyValue ;
-    schema:identifier "C.m" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C.m .
+    schema:url ucum:C.m ;
+    schema:value "C.m" .
 
 unit:C_m-3 a codata:Unit ;
     skos:prefLabel "coulomb metre-3"@en ;
@@ -53976,19 +53976,19 @@ unit:C_m-3 a codata:Unit ;
     ucum:ucum "C.m-3" .
 
 <https://w3id.org/codata/units/C_m-3#QUDT> a schema:PropertyValue ;
-    schema:identifier "C-PER-M3" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C-PER-M3> .
+    schema:url <http://qudt.org/vocab/unit/C-PER-M3> ;
+    schema:value "C-PER-M3" .
 
 <https://w3id.org/codata/units/C_m-3#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb.metre-3" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb.metre-3 .
+    schema:url si-unit:coulomb.metre-3 ;
+    schema:value "coulomb.metre-3" .
 
 <https://w3id.org/codata/units/C_m-3#UCUM> a schema:PropertyValue ;
-    schema:identifier "C.m-3" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C.m-3 .
+    schema:url ucum:C.m-3 ;
+    schema:value "C.m-3" .
 
 unit:C_m2 a codata:Unit ;
     skos:prefLabel "coulomb metre2"@en ;
@@ -54000,19 +54000,19 @@ unit:C_m2 a codata:Unit ;
     ucum:ucum "C.m2" .
 
 <https://w3id.org/codata/units/C_m2#QUDT> a schema:PropertyValue ;
-    schema:identifier "C-M2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C-M2> .
+    schema:url <http://qudt.org/vocab/unit/C-M2> ;
+    schema:value "C-M2" .
 
 <https://w3id.org/codata/units/C_m2#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb.metre2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb.metre2 .
+    schema:url si-unit:coulomb.metre2 ;
+    schema:value "coulomb.metre2" .
 
 <https://w3id.org/codata/units/C_m2#UCUM> a schema:PropertyValue ;
-    schema:identifier "C.m2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C.m2 .
+    schema:url ucum:C.m2 ;
+    schema:value "C.m2" .
 
 unit:C_mol-1 a codata:Unit ;
     skos:prefLabel "coulomb mole-1"@en ;
@@ -54024,68 +54024,68 @@ unit:C_mol-1 a codata:Unit ;
     ucum:ucum "C.mol-1" .
 
 <https://w3id.org/codata/units/C_mol-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "C-PER-MOL" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/C-PER-MOL> .
+    schema:url <http://qudt.org/vocab/unit/C-PER-MOL> ;
+    schema:value "C-PER-MOL" .
 
 <https://w3id.org/codata/units/C_mol-1#SI> a schema:PropertyValue ;
-    schema:identifier "coulomb.mole-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:coulomb.mole-1 .
+    schema:url si-unit:coulomb.mole-1 ;
+    schema:value "coulomb.mole-1" .
 
 <https://w3id.org/codata/units/C_mol-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "C.mol-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:C.mol-1 .
+    schema:url ucum:C.mol-1 ;
+    schema:value "C.mol-1" .
 
 <https://w3id.org/codata/units/E_h#QUDT> a schema:PropertyValue ;
-    schema:identifier "E_h" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/E_h> .
+    schema:url <http://qudt.org/vocab/unit/E_h> ;
+    schema:value "E_h" .
 
 <https://w3id.org/codata/units/E_h#SI> a schema:PropertyValue ;
-    schema:identifier "joule" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule .
+    schema:url si-unit:joule ;
+    schema:value "joule" .
 
 <https://w3id.org/codata/units/E_h#UCUM> a schema:PropertyValue ;
-    schema:identifier "J" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J .
+    schema:url ucum:J ;
+    schema:value "J" .
 
 <https://w3id.org/codata/units/F#QUDT> a schema:PropertyValue ;
-    schema:identifier "FARAD" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/FARAD> .
+    schema:url <http://qudt.org/vocab/unit/FARAD> ;
+    schema:value "FARAD" .
 
 <https://w3id.org/codata/units/F#SI> a schema:PropertyValue ;
-    schema:identifier "farad" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:farad .
+    schema:url si-unit:farad ;
+    schema:value "farad" .
 
 <https://w3id.org/codata/units/F#UCUM> a schema:PropertyValue ;
-    schema:identifier "F" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:F .
+    schema:url ucum:F ;
+    schema:value "F" .
 
 unit:FXC a codata:Unit ;
     skos:prefLabel "farad-90"@en ;
     schema:identifier "FXC" .
 
 <https://w3id.org/codata/units/F_m-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "FARAD-PER-M" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/FARAD-PER-M> .
+    schema:url <http://qudt.org/vocab/unit/FARAD-PER-M> ;
+    schema:value "FARAD-PER-M" .
 
 <https://w3id.org/codata/units/F_m-1#SI> a schema:PropertyValue ;
-    schema:identifier "farad.metre-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:farad.metre-1 .
+    schema:url si-unit:farad.metre-1 ;
+    schema:value "farad.metre-1" .
 
 <https://w3id.org/codata/units/F_m-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "F.m-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:F.m-1 .
+    schema:url ucum:F.m-1 ;
+    schema:value "F.m-1" .
 
 unit:GeV a codata:Unit ;
     skos:prefLabel "gigaelectronvolt"@en ;
@@ -54097,19 +54097,19 @@ unit:GeV a codata:Unit ;
     ucum:ucum "GeV" .
 
 <https://w3id.org/codata/units/GeV#QUDT> a schema:PropertyValue ;
-    schema:identifier "GigaEV" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/GigaEV> .
+    schema:url <http://qudt.org/vocab/unit/GigaEV> ;
+    schema:value "GigaEV" .
 
 <https://w3id.org/codata/units/GeV#SI> a schema:PropertyValue ;
-    schema:identifier "gigaelectronvolt" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:gigaelectronvolt .
+    schema:url si-unit:gigaelectronvolt ;
+    schema:value "gigaelectronvolt" .
 
 <https://w3id.org/codata/units/GeV#UCUM> a schema:PropertyValue ;
-    schema:identifier "GeV" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:GeV .
+    schema:url ucum:GeV ;
+    schema:value "GeV" .
 
 unit:GeV-2 a codata:Unit ;
     skos:prefLabel "gigaelectronvolt-2"@en ;
@@ -54121,68 +54121,68 @@ unit:GeV-2 a codata:Unit ;
     ucum:ucum "GeV-2" .
 
 <https://w3id.org/codata/units/GeV-2#QUDT> a schema:PropertyValue ;
-    schema:identifier "PER-GigaEV2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PER-GigaEV2> .
+    schema:url <http://qudt.org/vocab/unit/PER-GigaEV2> ;
+    schema:value "PER-GigaEV2" .
 
 <https://w3id.org/codata/units/GeV-2#SI> a schema:PropertyValue ;
-    schema:identifier "gigaelectronvolt-2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:gigaelectronvolt-2 .
+    schema:url si-unit:gigaelectronvolt-2 ;
+    schema:value "gigaelectronvolt-2" .
 
 <https://w3id.org/codata/units/GeV-2#UCUM> a schema:PropertyValue ;
-    schema:identifier "GeV-2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:GeV-2 .
+    schema:url ucum:GeV-2 ;
+    schema:value "GeV-2" .
 
 <https://w3id.org/codata/units/H#QUDT> a schema:PropertyValue ;
-    schema:identifier "H" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/H> .
+    schema:url <http://qudt.org/vocab/unit/H> ;
+    schema:value "H" .
 
 <https://w3id.org/codata/units/H#SI> a schema:PropertyValue ;
-    schema:identifier "henry" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:henry .
+    schema:url si-unit:henry ;
+    schema:value "henry" .
 
 <https://w3id.org/codata/units/H#UCUM> a schema:PropertyValue ;
-    schema:identifier "H" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:H .
+    schema:url ucum:H ;
+    schema:value "H" .
 
 unit:HXC a codata:Unit ;
     skos:prefLabel "henry-90"@en ;
     schema:identifier "HXC" .
 
 <https://w3id.org/codata/units/Hz#QUDT> a schema:PropertyValue ;
-    schema:identifier "HZ" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/HZ> .
+    schema:url <http://qudt.org/vocab/unit/HZ> ;
+    schema:value "HZ" .
 
 <https://w3id.org/codata/units/Hz#SI> a schema:PropertyValue ;
-    schema:identifier "hertz" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:hertz .
+    schema:url si-unit:hertz ;
+    schema:value "hertz" .
 
 <https://w3id.org/codata/units/Hz#UCUM> a schema:PropertyValue ;
-    schema:identifier "Hz" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:Hz .
+    schema:url ucum:Hz ;
+    schema:value "Hz" .
 
 <https://w3id.org/codata/units/Hz_K-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "HZ-PER-K" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/HZ-PER-K> .
+    schema:url <http://qudt.org/vocab/unit/HZ-PER-K> ;
+    schema:value "HZ-PER-K" .
 
 <https://w3id.org/codata/units/Hz_K-1#SI> a schema:PropertyValue ;
-    schema:identifier "hertz.kelvin-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:hertz.kelvin-1 .
+    schema:url si-unit:hertz.kelvin-1 ;
+    schema:value "hertz.kelvin-1" .
 
 <https://w3id.org/codata/units/Hz_K-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "Hz.K-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:Hz.K-1 .
+    schema:url ucum:Hz.K-1 ;
+    schema:value "Hz.K-1" .
 
 unit:Hz_T-1 a codata:Unit ;
     skos:prefLabel "hertz tesla-1"@en ;
@@ -54194,19 +54194,19 @@ unit:Hz_T-1 a codata:Unit ;
     ucum:ucum "Hz.T-1" .
 
 <https://w3id.org/codata/units/Hz_T-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "HZ-PER-T" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/HZ-PER-T> .
+    schema:url <http://qudt.org/vocab/unit/HZ-PER-T> ;
+    schema:value "HZ-PER-T" .
 
 <https://w3id.org/codata/units/Hz_T-1#SI> a schema:PropertyValue ;
-    schema:identifier "hertz.tesla-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:hertz.tesla-1 .
+    schema:url si-unit:hertz.tesla-1 ;
+    schema:value "hertz.tesla-1" .
 
 <https://w3id.org/codata/units/Hz_T-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "Hz.T-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:Hz.T-1 .
+    schema:url ucum:Hz.T-1 ;
+    schema:value "Hz.T-1" .
 
 unit:Hz_V-1 a codata:Unit ;
     skos:prefLabel "hertz per volt"@en ;
@@ -54218,38 +54218,38 @@ unit:Hz_V-1 a codata:Unit ;
     ucum:ucum "Hz.V-1" .
 
 <https://w3id.org/codata/units/Hz_V-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "HZ-PER-V" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/HZ-PER-V> .
+    schema:url <http://qudt.org/vocab/unit/HZ-PER-V> ;
+    schema:value "HZ-PER-V" .
 
 <https://w3id.org/codata/units/Hz_V-1#SI> a schema:PropertyValue ;
-    schema:identifier "hertz.volt-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:hertz.volt-1 .
+    schema:url si-unit:hertz.volt-1 ;
+    schema:value "hertz.volt-1" .
 
 <https://w3id.org/codata/units/Hz_V-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "Hz.V-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:Hz.V-1 .
+    schema:url ucum:Hz.V-1 ;
+    schema:value "Hz.V-1" .
 
 unit:Hz_VXC-1 a codata:Unit ;
     skos:prefLabel "hertz per volt-90"@en ;
     schema:identifier "Hz_VXC-1" .
 
 <https://w3id.org/codata/units/J#QUDT> a schema:PropertyValue ;
-    schema:identifier "J" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J> .
+    schema:url <http://qudt.org/vocab/unit/J> ;
+    schema:value "J" .
 
 <https://w3id.org/codata/units/J#SI> a schema:PropertyValue ;
-    schema:identifier "joule" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule .
+    schema:url si-unit:joule ;
+    schema:value "joule" .
 
 <https://w3id.org/codata/units/J#UCUM> a schema:PropertyValue ;
-    schema:identifier "J" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J .
+    schema:url ucum:J ;
+    schema:value "J" .
 
 unit:J_Hz-1 a codata:Unit ;
     skos:prefLabel "joule hertz-1"@en ;
@@ -54261,19 +54261,19 @@ unit:J_Hz-1 a codata:Unit ;
     ucum:ucum "J.Hz-1" .
 
 <https://w3id.org/codata/units/J_Hz-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-SEC> .
+    schema:url <http://qudt.org/vocab/unit/J-SEC> ;
+    schema:value "J-SEC" .
 
 <https://w3id.org/codata/units/J_Hz-1#SI> a schema:PropertyValue ;
-    schema:identifier "joule.hertz-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.hertz-1 .
+    schema:url si-unit:joule.hertz-1 ;
+    schema:value "joule.hertz-1" .
 
 <https://w3id.org/codata/units/J_Hz-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.Hz-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.Hz-1 .
+    schema:url ucum:J.Hz-1 ;
+    schema:value "J.Hz-1" .
 
 unit:J_Hz-1_mol-1 a codata:Unit ;
     skos:prefLabel "joule hertz-1 mole-1"@en ;
@@ -54285,19 +54285,19 @@ unit:J_Hz-1_mol-1 a codata:Unit ;
     ucum:ucum "J.Hz-1.mol-1" .
 
 <https://w3id.org/codata/units/J_Hz-1_mol-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-SEC-PER-MOL" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-SEC-PER-MOL> .
+    schema:url <http://qudt.org/vocab/unit/J-SEC-PER-MOL> ;
+    schema:value "J-SEC-PER-MOL" .
 
 <https://w3id.org/codata/units/J_Hz-1_mol-1#SI> a schema:PropertyValue ;
-    schema:identifier "joule.hertz-1.mole-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.hertz-1.mole-1 .
+    schema:url si-unit:joule.hertz-1.mole-1 ;
+    schema:value "joule.hertz-1.mole-1" .
 
 <https://w3id.org/codata/units/J_Hz-1_mol-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.Hz-1.mol-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.Hz-1.mol-1 .
+    schema:url ucum:J.Hz-1.mol-1 ;
+    schema:value "J.Hz-1.mol-1" .
 
 unit:J_K-1 a codata:Unit ;
     skos:prefLabel "joule kelvin-1"@en ;
@@ -54309,34 +54309,34 @@ unit:J_K-1 a codata:Unit ;
     ucum:ucum "J.K-1" .
 
 <https://w3id.org/codata/units/J_K-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-PER-K" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-PER-K> .
+    schema:url <http://qudt.org/vocab/unit/J-PER-K> ;
+    schema:value "J-PER-K" .
 
 <https://w3id.org/codata/units/J_K-1#SI> a schema:PropertyValue ;
-    schema:identifier "joule.kelvin-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.kelvin-1 .
+    schema:url si-unit:joule.kelvin-1 ;
+    schema:value "joule.kelvin-1" .
 
 <https://w3id.org/codata/units/J_K-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.K-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.K-1 .
+    schema:url ucum:J.K-1 ;
+    schema:value "J.K-1" .
 
 <https://w3id.org/codata/units/J_T-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-PER-T" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-PER-T> .
+    schema:url <http://qudt.org/vocab/unit/J-PER-T> ;
+    schema:value "J-PER-T" .
 
 <https://w3id.org/codata/units/J_T-1#SI> a schema:PropertyValue ;
-    schema:identifier "joule.tesla-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.tesla-1 .
+    schema:url si-unit:joule.tesla-1 ;
+    schema:value "joule.tesla-1" .
 
 <https://w3id.org/codata/units/J_T-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.T-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.T-1 .
+    schema:url ucum:J.T-1 ;
+    schema:value "J.T-1" .
 
 unit:J_T-2 a codata:Unit ;
     skos:prefLabel "joule tesla-2"@en ;
@@ -54348,19 +54348,19 @@ unit:J_T-2 a codata:Unit ;
     ucum:ucum "J.T-2" .
 
 <https://w3id.org/codata/units/J_T-2#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-PER-T2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-PER-T2> .
+    schema:url <http://qudt.org/vocab/unit/J-PER-T2> ;
+    schema:value "J-PER-T2" .
 
 <https://w3id.org/codata/units/J_T-2#SI> a schema:PropertyValue ;
-    schema:identifier "joule.tesla-2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.tesla-2 .
+    schema:url si-unit:joule.tesla-2 ;
+    schema:value "joule.tesla-2" .
 
 <https://w3id.org/codata/units/J_T-2#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.T-2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.T-2 .
+    schema:url ucum:J.T-2 ;
+    schema:value "J.T-2" .
 
 unit:J_m_mol-1 a codata:Unit ;
     skos:prefLabel "joule metre mole-1"@en ;
@@ -54372,19 +54372,19 @@ unit:J_m_mol-1 a codata:Unit ;
     ucum:ucum "J.m.mol-1" .
 
 <https://w3id.org/codata/units/J_m_mol-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-M-PER-MOL" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-M-PER-MOL> .
+    schema:url <http://qudt.org/vocab/unit/J-M-PER-MOL> ;
+    schema:value "J-M-PER-MOL" .
 
 <https://w3id.org/codata/units/J_m_mol-1#SI> a schema:PropertyValue ;
-    schema:identifier "joule.metre.mole-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.metre.mole-1 .
+    schema:url si-unit:joule.metre.mole-1 ;
+    schema:value "joule.metre.mole-1" .
 
 <https://w3id.org/codata/units/J_m_mol-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.m.mol-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.m.mol-1 .
+    schema:url ucum:J.m.mol-1 ;
+    schema:value "J.m.mol-1" .
 
 unit:J_mol-1_K-1 a codata:Unit ;
     skos:prefLabel "joule mole-1 kelvin-1"@en ;
@@ -54396,94 +54396,94 @@ unit:J_mol-1_K-1 a codata:Unit ;
     ucum:ucum "J.mol-1.K-1" .
 
 <https://w3id.org/codata/units/J_mol-1_K-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-PER-MOL-K" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-PER-MOL-K> .
+    schema:url <http://qudt.org/vocab/unit/J-PER-MOL-K> ;
+    schema:value "J-PER-MOL-K" .
 
 <https://w3id.org/codata/units/J_mol-1_K-1#SI> a schema:PropertyValue ;
-    schema:identifier "joule.mole-1.kelvin-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.mole-1.kelvin-1 .
+    schema:url si-unit:joule.mole-1.kelvin-1 ;
+    schema:value "joule.mole-1.kelvin-1" .
 
 <https://w3id.org/codata/units/J_mol-1_K-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.mol-1.K-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.mol-1.K-1 .
+    schema:url ucum:J.mol-1.K-1 ;
+    schema:value "J.mol-1.K-1" .
 
 <https://w3id.org/codata/units/J_s#QUDT> a schema:PropertyValue ;
-    schema:identifier "J-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/J-SEC> .
+    schema:url <http://qudt.org/vocab/unit/J-SEC> ;
+    schema:value "J-SEC" .
 
 <https://w3id.org/codata/units/J_s#SI> a schema:PropertyValue ;
-    schema:identifier "joule.second" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:joule.second .
+    schema:url si-unit:joule.second ;
+    schema:value "joule.second" .
 
 <https://w3id.org/codata/units/J_s#UCUM> a schema:PropertyValue ;
-    schema:identifier "J.s" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:J.s .
+    schema:url ucum:J.s ;
+    schema:value "J.s" .
 
 <https://w3id.org/codata/units/K#QUDT> a schema:PropertyValue ;
-    schema:identifier "K" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/K> .
+    schema:url <http://qudt.org/vocab/unit/K> ;
+    schema:value "K" .
 
 <https://w3id.org/codata/units/K#SI> a schema:PropertyValue ;
-    schema:identifier "kelvin" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:kelvin .
+    schema:url si-unit:kelvin ;
+    schema:value "kelvin" .
 
 <https://w3id.org/codata/units/K#UCUM> a schema:PropertyValue ;
-    schema:identifier "K" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:K .
+    schema:url ucum:K ;
+    schema:value "K" .
 
 <https://w3id.org/codata/units/K_T-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "K-PER-T" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/K-PER-T> .
+    schema:url <http://qudt.org/vocab/unit/K-PER-T> ;
+    schema:value "K-PER-T" .
 
 <https://w3id.org/codata/units/K_T-1#SI> a schema:PropertyValue ;
-    schema:identifier "kelvin.tesla-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:kelvin.tesla-1 .
+    schema:url si-unit:kelvin.tesla-1 ;
+    schema:value "kelvin.tesla-1" .
 
 <https://w3id.org/codata/units/K_T-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "K.T-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:K.T-1 .
+    schema:url ucum:K.T-1 ;
+    schema:value "K.T-1" .
 
 <https://w3id.org/codata/units/MHz_T-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "MegaHZ-PER-T" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/MegaHZ-PER-T> .
+    schema:url <http://qudt.org/vocab/unit/MegaHZ-PER-T> ;
+    schema:value "MegaHZ-PER-T" .
 
 <https://w3id.org/codata/units/MHz_T-1#SI> a schema:PropertyValue ;
-    schema:identifier "megahertz.tesla-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:megahertz.tesla-1 .
+    schema:url si-unit:megahertz.tesla-1 ;
+    schema:value "megahertz.tesla-1" .
 
 <https://w3id.org/codata/units/MHz_T-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "MHz.T-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:MHz.T-1 .
+    schema:url ucum:MHz.T-1 ;
+    schema:value "MHz.T-1" .
 
 <https://w3id.org/codata/units/MeV#QUDT> a schema:PropertyValue ;
-    schema:identifier "MegaEV" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/MegaEV> .
+    schema:url <http://qudt.org/vocab/unit/MegaEV> ;
+    schema:value "MegaEV" .
 
 <https://w3id.org/codata/units/MeV#SI> a schema:PropertyValue ;
-    schema:identifier "megaelectronvolt" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:megaelectronvolt .
+    schema:url si-unit:megaelectronvolt ;
+    schema:value "megaelectronvolt" .
 
 <https://w3id.org/codata/units/MeV#UCUM> a schema:PropertyValue ;
-    schema:identifier "MeV" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:MeV .
+    schema:url ucum:MeV ;
+    schema:value "MeV" .
 
 unit:MeV_c-1 a codata:Unit ;
     skos:prefLabel "megaelectronvolt metre-1 second"@en ;
@@ -54495,19 +54495,19 @@ unit:MeV_c-1 a codata:Unit ;
     ucum:ucum "MeV.[c]-1" .
 
 <https://w3id.org/codata/units/MeV_c-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "MegaEV-PER-SpeedOfLight" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/MegaEV-PER-SpeedOfLight> .
+    schema:url <http://qudt.org/vocab/unit/MegaEV-PER-SpeedOfLight> ;
+    schema:value "MegaEV-PER-SpeedOfLight" .
 
 <https://w3id.org/codata/units/MeV_c-1#SI> a schema:PropertyValue ;
-    schema:identifier "megaelectronvolt.metre-1.second" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:megaelectronvolt.metre-1.second .
+    schema:url si-unit:megaelectronvolt.metre-1.second ;
+    schema:value "megaelectronvolt.metre-1.second" .
 
 <https://w3id.org/codata/units/MeV_c-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "MeV.[c]-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:MeV.%5Bc%5D-1 .
+    schema:url ucum:MeV.%5Bc%5D-1 ;
+    schema:value "MeV.[c]-1" .
 
 unit:MeV_fm a codata:Unit ;
     skos:prefLabel "megaelectronvolt femtometre"@en ;
@@ -54519,19 +54519,19 @@ unit:MeV_fm a codata:Unit ;
     ucum:ucum "MeV.fm" .
 
 <https://w3id.org/codata/units/MeV_fm#QUDT> a schema:PropertyValue ;
-    schema:identifier "MegaEV-FemtoM" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/MegaEV-FemtoM> .
+    schema:url <http://qudt.org/vocab/unit/MegaEV-FemtoM> ;
+    schema:value "MegaEV-FemtoM" .
 
 <https://w3id.org/codata/units/MeV_fm#SI> a schema:PropertyValue ;
-    schema:identifier "megaelectronvolt.femtometre" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:megaelectronvolt.femtometre .
+    schema:url si-unit:megaelectronvolt.femtometre ;
+    schema:value "megaelectronvolt.femtometre" .
 
 <https://w3id.org/codata/units/MeV_fm#UCUM> a schema:PropertyValue ;
-    schema:identifier "MeV.fm" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:MeV.fm .
+    schema:url ucum:MeV.fm ;
+    schema:value "MeV.fm" .
 
 unit:N a codata:Unit ;
     skos:prefLabel "newton"@en ;
@@ -54543,19 +54543,19 @@ unit:N a codata:Unit ;
     ucum:ucum "N" .
 
 <https://w3id.org/codata/units/N#QUDT> a schema:PropertyValue ;
-    schema:identifier "N" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/N> .
+    schema:url <http://qudt.org/vocab/unit/N> ;
+    schema:value "N" .
 
 <https://w3id.org/codata/units/N#SI> a schema:PropertyValue ;
-    schema:identifier "newton" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:newton .
+    schema:url si-unit:newton ;
+    schema:value "newton" .
 
 <https://w3id.org/codata/units/N#UCUM> a schema:PropertyValue ;
-    schema:identifier "N" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:N .
+    schema:url ucum:N ;
+    schema:value "N" .
 
 unit:N_A-2 a codata:Unit ;
     skos:prefLabel "newton ampere-2"@en ;
@@ -54567,34 +54567,34 @@ unit:N_A-2 a codata:Unit ;
     ucum:ucum "N.A-2" .
 
 <https://w3id.org/codata/units/N_A-2#QUDT> a schema:PropertyValue ;
-    schema:identifier "H-PER-M" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/H-PER-M> .
+    schema:url <http://qudt.org/vocab/unit/H-PER-M> ;
+    schema:value "H-PER-M" .
 
 <https://w3id.org/codata/units/N_A-2#SI> a schema:PropertyValue ;
-    schema:identifier "newton.ampere-2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:newton.ampere-2 .
+    schema:url si-unit:newton.ampere-2 ;
+    schema:value "newton.ampere-2" .
 
 <https://w3id.org/codata/units/N_A-2#UCUM> a schema:PropertyValue ;
-    schema:identifier "N.A-2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:N.A-2 .
+    schema:url ucum:N.A-2 ;
+    schema:value "N.A-2" .
 
 <https://w3id.org/codata/units/Pa#QUDT> a schema:PropertyValue ;
-    schema:identifier "PA" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PA> .
+    schema:url <http://qudt.org/vocab/unit/PA> ;
+    schema:value "PA" .
 
 <https://w3id.org/codata/units/Pa#SI> a schema:PropertyValue ;
-    schema:identifier "pascal" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:pascal .
+    schema:url si-unit:pascal ;
+    schema:value "pascal" .
 
 <https://w3id.org/codata/units/Pa#UCUM> a schema:PropertyValue ;
-    schema:identifier "Pa" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:Pa .
+    schema:url ucum:Pa ;
+    schema:value "Pa" .
 
 unit:S a codata:Unit ;
     skos:prefLabel "siemens"@en ;
@@ -54606,19 +54606,19 @@ unit:S a codata:Unit ;
     ucum:ucum "S" .
 
 <https://w3id.org/codata/units/S#QUDT> a schema:PropertyValue ;
-    schema:identifier "S" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/S> .
+    schema:url <http://qudt.org/vocab/unit/S> ;
+    schema:value "S" .
 
 <https://w3id.org/codata/units/S#SI> a schema:PropertyValue ;
-    schema:identifier "siemens" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:siemens .
+    schema:url si-unit:siemens ;
+    schema:value "siemens" .
 
 <https://w3id.org/codata/units/S#UCUM> a schema:PropertyValue ;
-    schema:identifier "S" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:S .
+    schema:url ucum:S ;
+    schema:value "S" .
 
 unit:T a codata:Unit ;
     skos:prefLabel "tesla"@en ;
@@ -54630,19 +54630,19 @@ unit:T a codata:Unit ;
     ucum:ucum "T" .
 
 <https://w3id.org/codata/units/T#QUDT> a schema:PropertyValue ;
-    schema:identifier "T" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/T> .
+    schema:url <http://qudt.org/vocab/unit/T> ;
+    schema:value "T" .
 
 <https://w3id.org/codata/units/T#SI> a schema:PropertyValue ;
-    schema:identifier "tesla" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:tesla .
+    schema:url si-unit:tesla ;
+    schema:value "tesla" .
 
 <https://w3id.org/codata/units/T#UCUM> a schema:PropertyValue ;
-    schema:identifier "T" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:T .
+    schema:url ucum:T ;
+    schema:value "T" .
 
 unit:V a codata:Unit ;
     skos:prefLabel "volt"@en ;
@@ -54654,19 +54654,19 @@ unit:V a codata:Unit ;
     ucum:ucum "V" .
 
 <https://w3id.org/codata/units/V#QUDT> a schema:PropertyValue ;
-    schema:identifier "V" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/V> .
+    schema:url <http://qudt.org/vocab/unit/V> ;
+    schema:value "V" .
 
 <https://w3id.org/codata/units/V#SI> a schema:PropertyValue ;
-    schema:identifier "volt" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:volt .
+    schema:url si-unit:volt ;
+    schema:value "volt" .
 
 <https://w3id.org/codata/units/V#UCUM> a schema:PropertyValue ;
-    schema:identifier "V" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:V .
+    schema:url ucum:V ;
+    schema:value "V" .
 
 unit:VXC a codata:Unit ;
     skos:prefLabel "volt-90"@en ;
@@ -54682,19 +54682,19 @@ unit:V_m-1 a codata:Unit ;
     ucum:ucum "V.m-1" .
 
 <https://w3id.org/codata/units/V_m-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "V-PER-M" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/V-PER-M> .
+    schema:url <http://qudt.org/vocab/unit/V-PER-M> ;
+    schema:value "V-PER-M" .
 
 <https://w3id.org/codata/units/V_m-1#SI> a schema:PropertyValue ;
-    schema:identifier "volt.metre-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:volt.metre-1 .
+    schema:url si-unit:volt.metre-1 ;
+    schema:value "volt.metre-1" .
 
 <https://w3id.org/codata/units/V_m-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "V.m-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:V.m-1 .
+    schema:url ucum:V.m-1 ;
+    schema:value "V.m-1" .
 
 unit:V_m-2 a codata:Unit ;
     skos:prefLabel "volt metre-2"@en ;
@@ -54706,34 +54706,34 @@ unit:V_m-2 a codata:Unit ;
     ucum:ucum "V.m-2" .
 
 <https://w3id.org/codata/units/V_m-2#QUDT> a schema:PropertyValue ;
-    schema:identifier "V-PER-M2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/V-PER-M2> .
+    schema:url <http://qudt.org/vocab/unit/V-PER-M2> ;
+    schema:value "V-PER-M2" .
 
 <https://w3id.org/codata/units/V_m-2#SI> a schema:PropertyValue ;
-    schema:identifier "volt.metre-2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:volt.metre-2 .
+    schema:url si-unit:volt.metre-2 ;
+    schema:value "volt.metre-2" .
 
 <https://w3id.org/codata/units/V_m-2#UCUM> a schema:PropertyValue ;
-    schema:identifier "V.m-2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:V.m-2 .
+    schema:url ucum:V.m-2 ;
+    schema:value "V.m-2" .
 
 <https://w3id.org/codata/units/W#QUDT> a schema:PropertyValue ;
-    schema:identifier "W" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/W> .
+    schema:url <http://qudt.org/vocab/unit/W> ;
+    schema:value "W" .
 
 <https://w3id.org/codata/units/W#SI> a schema:PropertyValue ;
-    schema:identifier "watt" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:watt .
+    schema:url si-unit:watt ;
+    schema:value "watt" .
 
 <https://w3id.org/codata/units/W#UCUM> a schema:PropertyValue ;
-    schema:identifier "W" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:W .
+    schema:url ucum:W ;
+    schema:value "W" .
 
 unit:WXC a codata:Unit ;
     skos:prefLabel "watt-90"@en ;
@@ -54749,19 +54749,19 @@ unit:W_m-2_K-4 a codata:Unit ;
     ucum:ucum "W.m-2.K-4" .
 
 <https://w3id.org/codata/units/W_m-2_K-4#QUDT> a schema:PropertyValue ;
-    schema:identifier "W-PER-M2-K4" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/W-PER-M2-K4> .
+    schema:url <http://qudt.org/vocab/unit/W-PER-M2-K4> ;
+    schema:value "W-PER-M2-K4" .
 
 <https://w3id.org/codata/units/W_m-2_K-4#SI> a schema:PropertyValue ;
-    schema:identifier "watt.metre-2.kelvin-4" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:watt.metre-2.kelvin-4 .
+    schema:url si-unit:watt.metre-2.kelvin-4 ;
+    schema:value "watt.metre-2.kelvin-4" .
 
 <https://w3id.org/codata/units/W_m-2_K-4#UCUM> a schema:PropertyValue ;
-    schema:identifier "W.m-2.K-4" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:W.m-2.K-4 .
+    schema:url ucum:W.m-2.K-4 ;
+    schema:value "W.m-2.K-4" .
 
 unit:W_m2 a codata:Unit ;
     skos:prefLabel "watt metre2"@en ;
@@ -54773,19 +54773,19 @@ unit:W_m2 a codata:Unit ;
     ucum:ucum "W.m2" .
 
 <https://w3id.org/codata/units/W_m2#QUDT> a schema:PropertyValue ;
-    schema:identifier "W-M2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/W-M2> .
+    schema:url <http://qudt.org/vocab/unit/W-M2> ;
+    schema:value "W-M2" .
 
 <https://w3id.org/codata/units/W_m2#SI> a schema:PropertyValue ;
-    schema:identifier "watt.metre2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:watt.metre2 .
+    schema:url si-unit:watt.metre2 ;
+    schema:value "watt.metre2" .
 
 <https://w3id.org/codata/units/W_m2#UCUM> a schema:PropertyValue ;
-    schema:identifier "W.m2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:W.m2 .
+    schema:url ucum:W.m2 ;
+    schema:value "W.m2" .
 
 unit:W_m2_sr-1 a codata:Unit ;
     skos:prefLabel "watt metre2 steradian-1"@en ;
@@ -54797,19 +54797,19 @@ unit:W_m2_sr-1 a codata:Unit ;
     ucum:ucum "W.m2.sr-1" .
 
 <https://w3id.org/codata/units/W_m2_sr-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "W-M2-PER-SR" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/W-M2-PER-SR> .
+    schema:url <http://qudt.org/vocab/unit/W-M2-PER-SR> ;
+    schema:value "W-M2-PER-SR" .
 
 <https://w3id.org/codata/units/W_m2_sr-1#SI> a schema:PropertyValue ;
-    schema:identifier "watt.metre2.steradian-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:watt.metre2.steradian-1 .
+    schema:url si-unit:watt.metre2.steradian-1 ;
+    schema:value "watt.metre2.steradian-1" .
 
 <https://w3id.org/codata/units/W_m2_sr-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "W.m2.sr-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:W.m2.sr-1 .
+    schema:url ucum:W.m2.sr-1 ;
+    schema:value "W.m2.sr-1" .
 
 unit:Wb a codata:Unit ;
     skos:prefLabel "weber"@en ;
@@ -54821,34 +54821,34 @@ unit:Wb a codata:Unit ;
     ucum:ucum "Wb" .
 
 <https://w3id.org/codata/units/Wb#QUDT> a schema:PropertyValue ;
-    schema:identifier "WB" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/WB> .
+    schema:url <http://qudt.org/vocab/unit/WB> ;
+    schema:value "WB" .
 
 <https://w3id.org/codata/units/Wb#SI> a schema:PropertyValue ;
-    schema:identifier "weber" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:weber .
+    schema:url si-unit:weber ;
+    schema:value "weber" .
 
 <https://w3id.org/codata/units/Wb#UCUM> a schema:PropertyValue ;
-    schema:identifier "Wb" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:Wb .
+    schema:url ucum:Wb ;
+    schema:value "Wb" .
 
 <https://w3id.org/codata/units/eV#QUDT> a schema:PropertyValue ;
-    schema:identifier "EV" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/EV> .
+    schema:url <http://qudt.org/vocab/unit/EV> ;
+    schema:value "EV" .
 
 <https://w3id.org/codata/units/eV#SI> a schema:PropertyValue ;
-    schema:identifier "electronvolt" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:electronvolt .
+    schema:url si-unit:electronvolt ;
+    schema:value "electronvolt" .
 
 <https://w3id.org/codata/units/eV#UCUM> a schema:PropertyValue ;
-    schema:identifier "eV" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:eV .
+    schema:url ucum:eV ;
+    schema:value "eV" .
 
 unit:eV_Hz-1 a codata:Unit ;
     skos:prefLabel "electronvolt hertz-1"@en ;
@@ -54860,19 +54860,19 @@ unit:eV_Hz-1 a codata:Unit ;
     ucum:ucum "eV.Hz-1" .
 
 <https://w3id.org/codata/units/eV_Hz-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "EV-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/EV-SEC> .
+    schema:url <http://qudt.org/vocab/unit/EV-SEC> ;
+    schema:value "EV-SEC" .
 
 <https://w3id.org/codata/units/eV_Hz-1#SI> a schema:PropertyValue ;
-    schema:identifier "electronvolt.hertz-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:electronvolt.hertz-1 .
+    schema:url si-unit:electronvolt.hertz-1 ;
+    schema:value "electronvolt.hertz-1" .
 
 <https://w3id.org/codata/units/eV_Hz-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "eV.Hz-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:eV.Hz-1 .
+    schema:url ucum:eV.Hz-1 ;
+    schema:value "eV.Hz-1" .
 
 unit:eV_K-1 a codata:Unit ;
     skos:prefLabel "electronvolt kelvin-1"@en ;
@@ -54884,94 +54884,94 @@ unit:eV_K-1 a codata:Unit ;
     ucum:ucum "eV.K-1" .
 
 <https://w3id.org/codata/units/eV_K-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "EV-PER-K" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/EV-PER-K> .
+    schema:url <http://qudt.org/vocab/unit/EV-PER-K> ;
+    schema:value "EV-PER-K" .
 
 <https://w3id.org/codata/units/eV_K-1#SI> a schema:PropertyValue ;
-    schema:identifier "electronvolt.kelvin-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:electronvolt.kelvin-1 .
+    schema:url si-unit:electronvolt.kelvin-1 ;
+    schema:value "electronvolt.kelvin-1" .
 
 <https://w3id.org/codata/units/eV_K-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "eV.K-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:eV.K-1 .
+    schema:url ucum:eV.K-1 ;
+    schema:value "eV.K-1" .
 
 <https://w3id.org/codata/units/eV_T-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "EV-PER-T" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/EV-PER-T> .
+    schema:url <http://qudt.org/vocab/unit/EV-PER-T> ;
+    schema:value "EV-PER-T" .
 
 <https://w3id.org/codata/units/eV_T-1#SI> a schema:PropertyValue ;
-    schema:identifier "electronvolt.tesla-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:electronvolt.tesla-1 .
+    schema:url si-unit:electronvolt.tesla-1 ;
+    schema:value "electronvolt.tesla-1" .
 
 <https://w3id.org/codata/units/eV_T-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "eV.T-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:eV.T-1 .
+    schema:url ucum:eV.T-1 ;
+    schema:value "eV.T-1" .
 
 <https://w3id.org/codata/units/eV_s#QUDT> a schema:PropertyValue ;
-    schema:identifier "EV-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/EV-SEC> .
+    schema:url <http://qudt.org/vocab/unit/EV-SEC> ;
+    schema:value "EV-SEC" .
 
 <https://w3id.org/codata/units/eV_s#SI> a schema:PropertyValue ;
-    schema:identifier "electronvolt.second" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:electronvolt.second .
+    schema:url si-unit:electronvolt.second ;
+    schema:value "electronvolt.second" .
 
 <https://w3id.org/codata/units/eV_s#UCUM> a schema:PropertyValue ;
-    schema:identifier "eV.s" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:eV.s .
+    schema:url ucum:eV.s ;
+    schema:value "eV.s" .
 
 <https://w3id.org/codata/units/kg#QUDT> a schema:PropertyValue ;
-    schema:identifier "KiloGM" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/KiloGM> .
+    schema:url <http://qudt.org/vocab/unit/KiloGM> ;
+    schema:value "KiloGM" .
 
 <https://w3id.org/codata/units/kg#SI> a schema:PropertyValue ;
-    schema:identifier "kilogram" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:kilogram .
+    schema:url si-unit:kilogram ;
+    schema:value "kilogram" .
 
 <https://w3id.org/codata/units/kg#UCUM> a schema:PropertyValue ;
-    schema:identifier "kg" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:kg .
+    schema:url ucum:kg ;
+    schema:value "kg" .
 
 <https://w3id.org/codata/units/kg_m_s-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "KiloGM-M-PER-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/KiloGM-M-PER-SEC> .
+    schema:url <http://qudt.org/vocab/unit/KiloGM-M-PER-SEC> ;
+    schema:value "KiloGM-M-PER-SEC" .
 
 <https://w3id.org/codata/units/kg_m_s-1#SI> a schema:PropertyValue ;
-    schema:identifier "kilogram.metre.second-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:kilogram.metre.second-1 .
+    schema:url si-unit:kilogram.metre.second-1 ;
+    schema:value "kilogram.metre.second-1" .
 
 <https://w3id.org/codata/units/kg_m_s-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "kg.m.s-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:kg.m.s-1 .
+    schema:url ucum:kg.m.s-1 ;
+    schema:value "kg.m.s-1" .
 
 <https://w3id.org/codata/units/kg_mol-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "KiloGM-PER-MOL" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/KiloGM-PER-MOL> .
+    schema:url <http://qudt.org/vocab/unit/KiloGM-PER-MOL> ;
+    schema:value "KiloGM-PER-MOL" .
 
 <https://w3id.org/codata/units/kg_mol-1#SI> a schema:PropertyValue ;
-    schema:identifier "kilogram.mole-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:kilogram.mole-1 .
+    schema:url si-unit:kilogram.mole-1 ;
+    schema:value "kilogram.mole-1" .
 
 <https://w3id.org/codata/units/kg_mol-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "kg.mol-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:kg.mol-1 .
+    schema:url ucum:kg.mol-1 ;
+    schema:value "kg.mol-1" .
 
 unit:lm_W-1 a codata:Unit ;
     skos:prefLabel "lumen watt-1"@en ;
@@ -54983,49 +54983,49 @@ unit:lm_W-1 a codata:Unit ;
     ucum:ucum "lm.W-1" .
 
 <https://w3id.org/codata/units/lm_W-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "LM-PER-W" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/LM-PER-W> .
+    schema:url <http://qudt.org/vocab/unit/LM-PER-W> ;
+    schema:value "LM-PER-W" .
 
 <https://w3id.org/codata/units/lm_W-1#SI> a schema:PropertyValue ;
-    schema:identifier "lumen.watt-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:lumen.watt-1 .
+    schema:url si-unit:lumen.watt-1 ;
+    schema:value "lumen.watt-1" .
 
 <https://w3id.org/codata/units/lm_W-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "lm.W-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:lm.W-1 .
+    schema:url ucum:lm.W-1 ;
+    schema:value "lm.W-1" .
 
 <https://w3id.org/codata/units/m#QUDT> a schema:PropertyValue ;
-    schema:identifier "M" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M> .
+    schema:url <http://qudt.org/vocab/unit/M> ;
+    schema:value "M" .
 
 <https://w3id.org/codata/units/m#SI> a schema:PropertyValue ;
-    schema:identifier "metre" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre .
+    schema:url si-unit:metre ;
+    schema:value "metre" .
 
 <https://w3id.org/codata/units/m#UCUM> a schema:PropertyValue ;
-    schema:identifier "m" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m .
+    schema:url ucum:m ;
+    schema:value "m" .
 
 <https://w3id.org/codata/units/m-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "PER-M" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PER-M> .
+    schema:url <http://qudt.org/vocab/unit/PER-M> ;
+    schema:value "PER-M" .
 
 <https://w3id.org/codata/units/m-1#SI> a schema:PropertyValue ;
-    schema:identifier "metre-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre-1 .
+    schema:url si-unit:metre-1 ;
+    schema:value "metre-1" .
 
 <https://w3id.org/codata/units/m-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "m-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m-1 .
+    schema:url ucum:m-1 ;
+    schema:value "m-1" .
 
 unit:m-1_K-1 a codata:Unit ;
     skos:prefLabel "metre-1 kelvin-1"@en ;
@@ -55037,49 +55037,49 @@ unit:m-1_K-1 a codata:Unit ;
     ucum:ucum "m-1.K-1" .
 
 <https://w3id.org/codata/units/m-1_K-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "PER-M-K" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PER-M-K> .
+    schema:url <http://qudt.org/vocab/unit/PER-M-K> ;
+    schema:value "PER-M-K" .
 
 <https://w3id.org/codata/units/m-1_K-1#SI> a schema:PropertyValue ;
-    schema:identifier "metre-1.kelvin-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre-1.kelvin-1 .
+    schema:url si-unit:metre-1.kelvin-1 ;
+    schema:value "metre-1.kelvin-1" .
 
 <https://w3id.org/codata/units/m-1_K-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "m-1.K-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m-1.K-1 .
+    schema:url ucum:m-1.K-1 ;
+    schema:value "m-1.K-1" .
 
 <https://w3id.org/codata/units/m-1_T-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "PER-T-M" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PER-T-M> .
+    schema:url <http://qudt.org/vocab/unit/PER-T-M> ;
+    schema:value "PER-T-M" .
 
 <https://w3id.org/codata/units/m-1_T-1#SI> a schema:PropertyValue ;
-    schema:identifier "metre-1.tesla-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre-1.tesla-1 .
+    schema:url si-unit:metre-1.tesla-1 ;
+    schema:value "metre-1.tesla-1" .
 
 <https://w3id.org/codata/units/m-1_T-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "m-1.T-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m-1.T-1 .
+    schema:url ucum:m-1.T-1 ;
+    schema:value "m-1.T-1" .
 
 <https://w3id.org/codata/units/m-3#QUDT> a schema:PropertyValue ;
-    schema:identifier "PER-M3" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PER-M3> .
+    schema:url <http://qudt.org/vocab/unit/PER-M3> ;
+    schema:value "PER-M3" .
 
 <https://w3id.org/codata/units/m-3#SI> a schema:PropertyValue ;
-    schema:identifier "metre-3" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre-3 .
+    schema:url si-unit:metre-3 ;
+    schema:value "metre-3" .
 
 <https://w3id.org/codata/units/m-3#UCUM> a schema:PropertyValue ;
-    schema:identifier "m-3" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m-3 .
+    schema:url ucum:m-3 ;
+    schema:value "m-3" .
 
 unit:m2 a codata:Unit ;
     skos:prefLabel "metre2"@en ;
@@ -55091,94 +55091,94 @@ unit:m2 a codata:Unit ;
     ucum:ucum "m2" .
 
 <https://w3id.org/codata/units/m2#QUDT> a schema:PropertyValue ;
-    schema:identifier "M2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M2> .
+    schema:url <http://qudt.org/vocab/unit/M2> ;
+    schema:value "M2" .
 
 <https://w3id.org/codata/units/m2#SI> a schema:PropertyValue ;
-    schema:identifier "metre2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre2 .
+    schema:url si-unit:metre2 ;
+    schema:value "metre2" .
 
 <https://w3id.org/codata/units/m2#UCUM> a schema:PropertyValue ;
-    schema:identifier "m2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m2 .
+    schema:url ucum:m2 ;
+    schema:value "m2" .
 
 <https://w3id.org/codata/units/m2_s-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "M2-PER-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M2-PER-SEC> .
+    schema:url <http://qudt.org/vocab/unit/M2-PER-SEC> ;
+    schema:value "M2-PER-SEC" .
 
 <https://w3id.org/codata/units/m2_s-1#SI> a schema:PropertyValue ;
-    schema:identifier "metre2.second-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre2.second-1 .
+    schema:url si-unit:metre2.second-1 ;
+    schema:value "metre2.second-1" .
 
 <https://w3id.org/codata/units/m2_s-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "m2.s-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m2.s-1 .
+    schema:url ucum:m2.s-1 ;
+    schema:value "m2.s-1" .
 
 <https://w3id.org/codata/units/m3_kg-1_s-2#QUDT> a schema:PropertyValue ;
-    schema:identifier "M3-PER-KiloGM-SEC2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M3-PER-KiloGM-SEC2> .
+    schema:url <http://qudt.org/vocab/unit/M3-PER-KiloGM-SEC2> ;
+    schema:value "M3-PER-KiloGM-SEC2" .
 
 <https://w3id.org/codata/units/m3_kg-1_s-2#SI> a schema:PropertyValue ;
-    schema:identifier "metre3.kilogram-1.second-2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre3.kilogram-1.second-2 .
+    schema:url si-unit:metre3.kilogram-1.second-2 ;
+    schema:value "metre3.kilogram-1.second-2" .
 
 <https://w3id.org/codata/units/m3_kg-1_s-2#UCUM> a schema:PropertyValue ;
-    schema:identifier "m3.kg-1.s-2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m3.kg-1.s-2 .
+    schema:url ucum:m3.kg-1.s-2 ;
+    schema:value "m3.kg-1.s-2" .
 
 <https://w3id.org/codata/units/m3_mol-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "M3-PER-MOL" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M3-PER-MOL> .
+    schema:url <http://qudt.org/vocab/unit/M3-PER-MOL> ;
+    schema:value "M3-PER-MOL" .
 
 <https://w3id.org/codata/units/m3_mol-1#SI> a schema:PropertyValue ;
-    schema:identifier "metre3.mole-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre3.mole-1 .
+    schema:url si-unit:metre3.mole-1 ;
+    schema:value "metre3.mole-1" .
 
 <https://w3id.org/codata/units/m3_mol-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "m3.mol-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m3.mol-1 .
+    schema:url ucum:m3.mol-1 ;
+    schema:value "m3.mol-1" .
 
 <https://w3id.org/codata/units/m_K#QUDT> a schema:PropertyValue ;
-    schema:identifier "M-K" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M-K> .
+    schema:url <http://qudt.org/vocab/unit/M-K> ;
+    schema:value "M-K" .
 
 <https://w3id.org/codata/units/m_K#SI> a schema:PropertyValue ;
-    schema:identifier "metre.kelvin" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre.kelvin .
+    schema:url si-unit:metre.kelvin ;
+    schema:value "metre.kelvin" .
 
 <https://w3id.org/codata/units/m_K#UCUM> a schema:PropertyValue ;
-    schema:identifier "m.K" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m.K .
+    schema:url ucum:m.K ;
+    schema:value "m.K" .
 
 <https://w3id.org/codata/units/m_s-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "M-PER-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M-PER-SEC> .
+    schema:url <http://qudt.org/vocab/unit/M-PER-SEC> ;
+    schema:value "M-PER-SEC" .
 
 <https://w3id.org/codata/units/m_s-1#SI> a schema:PropertyValue ;
-    schema:identifier "metre.second-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre.second-1 .
+    schema:url si-unit:metre.second-1 ;
+    schema:value "metre.second-1" .
 
 <https://w3id.org/codata/units/m_s-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "m.s-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m.s-1 .
+    schema:url ucum:m.s-1 ;
+    schema:value "m.s-1" .
 
 unit:m_s-2 a codata:Unit ;
     skos:prefLabel "metre second-2"@en ;
@@ -55190,19 +55190,19 @@ unit:m_s-2 a codata:Unit ;
     ucum:ucum "m.s-2" .
 
 <https://w3id.org/codata/units/m_s-2#QUDT> a schema:PropertyValue ;
-    schema:identifier "M-PER-SEC2" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/M-PER-SEC2> .
+    schema:url <http://qudt.org/vocab/unit/M-PER-SEC2> ;
+    schema:value "M-PER-SEC2" .
 
 <https://w3id.org/codata/units/m_s-2#SI> a schema:PropertyValue ;
-    schema:identifier "metre.second-2" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:metre.second-2 .
+    schema:url si-unit:metre.second-2 ;
+    schema:value "metre.second-2" .
 
 <https://w3id.org/codata/units/m_s-2#UCUM> a schema:PropertyValue ;
-    schema:identifier "m.s-2" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:m.s-2 .
+    schema:url ucum:m.s-2 ;
+    schema:value "m.s-2" .
 
 unit:mol-1 a codata:Unit ;
     skos:prefLabel "mole-1"@en ;
@@ -55214,79 +55214,79 @@ unit:mol-1 a codata:Unit ;
     ucum:ucum "mol-1" .
 
 <https://w3id.org/codata/units/mol-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "PER-MOL" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PER-MOL> .
+    schema:url <http://qudt.org/vocab/unit/PER-MOL> ;
+    schema:value "PER-MOL" .
 
 <https://w3id.org/codata/units/mol-1#SI> a schema:PropertyValue ;
-    schema:identifier "mole-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:mole-1 .
+    schema:url si-unit:mole-1 ;
+    schema:value "mole-1" .
 
 <https://w3id.org/codata/units/mol-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "mol-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:mol-1 .
+    schema:url ucum:mol-1 ;
+    schema:value "mol-1" .
 
 <https://w3id.org/codata/units/ohm#QUDT> a schema:PropertyValue ;
-    schema:identifier "OHM" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/OHM> .
+    schema:url <http://qudt.org/vocab/unit/OHM> ;
+    schema:value "OHM" .
 
 <https://w3id.org/codata/units/ohm#SI> a schema:PropertyValue ;
-    schema:identifier "ohm" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:ohm .
+    schema:url si-unit:ohm ;
+    schema:value "ohm" .
 
 <https://w3id.org/codata/units/ohm#UCUM> a schema:PropertyValue ;
-    schema:identifier "Ohm" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:Ohm .
+    schema:url ucum:Ohm ;
+    schema:value "Ohm" .
 
 <https://w3id.org/codata/units/s#QUDT> a schema:PropertyValue ;
-    schema:identifier "SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/SEC> .
+    schema:url <http://qudt.org/vocab/unit/SEC> ;
+    schema:value "SEC" .
 
 <https://w3id.org/codata/units/s#SI> a schema:PropertyValue ;
-    schema:identifier "second" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:second .
+    schema:url si-unit:second ;
+    schema:value "second" .
 
 <https://w3id.org/codata/units/s#UCUM> a schema:PropertyValue ;
-    schema:identifier "s" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:s .
+    schema:url ucum:s ;
+    schema:value "s" .
 
 <https://w3id.org/codata/units/s-1_T-1#QUDT> a schema:PropertyValue ;
-    schema:identifier "PER-T-SEC" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/PER-T-SEC> .
+    schema:url <http://qudt.org/vocab/unit/PER-T-SEC> ;
+    schema:value "PER-T-SEC" .
 
 <https://w3id.org/codata/units/s-1_T-1#SI> a schema:PropertyValue ;
-    schema:identifier "second-1.tesla-1" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:second-1.tesla-1 .
+    schema:url si-unit:second-1.tesla-1 ;
+    schema:value "second-1.tesla-1" .
 
 <https://w3id.org/codata/units/s-1_T-1#UCUM> a schema:PropertyValue ;
-    schema:identifier "s-1.T-1" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:s-1.T-1 .
+    schema:url ucum:s-1.T-1 ;
+    schema:value "s-1.T-1" .
 
 <https://w3id.org/codata/units/u#QUDT> a schema:PropertyValue ;
-    schema:identifier "U" ;
     schema:propertyID "QUDT" ;
-    schema:url <http://qudt.org/vocab/unit/U> .
+    schema:url <http://qudt.org/vocab/unit/U> ;
+    schema:value "U" .
 
 <https://w3id.org/codata/units/u#SI> a schema:PropertyValue ;
-    schema:identifier "dalton" ;
     schema:propertyID "SI" ;
-    schema:url si-unit:dalton .
+    schema:url si-unit:dalton ;
+    schema:value "dalton" .
 
 <https://w3id.org/codata/units/u#UCUM> a schema:PropertyValue ;
-    schema:identifier "u" ;
     schema:propertyID "UCUM" ;
-    schema:url ucum:u .
+    schema:url ucum:u ;
+    schema:value "u" .
 
 concept:Action a codata:Concept ;
     skos:definition "A physical quantity that describes the motion of a system."@en ;

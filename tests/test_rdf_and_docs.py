@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 import rdflib
+import rdflib.compare
 from rdflib.namespace import OWL, RDF, SKOS
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -186,6 +187,65 @@ def test_units_enrichment(graph: rdflib.Graph):
         if "XC" not in unit_id:
             assert list(graph.objects(u, ucum_ns.ucum)), f"Unit {u} missing ucum:ucum"
             assert list(graph.objects(u, ucum_ns.si_expression)), f"Unit {u} missing ucum:si_expression"
+
+
+def test_identifier_nodes_use_schema_value(graph: rdflib.Graph):
+    """External-ID nodes (schema:PropertyValue) give the code in schema:value, on constants and units alike."""
+    schema = rdflib.Namespace("https://schema.org/")
+    nodes = set(graph.subjects(RDF.type, schema.PropertyValue))
+    assert any(str(n).startswith(str(CONSTANT)) for n in nodes)
+    assert any(str(n).startswith(str(UNIT)) for n in nodes)
+    for n in nodes:
+        assert len(list(graph.objects(n, schema.value))) == 1, f"{n} needs exactly one schema:value"
+        assert not list(graph.objects(n, schema.identifier)), f"{n} uses schema:identifier for its code"
+
+
+def test_jsonld_is_deterministic_and_compact(tmp_path: Path):
+    """JSON-LD output does not depend on triple insertion order, uses @context, and keeps explicit datatypes."""
+    import json
+
+    from utils.package import serialize_jsonld_deterministic
+
+    triples = [
+        (CONSTANT.B, RDF.type, MODEL.Constant),
+        (CONSTANT.B, SKOS.prefLabel, rdflib.Literal("B", lang="en")),
+        (CONSTANT.B, SKOS.altLabel, rdflib.Literal("b", lang="en")),
+        (CONSTANT.B, SKOS.altLabel, rdflib.Literal("bé", lang="fr")),
+        (CONSTANT.A, RDF.type, MODEL.Constant),
+        (CONSTANT.A, MODEL.value, rdflib.Literal("299792458", datatype=rdflib.XSD.string)),
+        (CONSTANT.A, MODEL.valueFloat, rdflib.Literal(299792458.0, datatype=rdflib.XSD.double)),
+        (CONSTANT.A, MODEL.hasVersion, rdflib.URIRef("https://w3id.org/codata/constants/versions/2022")),
+    ]
+    outputs = []
+    for order in (triples, list(reversed(triples))):
+        g = rdflib.Graph()
+        for t in order:
+            g.add(t)
+        out = tmp_path / f"g{len(outputs)}.jsonld"
+        serialize_jsonld_deterministic(g, out)
+        outputs.append(out.read_bytes())
+        assert rdflib.compare.isomorphic(g, rdflib.Graph().parse(out, format="json-ld"))
+    assert outputs[0] == outputs[1]
+
+    doc = json.loads(outputs[0])
+    assert doc["@context"]["codata"] == str(MODEL)
+    ids = [n["@id"] for n in doc["@graph"]]
+    assert ids == ["constant:A", "constant:B"]
+    node_a = doc["@graph"][0]
+    assert node_a["codata:hasVersion"] == [{"@id": "version:2022"}]
+    # An integral double keeps its explicit datatype (a bare JSON number 299792458.0 would become xsd:integer)
+    assert node_a["codata:valueFloat"] == [{"@type": "xsd:double", "@value": 299792458.0}]
+    assert node_a["codata:value"] == [{"@type": "xsd:string", "@value": "299792458"}]
+
+
+def test_committed_jsonld_is_compact_and_sorted():
+    """The committed JSON-LD has a @context and its nodes sorted by @id."""
+    import json
+
+    doc = json.loads((ROOT_DIR / "dist" / "rdf" / "codata_constants.jsonld").read_text(encoding="utf-8"))
+    assert doc["@context"]["codata"] == str(MODEL)
+    ids = [n["@id"] for n in doc["@graph"]]
+    assert ids == sorted(ids) and len(ids) == len(set(ids))
 
 
 def test_metrological_identities_2022(graph: rdflib.Graph):

@@ -22,6 +22,7 @@ Usage:
 """
 
 import argparse
+import json
 import logging
 import os
 import shutil
@@ -167,6 +168,79 @@ def validate_file_precision(filepath: str, format: str):
     # Bind namespaces to the temp graph for correct property lookup
     temp_g.bind("codata", MODEL)
     validate_graph_precision(temp_g, os.path.basename(filepath))
+
+def jsonld_context() -> dict[str, str]:
+    """Prefix-only JSON-LD @context for the published JSON-LD (same prefixes as the Turtle file)."""
+    return {
+        "codata": str(MODEL),
+        "concept": str(CONCEPT),
+        "constant": str(CONSTANT),
+        "dcterms": str(DCTERMS),
+        "owl": str(OWL),
+        "quantity": str(QUANTITY),
+        "qudt": str(QUDT),
+        "rdf": str(RDF),
+        "rdfs": str(RDFS),
+        "schema": str(SCHEMA),
+        "si-constant": str(SICONSTANT),
+        "si-unit": str(SIUNIT),
+        "skos": str(SKOS),
+        "ucum": str(UCUM),
+        "unit": str(UNIT),
+        "version": str(VERSION),
+        "wikidata": str(WIKIDATA),
+        "xsd": str(XSD),
+    }
+
+
+def serialize_jsonld_deterministic(graph: Graph, destination: str | Path) -> None:
+    """
+    Write the graph as JSON-LD with a prefix-only @context and a stable node order.
+
+    rdflib's JSON-LD output follows the graph's hash-seed-dependent iteration order, so
+    every build reordered the whole file. Here the expanded rdflib output is post-processed:
+    IRIs (property keys, @id, @type and literal datatypes) are shortened to compact IRIs,
+    nodes are sorted by @id, and property values are sorted. Every literal keeps its
+    explicit value object ({"@value": ..., "@type": ...}), so no type coercion is needed
+    in the context and xsd:double / xsd:string datatypes survive JSON-LD to RDF
+    conversion in any conforming processor.
+    """
+    context = jsonld_context()
+    # Longest namespace first, so that e.g. .../constants/versions/ wins over .../constants/
+    prefixes = sorted(((ns, p) for p, ns in context.items()), key=lambda x: len(x[0]), reverse=True)
+
+    def compact(iri: str) -> str:
+        for ns, prefix in prefixes:
+            if iri.startswith(ns) and len(iri) > len(ns) and not iri[len(ns):].startswith("//"):
+                return f"{prefix}:{iri[len(ns):]}"
+        return iri
+
+    def sort_key(item: object) -> str:
+        return json.dumps(item, sort_keys=True, ensure_ascii=False)
+
+    def compact_value(obj: dict) -> dict:
+        out = dict(obj)
+        if "@id" in out:
+            out["@id"] = compact(out["@id"])
+        if "@type" in out and "@value" in out:
+            out["@type"] = compact(out["@type"])
+        return dict(sorted(out.items()))
+
+    expanded = json.loads(graph.serialize(format="json-ld"))
+    nodes = []
+    for node in expanded:
+        new_node: dict = {"@id": compact(node["@id"])}
+        if "@type" in node:
+            new_node["@type"] = sorted(compact(t) for t in node["@type"])
+        for key in sorted(k for k in node if not k.startswith("@")):
+            new_node[compact(key)] = sorted((compact_value(v) for v in node[key]), key=sort_key)
+        nodes.append(new_node)
+    nodes.sort(key=lambda n: n["@id"])
+
+    with open(destination, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"@context": context, "@graph": nodes}, fh, indent=4, ensure_ascii=False)
+        fh.write("\n")
+
 
 class HighPrecisionTurtleSerializer(TurtleSerializer):
     """
@@ -605,7 +679,7 @@ def generate_rdf_unit(unit_uriref: URIRef, data: dict) -> Graph:
             g.add((unit_uriref, SCHEMA.identifier, alternate_id_uriref))
             g.add((alternate_id_uriref, RDF.type, SCHEMA.PropertyValue))
             g.add((alternate_id_uriref, SCHEMA.propertyID, Literal("SI")))
-            g.add((alternate_id_uriref, SCHEMA.identifier, Literal(value)))
+            g.add((alternate_id_uriref, SCHEMA.value, Literal(value)))
             g.add((alternate_id_uriref, SCHEMA.url, URIRef(SIUNIT[value])))
         if alternate_id == "UCUM":
             g.add((unit_uriref, UCUM.ucum, Literal(value)))
@@ -613,14 +687,14 @@ def generate_rdf_unit(unit_uriref: URIRef, data: dict) -> Graph:
             g.add((unit_uriref, SCHEMA.identifier, alternate_id_uriref))
             g.add((alternate_id_uriref, RDF.type, SCHEMA.PropertyValue))
             g.add((alternate_id_uriref, SCHEMA.propertyID, Literal("UCUM")))
-            g.add((alternate_id_uriref, SCHEMA.identifier, Literal(value)))
+            g.add((alternate_id_uriref, SCHEMA.value, Literal(value)))
             g.add((alternate_id_uriref, SCHEMA.url, URIRef(UCUM[quote(value)])))
         if alternate_id == "QUDT":
             alternate_id_uriref = URIRef(unit_uriref + "#QUDT")
             g.add((unit_uriref, SCHEMA.identifier, alternate_id_uriref))
             g.add((alternate_id_uriref, RDF.type, SCHEMA.PropertyValue))
             g.add((alternate_id_uriref, SCHEMA.propertyID, Literal("QUDT")))
-            g.add((alternate_id_uriref, SCHEMA.identifier, Literal(value)))
+            g.add((alternate_id_uriref, SCHEMA.value, Literal(value)))
             g.add((alternate_id_uriref, SCHEMA.url, URIRef(QUDTUNIT[value])))
         if alternate_id == "WIKIDATA":
             g.add((unit_uriref, SKOS.exactMatch, URIRef(WIKIDATA[value])))
@@ -670,7 +744,7 @@ def package_rdf(
     written.append(ttl_filepath)
 
     jsonld_filepath = out_dir / "codata_constants.jsonld"
-    graph.serialize(destination=str(jsonld_filepath), format="json-ld", indent=4)
+    serialize_jsonld_deterministic(graph, jsonld_filepath)
     logger.info(f"JSON-LD data saved to {jsonld_filepath}")
     validate_file_precision(str(jsonld_filepath), "json-ld")
     written.append(jsonld_filepath)
