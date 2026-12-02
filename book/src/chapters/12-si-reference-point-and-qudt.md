@@ -4,7 +4,7 @@ part: IV
 partTitle: "Part IV — Semantic Web & APIs"
 order: 6
 title: "6. Interoperability: BIPM SI Reference Point, QUDT, UCUM & Wikidata"
-navTitle: "6. SI Reference Point & QUDT"
+navTitle: "6. Interoperability"
 permalink: /chapters/12-si-reference-point-and-qudt/
 ---
 
